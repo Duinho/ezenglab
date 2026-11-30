@@ -439,11 +439,12 @@ SCENES.L15=scene('왜 나누면 기울기가 될까요?',o=>{
  const {p,at,show,animate}=o,a=graph(p,129,218,625,385);means(a);
  const nums=['3.40','5.67','2.33','4.60'],ids=[0,1,3,4];
  const pts=plottedDots(a);star(a.plot,a.X(25),a.Y(72),20);
- const rays=ids.map(i=>line(a.plot,a.X(25),a.Y(72),a.X(data[i][0]),a.Y(data[i][1]),C.o,6));
+ const rays=ids.map(i=>{const n=line(a.plot,a.X(25),a.Y(72),a.X(data[i][0]),a.Y(data[i][1]),C.o,6);n.setAttribute('data-weight-ray',i);return n;});
  rays.forEach(n=>show(n,'선을 그으면'));
  ids.forEach((i,j)=>{
-  const [x,y]=data[i],off=[[-11,-39],[-6,74],[56,-41],[53,16]][j];
-  show(label(a.root,a.X(x)+off[0],a.Y(y)+off[1],nums[j],36,C.o),['삼 점 사','오 점 육칠','이 점 삼삼','사 점 육'][j]);
+  const [x,y]=data[i],off=[[-43,-25],[65,44],[8,90],[53,16]][j];
+  const note=label(a.root,a.X(x)+off[0],a.Y(y)+off[1],nums[j],36,C.o);note.setAttribute('data-weight-number',i);
+  show(note,['삼 점 사','오 점 육칠','이 점 삼삼','사 점 육'][j]);
  });
  show(label(a.root,a.X(25)-38,a.y-45,'가로 차 0 → 무게 0',33,C.p),'가로 차의 제곱');
  label(p,1130,175,'무게 준 평균',46,C.t,'middle',800);
@@ -478,19 +479,26 @@ SCENES.L16=scene('기울기 공식',o=>{
  const iNum=c.long?3:0,iDen=c.long?4:1;
  pulse(table.highlight(5,iNum),'곱하기 세로 차의 합을');
  pulse(table.highlight(5,iDen),'제곱의 합으로');
- const paths=g(p),targetY=c.long?431:341,startY=table.y+6.55*table.rowH;
- arrowTo(paths,table.edges[iNum]+(c.long?35:23),startY,oralX+oralW-14,oralY+oralH-10,C.t,3);
- arrowTo(paths,table.edges[iDen]+(c.long?29:17),startY+12,oralX+oralW-10,oralY+2*oralH+5,C.b,3);
+ const paths=g(p),bottom=table.y+7*table.rowH,tableX=table.edges[0];
+ const pathsForSums=[iNum,iDen].map((col,j)=>{
+  const x=table.edges[col+1]-22;
+  const low=bottom+12+j*18;
+  const gutter=tableX-(j===0?12:32);
+  const y=oralY+oralH/2+j*(oralH+10);
+  const goal=oralX+oralW+8,color=j?C.b:C.t;
+  const d='M'+x+' '+(bottom+4)+'V'+low+'H'+gutter+'V'+y+'H'+(goal+13);
+  const path=el('path',{d,fill:'none',stroke:color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round','data-sum-transfer':j},paths);
+  el('polygon',{points:goal+','+y+' '+(goal+14)+','+(y-7)+' '+(goal+14)+','+(y+7),fill:color},paths);
+  return path;
+ });
  show(paths,'나누기만');o.hide(paths,'육십팔은 사예요');
- const tokens=['272','68'].map((value,j)=>label(p,0,0,value,c.long?38:31,j?C.b:C.t));
+ const tokens=['272','68'].map((value,j)=>label(p,0,0,value,c.long?35:31,j?C.b:C.t));
  const st=at('나누기만');
  animate(q=>tokens.forEach((n,j)=>{
-  const elapsed=q-st-j*.62,u=E.ease(E.prog(elapsed,0,.55));
-  const x0=table.edges[j?iDen:iNum]+(c.long?50:36);
-  const y0=startY+(c.long?46:43);
-  n.setAttribute('x',E.lerp(x0,oralX+oralW-41,u));
-  n.setAttribute('y',y0+25*Math.sin(u*Math.PI));
-  n.setAttribute('opacity',elapsed>0&&elapsed<.56?Math.sin(Math.PI*E.prog(elapsed,0,.56)):0);
+  const elapsed=q-st-j*.34,u=E.ease(E.prog(elapsed,0,.81)),route=pathsForSums[j];
+  const point=route.getPointAtLength(route.getTotalLength()*u);
+  n.setAttribute('x',point.x-17);n.setAttribute('y',point.y+(j?14:-10));
+  n.setAttribute('opacity',point.x<=tableX-7&&elapsed>0&&elapsed<.82?.85*Math.sin(Math.PI*E.prog(elapsed,0,.82)):0);
  }));
  show(message(p,c.long?144:52,c.long?439:397,c.long?670:421,c.long?103:74,'272 ÷ 68 = 4',C.t,light.t,c.long?66:53),'육십팔은 사예요');
  const eq=g(p),cy=c.long?625:610,cx=c.long?385:294;
@@ -512,16 +520,22 @@ SCENES.L17=scene('절편을 구하고 직선 긋기',o=>{
  const answer=equationChip(p,617,401,170,'- 28',C.g),cover=equationChip(p,617,401,170,'?',C.t);
  const st=at('마이너스 이십팔이에요');animate(q=>{const u=E.ease(E.prog(q,st,.45));answer.setAttribute('opacity',u>=.5?2*u-1:0);cover.setAttribute('opacity',u<.5?1-2*u:0);});
  plottedDots(a,.42);means(a);
- star(a.plot,a.X(25),a.Y(72),22);label(p,a.X(25)+3,a.Y(72)-52,'① 평균점 (25, 72)',35,C.p,'middle',800);
+ star(a.plot,a.X(25),a.Y(72),22);
+ const meanNote=label(p,1045,322,'① 평균점 (25, 72)',35,C.p,'middle',800);
+ meanNote.setAttribute('data-fit-note','mean');
+ line(p,1080,336,a.X(25)-12,a.Y(72)-27,C.p,2,'5 6');
  show(dot(a.plot,a.X(20),a.Y(52),12,C.o),'이십 오십이');
- show(label(p,a.X(20)+27,a.Y(52)-39,'② (20, 52)',34,C.o),'이십 오십이');
+ const twentyNote=label(p,1140,575,'② (20, 52)',34,C.o);
+ twentyNote.setAttribute('data-fit-note','twenty');
+ show(twentyNote,'이십 오십이');
+ show(line(p,a.X(20)+14,a.Y(52)+3,1050,565,C.o,2,'5 6'),'이십 오십이');
  const ruler=g(a.plot),x0=a.X(19),x1=a.X(31),y0=a.Y(48)+17,y1=a.Y(96)+17;
- line(ruler,x0,y0,x1,y1,'#e4cda4',26);
+ line(ruler,x0,y0,x1,y1,'#e4cda4',26).setAttribute('data-ruler-line','');
  for(let i=1;i<14;i++){const u=i/14,x=E.lerp(x0,x1,u),y=E.lerp(y0,y1,u);line(ruler,x,y,x-7,y-7,'#896b45',2);}
  show(ruler,'자를 대고');o.hide(ruler,'이으면 돼요');
- const ln=fit(a),lnStart=at('이으면 돼요');animate(t=>trace(ln,a,t,lnStart,.9));
+ const ln=fit(a),lnStart=at('이으면 돼요');ln.setAttribute('data-fitted-line','');animate(t=>trace(ln,a,t,lnStart,.9));
  show(dot(a.plot,a.X(30),a.Y(92),13,C.b),'이으면 돼요');
- show(label(p,a.X(30)-36,a.Y(92)-47,'확인 (30, 92)',33,C.b),'이으면 돼요');
+ show(label(p,1319,258,'확인 (30, 92)',33,C.b),'이으면 돼요');
  const hint=g(p);arrowTo(hint,894,564,858,578,C.o,4);label(hint,1153,684,'절편 -28은 0°C일 때라 그래프 밖',34,C.o);
  show(hint,'그래프 밖에');
  show(message(p,132,533,643,91,'오차 제곱합 84',C.r,light.r,54),'똑같아요');
@@ -584,7 +598,7 @@ SCENES.S1A=scene('점과 직선의 오차',o=>{
  o.show(message(o.p,164,554,514,71,'다 더하면?',C.r,light.r,48),'다 더하면');
 });
 SCENES.S1E=scene('오차를 제곱해서 더하면',o=>{
- const a=fitMain(o);squares(a);plottedDots(a);const n=fit(a),st=o.at('어떻게 한 번에');
+ const a=graph(o.p,124,205,o.w-168,283);squares(a);plottedDots(a);const n=fit(a),st=o.at('어떻게 한 번에');
  o.animate(t=>{const q=E.clamp((t-st)/.95);refit(n,a,4,-28+1.5*Math.sin(Math.PI*4*q)*Math.sin(Math.PI*q));});
  message(o.p,95,88,632,67,'오차 제곱합 84',C.r,light.r,46);
  o.show(message(o.p,128,557,564,72,'더 작은 직선은?',C.t,light.t,44),'구할까요');
