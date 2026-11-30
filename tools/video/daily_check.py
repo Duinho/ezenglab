@@ -40,7 +40,7 @@ def kst_day(iso):
     return datetime.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(KST).date()
 
 
-def youtube_days(start, days):
+def youtube_days(start, days, navigation_items=None):
     labels=course_labels()
     ch = yt.api("GET", "channels?part=contentDetails&mine=true")["items"][0]
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -60,6 +60,11 @@ def youtube_days(start, days):
             code=labels.get(v['id'],'')
             title=(code+' ' if code else '')+v['snippet']['title']
             st = v["status"]
+            if navigation_items is not None:
+                navigation_items[v["id"]] = {
+                    "privacy":st["privacyStatus"], "publish_at":st.get("publishAt"),
+                    "published_at":v["snippet"]["publishedAt"], "title":v["snippet"]["title"],
+                }
             if st["privacyStatus"] == "public":
                 when = kst_day(v["snippet"]["publishedAt"])
                 pub = datetime.datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
@@ -119,7 +124,8 @@ def release_readback(today):
 def publication_check(prevention=None):
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 14
     today = datetime.datetime.now(KST).date()
-    yt_per, recent = youtube_days(today, days)
+    navigation_items = {}
+    yt_per, recent = youtube_days(today, days, navigation_items)
     empty = [d.isoformat() for d, v in yt_per.items() if not v]
     for d, v in yt_per.items():
         print(d.isoformat(), "유튜브", len(v), "·", " / ".join(t[:30] for t in v) if v else "★ 빈 날")
@@ -141,6 +147,23 @@ def publication_check(prevention=None):
     release_due = late and bool(release.get('youtube') or release.get('instagram') or release.get('errors'))
     problem = bool(empty) or bool(err) or (late and ig_today == 0) or bool(no_comment) or (release_due and not release.get('complete'))
     problem = problem or bool(prevention and prevention.get('problem'))
+    work = Path(os.environ.get('EZ_HOME', '/home/ezworker/ez'))/'ezenglab-work'
+    if (work/'업로드/최종화면_현황.json').is_file():
+        sys.path.insert(0, str(work/'우체통'))
+        try:
+            import youtube_navigation
+            navigation = youtube_navigation.audit(work, navigation_items)
+            out["유튜브 연결 확인"] = navigation
+            if navigation["findings"]:
+                problem = True
+                print("★ 유튜브 연결 확인 필요", "롱폼", navigation["long"], "쇼츠", navigation["short"])
+                try:
+                    navigation["notice_event"] = youtube_navigation.emit_daily(work, navigation)
+                except Exception as error:
+                    navigation["notice_error"] = type(error).__name__
+        except (ImportError, OSError, ValueError, KeyError, TypeError) as error:
+            out["유튜브 연결 확인"] = {"error":type(error).__name__}
+            problem = True
     out["문제"] = problem
     print(json.dumps(out, ensure_ascii=False))
     sys.exit(1 if problem else 0)
