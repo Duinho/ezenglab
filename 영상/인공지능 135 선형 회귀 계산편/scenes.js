@@ -304,13 +304,35 @@ SCENES.L07=scene('직선은 두 숫자',o=>{
 },1);
 function errorLayout(o) {
  const {c,p}=o;
- const a=c.long?graph(p,134,198,670,399):graph(p,106,151,620,140);
+ const a=c.long?graph(p,134,198,670,399):graph(p,104,116,639,292);
  const rows=data.map(([x,y],i)=>[x,y,4*x-28,signed(residual[i]),(residual[i]<0?'(-5)':Math.abs(residual[i]))+'² = '+residual[i]**2]);
- const t=grid(p,c.long?865:39,c.long?179:338,c.long?620:742,c.long?71:43,[.14,.15,.15,.19,.37],['기온','실제','예측','오차','오차²'],[...rows,['합','','',0,84]],{font:34,headerFont:32,accents:[C.k,C.k,C.g,C.r,C.r]});
- return {a,t};
+ const options={font:34,headerFont:32,accents:[C.k,C.k,C.g,C.r,C.r]};
+ const fractions=[.14,.15,.15,.19,.37],heads=['기온','실제','예측','오차','오차²'];
+ const totals=[...rows,['합','','',0,84]];
+ if(c.long)return {a,t:grid(p,865,179,620,71,fractions,heads,totals,options)};
+
+ a.root.dataset.portraitGraph='residual';
+ const x=39,y=448,w=742,rowH=47,height=4*rowH;
+ const defs=el('defs',{},p),id='error-table-window-'+(++serial);
+ const outline=el('clipPath',{id},defs);
+ rect(outline,x,y,w,height);
+ const body=g(p),window=el('g',{'clip-path':'url(#'+id+')'},body);
+ const t=grid(window,x,y,w,rowH,fractions,heads,totals,options);
+ rect(body,x,y,w,height,'none',C.border,12,2);
+ const highlight=t.highlight;
+ t.highlight=(i,j,col)=>{
+  const mark=highlight(i,j,col);
+  mark.setAttribute('transform','translate(0 '+(-3*rowH)+')');
+  return mark;
+ };
+ const placeRow=first=>t.cells.forEach((cells,i)=>cells.forEach(n=>{
+  n.style.visibility=i>=first&&i<first+3?'visible':'hidden';
+  n.setAttribute('transform','translate(0 '+(-first*rowH)+')');
+ }));
+ return {a,t:{...t,n:body},placeRow};
 }
 SCENES.L08=scene('오차 = 실제값 - 예측값',o=>{
- const {a,t}=errorLayout(o),bars=errors(a);plottedDots(a);fit(a);
+ const {a,t,placeRow}=errorLayout(o),bars=errors(a);plottedDots(a);fit(a);
  const {at,show,animate,c}=o;
  const first=at('이십 도'),others=at('같은 방법으로'),cancel=at('그냥 더하면');
  const cues=[first,others,at('플러스 사'),at('마이너스 오',2),at('플러스 삼',2)];
@@ -325,10 +347,14 @@ SCENES.L08=scene('오차 = 실제값 - 예측값',o=>{
   t.cells[i].forEach((n,j)=>j===4?n.setAttribute('opacity',0):show(n,cues[i]));
  });
  t.cells[5].forEach((n,j)=>j===4?n.setAttribute('opacity',0):show(n,j===3?'영이에요':0));
+ if(placeRow){
+  const shifts=[cues[3],cues[4],at('영이에요')];
+  animate(q=>placeRow(shifts.filter(t=>q>=t).length));
+ }
  o.pulse(t.highlight(5,3,C.r),'영이에요');
 },2,'오차 = 실제값 - 예측값');
 SCENES.L09=scene('그래서 제곱해서 더해요',o=>{
- const {a,t}=errorLayout(o),bars=errors(a),sq=squares(a);fit(a);plottedDots(a);
+ const {a,t,placeRow}=errorLayout(o),bars=errors(a),sq=squares(a);fit(a);plottedDots(a);
  const st=o.at('제곱해서'),cues=['구 이십오','이십오 십육','십육 이십오','이십오 구','구를 더하면'];
  o.animate(q=>{
   const u=E.ease(E.prog(q,st,.78));
@@ -340,8 +366,12 @@ SCENES.L09=scene('그래서 제곱해서 더해요',o=>{
  });
  t.cells.forEach((row,i)=>o.show(row[4],i===5?'팔십사예요':cues[i]));
  o.pulse(t.highlight(5,4,C.r),'팔십사예요');
- if(!o.c.long)o.hide(a.root,'최소제곱법이라고');
- o.show(message(o.p,o.c.long?236:90,o.c.long?660:174,o.c.long?560:620,68,'최소제곱법 · 1805년 르장드르',C.r,light.r,o.c.long?38:34),o.at('최소제곱법이라고')+(o.c.long?0:.25));
+ if(placeRow){
+  const shifts=[cues[3],cues[4],'팔십사예요'].map(cue=>o.at(cue));
+  o.animate(q=>placeRow(q<st?3:shifts.filter(t=>q>=t).length));
+  o.hide(t.n,'최소제곱법이라고',.20);
+ }
+ o.show(message(o.p,o.c.long?236:90,o.c.long?660:511,o.c.long?560:620,68,'최소제곱법 · 1805년 르장드르',C.r,light.r,o.c.long?38:34),o.at('최소제곱법이라고')+(o.c.long?0:.24));
 },2,'오차 = 실제값 - 예측값');
 SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
  const a=graph(o.p,126,193,625,378),b=graph(o.p,920,193,510,378,{xrange:[3,5],yrange:[70,175],xt:[3,4,5],yt:[84,152],names:['기울기','오차 제곱합']});
@@ -446,7 +476,12 @@ SCENES.L15=scene('왜 나누면 기울기가 될까요?',o=>{
   const note=label(a.root,a.X(x)+off[0],a.Y(y)+off[1],nums[j],36,C.o);note.setAttribute('data-weight-number',i);
   show(note,['삼 점 사','오 점 육칠','이 점 삼삼','사 점 육'][j]);
  });
- show(label(a.root,a.X(25)-38,a.y-45,'가로 차 0 → 무게 0',33,C.p),'가로 차의 제곱');
+ const zero=g(a.root),zx=a.X(25)-101,zy=a.Y(76)-78;
+ label(zero,zx,zy,'가로 차 0',33,C.p);
+ label(zero,zx,zy+37,'→ 무게 0',33,C.p);
+ const leader=line(zero,zx+59,zy+50,a.X(25)-7,a.Y(76)-13,C.p,3);
+ leader.dataset.zeroPointLeader='';
+ show(zero,'가로 차의 제곱');
  label(p,1130,175,'무게 준 평균',46,C.t,'middle',800);
  const terms=['3.40 × 25 = 85','5.67 × 9 ≈ 51','2.33 × 9 ≈ 21','4.60 × 25 = 115'];
  terms.forEach((s,i)=>{
@@ -475,7 +510,10 @@ SCENES.L16=scene('기울기 공식',o=>{
  message(oral,oralX,oralY,oralW,oralH,'가로 차 × 세로 차의 합',C.t,light.b,c.long?39:32);
  message(oral,oralX,oralY+oralH+10,oralW,oralH,'÷ 가로 차²의 합',C.b,light.k,c.long?39:32);
  show(oral,'말로 바꾸면');
- const table=c.long?deltaTable(p,894,136,595,72):grid(p,528,113,255,61,[.56,.44],['가로×세로','가로 차²'],diffs.map(([dx,dy])=>[dx*dy,dx*dx]).concat([[272,68]]),{font:34,headerFont:32,accents:[C.t,C.b]});
+ const products=diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]);
+ const table=c.long?grid(p,894,136,595,72,[.11,.19,.19,.30,.21],
+   ['날','가로 차','세로 차','가로×세로','가로 차²'],[...products,['합','','',272,68]],
+   {accents:[C.k,C.b,C.o,C.t,C.b]}):grid(p,528,113,255,61,[.56,.44],['가로×세로','가로 차²'],diffs.map(([dx,dy])=>[dx*dy,dx*dx]).concat([[272,68]]),{font:34,headerFont:32,accents:[C.t,C.b]});
  const iNum=c.long?3:0,iDen=c.long?4:1;
  pulse(table.highlight(5,iNum),'곱하기 세로 차의 합을');
  pulse(table.highlight(5,iDen),'제곱의 합으로');
@@ -503,10 +541,12 @@ SCENES.L16=scene('기울기 공식',o=>{
  show(message(p,c.long?144:52,c.long?439:397,c.long?670:421,c.long?103:74,'272 ÷ 68 = 4',C.t,light.t,c.long?66:53),'육십팔은 사예요');
  const eq=g(p),cy=c.long?625:610,cx=c.long?385:294;
  label(eq,cx-135,cy,'판매량 =',c.long?45:39,C.k);
- label(eq,cx+137,cy,'× 기온',c.long?45:39,C.k);
- equationChip(eq,cx+255,cy-47,109,'?',C.t);
+ const multiplier=label(eq,cx+(c.long?179:137),cy,'× 기온',c.long?45:39,C.k);
+ if(c.long)multiplier.dataset.formulaMultiplier='';
+ equationChip(eq,cx+(c.long?278:255),cy-47,109,'?',C.t);
  const cover=equationChip(eq,cx+4,cy-47,84,'?',C.t);
  const answer=equationChip(eq,cx+4,cy-47,84,'4',C.g);
+ if(c.long){cover.dataset.formulaCover='';answer.dataset.formulaAnswer='';}
  show(eq,'기온이 일 도');
  const end=at('나왔어요');
  animate(q=>{const u=E.ease(E.prog(q,end,.48));cover.setAttribute('opacity',u<.5?1-2*u:0);answer.setAttribute('opacity',u>=.5?2*u-1:0);});
