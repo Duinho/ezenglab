@@ -285,8 +285,12 @@ SCENES.L06=scene('용수철 문의 세 가지 규칙',o=>{
   const d=stamp(a,key,'15 85 412 375',x+21,y+63,412,337);doors.push(d);
   text(a,x+cw/2,y+49,label,38,col,800);show(a,when);
  });
- text(doors[0].parentNode,325,464,'용수철',32,C.k,800);
- text(doors[2].parentNode,1360,464,'턱',32,C.k,800);
+ const spring=doors[0].parentNode;
+ line(spring,160,267,160,275,C.k,3);
+ text(spring,160,262,'용수철',29,C.k,800);
+ const stop=doors[2].parentNode;
+ line(stop,1290,500,1227,498,C.k,3);
+ text(stop,1298,511,'턱',32,C.k,800,'start');
  [0,2].forEach(i=>{
   const t=at(entries[i][0]);animate(q=>doors[i].setAttribute('transform','translate('+(q>=t&&q<t+.64?6*Math.sin((q-t)*33)*(1-(q-t)/.64):0)+' 0)'));
  });
@@ -577,15 +581,21 @@ SCENES.L16=scene('지키는 대신 내주는 0.7V',o=>{
  text(board,299,489,'아두이노 우노 · DC 잭',37,C.t,800);
  const inset=group(p);line(inset,137,380,509,289,C.t,4,'10 8');circle(inset,574,272,95,'#fff',C.t,6);
  line(inset,511,272,637,272,C.k,5);symbol(inset,574,272,57,C.g);
- text(inset,571,448,'보호용 다이오드',34,C.g,800);show(inset,'둥근 잭에도');
+ text(inset,608,454,'보호용 다이오드',32,C.g,800);show(inset,'둥근 잭에도');
  const polarity=group(p);
- text(polarity,105,573,'+',47,C.r,800);text(polarity,215,573,'−',47,C.b,800);show(polarity,'어댑터의');
+ line(polarity,60,541,82,541,C.k,5);
+ rect(polarity,82,522,57,38,L.t,C.t,7,4);
+ line(polarity,139,531,157,531,C.t,4);
+ line(polarity,139,550,157,550,C.t,4);
+ const plus=text(polarity,199,552,'+',46,C.r,800);
+ const minus=text(polarity,267,552,'−',46,C.b,800);
+ show(polarity,'어댑터의');
  step('반대여도',u=>{
-  const n=polarity.children;
-  n[0].setAttribute('x',105+110*u);n[1].setAttribute('x',215-110*u);
-  n[0].setAttribute('y',573-32*Math.sin(Math.PI*u));n[1].setAttribute('y',573+32*Math.sin(Math.PI*u));
+  plus.setAttribute('x',199+68*u);minus.setAttribute('x',267-68*u);
+  plus.setAttribute('y',552-26*Math.sin(Math.PI*u));minus.setAttribute('y',552+26*Math.sin(Math.PI*u));
  },.63);
- const block=group(p);arrowTo(block,310,534,450,534,C.o,7);line(block,471,511,471,559,C.r,9);show(block,'반대여도');
+ const block=group(p);arrowTo(block,304,541,447,541,C.o,7);line(block,471,519,471,563,C.r,9);
+ text(block,495,551,'반대면 막혀요',32,C.r,800,'start');show(block,'반대여도');
  const side=group(p);card(side,720,167,731,365,'#f9fbf9');
  battery(side,849,365,'9V',false);
  path(side,'M849 352V275H1015M1085 275H1295V297M1295 400V465H849V377',C.k,5);
