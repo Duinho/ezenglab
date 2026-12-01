@@ -94,8 +94,16 @@ function scene(title,fn,badge=0){
   const at=(s,k)=>cue(c,s,k);
   const animate=f=>this.steps.push(f);
   const step=(s,f,span=.7,k)=>{const t=at(s,k);animate(q=>f(E.ease(E.prog(q,t,span)),q,t));};
-  const show=(n,s=0,span=.28,k)=>{step(s,u=>n.setAttribute('opacity',u),span,k);return n;};
-  const hide=(n,s,span=.25)=>step(s,u=>n.setAttribute('opacity',1-u),span);
+  const revealed=new WeakSet();
+  const show=(n,s=0,span=.28,k)=>{
+   revealed.add(n);
+   step(s,u=>n.setAttribute('opacity',u),span,k);
+   return n;
+  };
+  const hide=(n,s,span=.25)=>{
+   const followsReveal=revealed.has(n);
+   step(s,(u,q,t)=>{if(!followsReveal||q>=t)n.setAttribute('opacity',1-u);},span);
+  };
   const after=(s,f)=>{const t=at(s);animate(q=>f(q>=t,q,t));};
   fn({c,p,w,h,animate,at,step,show,hide,after});
  },frame(c,t){this.steps.forEach(f=>f(t));}};
