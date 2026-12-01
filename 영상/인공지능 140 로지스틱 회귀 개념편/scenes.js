@@ -313,7 +313,7 @@ function umbrellaPanels(o,previous=false){
  const boxes=[0,1].map(i=>{
   const x=(long?76:32)+i*(long?712:388),col=i?R:TEAL,thr=i?80:30;
   const a=group(base);
-  card(a,x,y,cw,ch,i?soft.r:soft.t,col);
+  const panel=card(a,x,y,cw,ch,i?soft.r:soft.t,col);
   text(a,x+cw/2,y+(long?53:46),(i?'B':'A')+'의 기준 '+thr+'%',long?44:34,col);
   const artY=y+(long?75:62),personW=long?154:122;
   icon(a,i?'personB':'personA','8 9 104 175',x+cw*.27-personW/2,artY,personW,long?155:116);
@@ -333,10 +333,11 @@ function umbrellaPanels(o,previous=false){
   const tx=bx+bw*thr/100,fx=bx+bw*.7;
   line(a,tx,by-12,tx,by+21,R,5,'7 6');
   line(a,fx,by-5,fx,by+22,K,4);
-  text(a,bx,by+70,'0%',long?35:34,GR,800,'start');
-  text(a,bx+bw,by+70,'100%',long?35:34,GR,800,'end');
-  const result=box(a,x+cw*.24,by+(long?34:63),cw*.44,long?52:38,i?'안 챙겨요':'챙겨요',col,'#fff',long?39:34);
-  return {a,question,chosen,result,threshold:thr};
+  text(a,bx,by+70,'0%',long?35:34,GR,800,'start').setAttribute('data-umbrella-scale','');
+  text(a,bx+bw,by+70,'100%',long?35:34,GR,800,'end').setAttribute('data-umbrella-scale','');
+  const result=box(a,x+cw*.24,by+(long?34:89),cw*.44,long?52:38,i?'안 챙겨요':'챙겨요',col,'#fff',long?39:34);
+  result.setAttribute('data-umbrella-result','');
+  return {a,question,chosen,result,panel,baseHeight:ch};
  });
  if(previous){
   for(const box of boxes)box.chosen.setAttribute('opacity',0);
@@ -359,7 +360,8 @@ SCENES.L05=scene('우산을 챙길까요?',o=>{
   const when=i?closing:opening;
   hide(item.question,when,.30);
   show(item.chosen,when,.47);
-  show(item.result,when+.12,.3);
+  if(!long)step(when,u=>item.panel.setAttribute('height',item.baseHeight+25*u),.37);
+  show(item.result,when+(long?.12:.30),long?.30:.25);
  }
  const [a]=boxes;
  step(opening,u=>{const pivotX=(long?76:32)+(long?654:370)*.70,pivotY=(long?272:238)+(long?141:110);
@@ -368,9 +370,9 @@ SCENES.L05=scene('우산을 챙길까요?',o=>{
  const h2=text(p,w/2,long?70:63,'확률은 같아도 기준이 달라요',long?46:38,K);
  hide(heading,'확률은 칠십 퍼센트로',.2);
  show(h2,at('확률은 칠십 퍼센트로')+.2);
- const strip=group(p),y=long?651:546,ww=long?530:321,left=long?174:48, right=w-left-ww;
- card(strip,left,y,ww,long?70:76,soft.t,TEAL);
- card(strip,right,y,ww,long?70:76,soft.r,R);
+ const strip=group(p),y=long?651:568,ww=long?530:321,left=long?174:48, right=w-left-ww;
+ card(strip,left,y,ww,long?70:66,soft.t,TEAL);
+ card(strip,right,y,ww,long?70:66,soft.r,R);
  const aicon=cloud(strip,left+64,y+36,long?.36:.30);
  text(strip,left+ww*.56,y+49,'① 확률 알기',long?40:34,TEAL);
  arrowTo(strip,w/2-42,y+34,w/2+40,y+34,K,long?6:4);
@@ -926,5 +928,19 @@ SCENES.S3E=scene('확률 곡선은 어떻게 그릴까요?',o=>{
  text(q,408,179,'?',58,TEAL);
  show(q,'어떻게 그릴까요');
 });
-for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D'])SCENES[id]={init(){},frame(){}};
+for(const id of ['S1C','S1D']){
+ SCENES[id]={
+  init(){
+   const next=document.getElementById('ctanext');
+   const label=next?.firstElementChild;
+   if(!label)return;
+   const title=next.textContent.slice(label.textContent.length);
+   const cut=title.indexOf(' 확률이 ');
+   if(cut<0)return;
+   next.replaceChildren(label,title.slice(0,cut+1),document.createElement('br'),title.slice(cut+1));
+  },
+  frame(){}
+ };
+}
+for(const id of ['S2C','S2D','S3C','S3D'])SCENES[id]={init(){},frame(){}};
 })();
