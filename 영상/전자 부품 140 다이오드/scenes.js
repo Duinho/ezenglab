@@ -25,9 +25,9 @@ function card(p,x,y,w,h,fill='#fff',stroke='#d2ddd6') {return rect(p,x,y,w,h,fil
 function banner(p,x,y,w,h,s,col=C.t,fill=L.t,size=40) {
  const a=group(p);card(a,x,y,w,h,fill,col);text(a,x+w/2,y+h/2+size*.35,s,size,col,800);return a;
 }
-function tag(p,x,y,n,w=128,h=48){
+function tag(p,x,y,n,w=128,h=48,size=29){
  const a=group(p);rect(a,x,y,w,h,conceptColors[n-1],'none',h/2);
- text(a,x+w/2,y+h*.72,'개념 '+n,29,'#fff',800);return a;
+ text(a,x+w/2,y+h*.72,'개념 '+n,size,'#fff',800);return a;
 }
 function arrowTo(p,x,y,x2,y2,color=C.o,sw=6){const pen=arrow(p,x,y,x2,y2,color,sw);pen(1);}
 function hole(p,x,y,r=17){const a=circle(p,x,y,r,'#fff',C.g,4,'7 5');a.setAttribute('data-hole','');return a;}
@@ -85,7 +85,7 @@ function scene(title,fn,badge=0){
   card(p,8,8,w-16,h-16,'#fff',c.long?C.g:'#d4dfd9');
   rect(p,16,16,w-32,c.long?78:69,'#eef8f2','none',20);
   text(p,w/2,c.long?70:64,title,c.long?46:39,C.k,800);
-  if(badge)tag(p,30,c.long?28:25,badge,c.long?138:120,44);
+  if(badge)tag(p,30,c.long?28:25,badge,c.long?138:120,44,c.long?29:34);
   const defs=el('defs',{},p);
   for(const [id,color] of [['b',C.b],['r',C.r],['o',C.o],['g',C.g],['k',C.k]]){
    const m=el('marker',{id:'a'+id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},defs);
@@ -117,7 +117,7 @@ function resistor(p,x,y1,y2){
 function circuit(p,x,y,w,h,{value='5V',res=true}={}){
  const left=x,right=x+w,top=y,bottom=y+h,cy=y+h/2,cx=x+w*.53;
  const g=group(p);g.setAttribute('data-diode-loop','');
- path(g,'M'+left+' '+(cy-32)+'V'+top+'H'+(cx-37)+'M'+(cx+37)+' '+top+'H'+right+'V'+(res?cy-66:bottom)+'M'+right+' '+(res?cy+66:bottom)+'V'+bottom+'H'+left+'V'+(cy+32),C.k,6);
+ path(g,'M'+left+' '+(cy-13)+'V'+top+'H'+(cx-37)+'M'+(cx+37)+' '+top+'H'+right+'V'+(res?cy-66:bottom)+'M'+right+' '+(res?cy+66:bottom)+'V'+bottom+'H'+left+'V'+(cy+12),C.k,6);
  const power=group(g);battery(power,left,cy,value);
  if(res)resistor(g,right,cy-66,cy+66);
  const diode=symbol(g,cx,top,75,C.g);
@@ -182,15 +182,16 @@ function atomGrid(p,x,y,spread=144,center='Si',vacant=false){
 
 SCENES.L01=scene('작은 부품 하나를 거꾸로 꽂으면',o=>{
  const {p,w,step,show,animate,at}=o;
+ card(p,w/2-440,124,880,444,'#e5f4e8','#c4dec9');
  const loop=circuit(p,w/2-290,180,580,338);
  animate(t=>loop.g.setAttribute('opacity',1-.47*Math.sin(Math.PI/2*E.prog(t,at('아무 반응이 없어요'),.6))+.47*E.prog(t,at('거꾸로 꽂았을'),.75)));
  step('거꾸로 꽂았을',u=>loop.rotate(180*(1-u)),.82);
- const live=at('거꾸로 꽂았을')+.8;animate(t=>loop.flow(t,live));
+ const live=at('거꾸로 꽂았을')+.8;animate(t=>t<live?loop.flow(t,-1,0):loop.flow(t,live));
  const checks=group(p);bulb(checks,loop.left+78,loop.cy);bulb(checks,loop.right-74,loop.cy);
  const checkMarks=Array.from(checks.children);
  checkMarks.forEach((n,i)=>show(n,at('하나씩 확인해 보니')+i*.62));
  const wrong=group(p);circle(wrong,loop.cx,loop.top,53,'none',C.r,6);
- text(wrong,loop.cx+123,loop.top+14,'거꾸로',42,C.r,800);
+ text(wrong,loop.cx+157,loop.top+84,'거꾸로',42,C.r,800);
  show(wrong,'작은 부품 하나를');o.hide(wrong,live,.35);
  show(banner(p,w/2-301,600,602,92,'다이오드',C.g,L.g,60),'다이오드를');
 });
@@ -206,11 +207,11 @@ SCENES.L03=scene('전류를 한쪽으로만 흘려요',o=>{
  const rx=465;line(both,rx-121,by+51,rx-56,by+51,C.k,6);line(both,rx-5,by+51,rx+60,by+51,C.k,6);
  rect(both,rx-57,by+32,52,38,'#e9bd80',C.k,7,4);
  circle(both,rx+102,by+51,30,'#c7d9ee',C.k,4);line(both,rx+102,by+50,rx+118,by+34,C.k,5);
- arrowTo(both,rx,by+104,rx-96,by+104,C.b);arrowTo(both,rx,by+104,rx+96,by+104,C.b);
+ arrowTo(both,rx,by+87,rx-96,by+87,C.b);arrowTo(both,rx,by+87,rx+96,by+87,C.b);
  text(both,rx,by+155,'방향 없음',42,C.b,800);show(both,'저항과 가변저항은');
  const one=group(p);card(one,w-250-cw,by,cw,185,L.g,C.g);const ox=w-465;
  line(one,ox-123,by+50,ox+123,by+50,C.k,5);symbol(one,ox,by+50,49,C.g);
- arrowTo(one,ox-96,by+104,ox+96,by+104,C.o);
+ arrowTo(one,ox-96,by+87,ox+96,by+87,C.o);
  text(one,ox,by+155,'방향 있음',42,C.g,800);show(one,'방향이 있어요');
 });
 function tireSetup({c,p,w}){
@@ -243,7 +244,7 @@ SCENES.L05=scene('공기는 들어가는데',o=>{
   const a=group(layers);card(a,x,y,bW,bH,fill,color);
   text(a,x+bW/2,y+54,heading,c.long?39:34,color,800);
   const size=c.long?231:214;stamp(a,key,'0 0 240 240',x+(bW-size)/2,y+68,size,size);
-  text(a,x+bW/2,y+bH-25,desc,c.long?35:30,color,800);
+  text(a,x+bW/2,y+bH-25,desc,c.long?35:34,color,800);
   return show(a,when,.6);
  };
  shape(c.long?145:29,'① 펌프로 넣을 때','밖에서','valveOpen','밖에서 밀면 판이 열려요',C.g,L.g);
@@ -253,7 +254,7 @@ SCENES.L05=scene('공기는 들어가는데',o=>{
  card(foot,c.long?200:30,fy,c.long?1120:760,fh,L.t,C.t);
  const sym=group(foot);line(sym,w/2-124,fy+42,w/2+124,fy+42,C.k,4);symbol(sym,w/2,fy+42,53,C.g);
  step('다이오드는',u=>sym.setAttribute('transform','translate('+((1-u)*150)+' 0)'));
- text(foot,w/2,fy+fh-18,'밸브 = 다이오드 · 미는 힘 = 전압',c.long?37:31,C.t,800);
+ text(foot,w/2,fy+fh-18,'밸브 = 다이오드 · 미는 힘 = 전압',c.long?37:34,C.t,800);
  show(foot,'다이오드는');
  const stream=group(foot);arrowTo(stream,w/2+141,fy+37,w/2+271,fy+37,C.o);
  arrowTo(stream,w/2-141,fy+37,w/2-270,fy+37,C.gray);line(stream,w/2-215,fy+18,w/2-215,fy+56,C.r,7);
@@ -358,7 +359,7 @@ SCENES.L10=scene('N형은 전자가 하나 남아요',o=>{
  const start=at('하나 남고'),go=at('돌아다녀요');
  animate(t=>{
   const u=E.ease(E.prog(t,start,.63)),theta=E.ease(E.prog(t,go,2.4))*Math.PI*2;
-  const dx=E.lerp(64,244,u)*Math.cos(theta),dy=E.lerp(58,108,u)*Math.sin(theta)+90;
+  const dx=E.lerp(64,284,u)*Math.cos(theta),dy=E.lerp(140,11,u)+248*Math.sin(theta);
   travel.setAttribute('transform','translate('+(x+dx)+' '+(y+dy)+')');travel.setAttribute('opacity',u);
   nm.setAttribute('opacity',t<go?1:0);
  });
@@ -391,7 +392,7 @@ function bus(o){
 }
 SCENES.L11=scene('P형은 빈자리가 움직여요',o=>{
  const {p,w,c,show}=o;
- const inner=group(p);const x=c.long?600:313,y=c.long?251:225,spread=c.long?122:106;
+ const inner=group(p);const x=c.long?600:313,y=c.long?251:234,spread=c.long?122:128;
  const small=group(inner,'translate('+x+' '+y+') scale(.79) translate('+(-x)+' '+(-y)+')');
  const grid=atomGrid(small,x,y,spread,'B',true);
  const h=grid.a.querySelector('[data-hole]');
@@ -510,6 +511,16 @@ SCENES.L15=scene('거꾸로 꽂으면',o=>{
  const {p,c,w,show,hide,step,animate,at}=o;
  const loop=diodeLessonCircuit(o);
  const fwd=circuitLabels(o,loop),turn=at('방향만 바꿔'),stop=at('거의 영이에요'),dormant=at('끊어진 것처럼');
+ const before=p.querySelector('text');
+ before.textContent=c.long?'5V와 1킬로옴을 이으면':'정방향이면 전류가 흘러요';
+ hide(before,turn,.18);
+ show(text(p,w/2,c.long?70:64,'거꾸로 꽂으면',c.long?46:39,C.k,800),turn+.19);
+ if(c.long){
+  hide(banner(p,270,141,380,64,'정방향',C.g,L.g,40),turn,.18);
+  hide(banner(p,897,240,556,89,'다이오드: 약 0.7V',C.g,L.g,41),turn,.23);
+  hide(banner(p,897,359,556,89,'저항: 5 - 0.7 = 4.3V',C.o,L.o,41),turn,.23);
+  hide(banner(p,897,478,556,89,'전류: 4.3V ÷ 1킬로옴 = 4.3mA',C.o,L.o,35),turn,.23);
+ }
  step(turn,u=>loop.rotate(180*u),.78);
  animate(t=>loop.flow(t,0,stop));
  step(dormant,u=>loop.g.setAttribute('opacity',1-u*.49),.65);
@@ -517,7 +528,7 @@ SCENES.L15=scene('거꾸로 꽂으면',o=>{
  show(text(p,loop.right+37,loop.cy+17,'0V',42,C.gray,800,'start'),'저항에도');
  const zero=banner(p,c.long?916:129,c.long?389:540,c.long?465:562,76,'전류 ≈ 0',C.r,L.r,45);
  show(zero,stop);
- const title=banner(p,c.long?270:191,c.long?141:126,c.long?380:424,64,'거꾸로 꽂으면',C.r,L.r,40);show(title,turn);
+ const title=banner(p,c.long?270:191,c.long?141:126,c.long?380:424,64,'거꾸로 꽂으면',C.r,L.r,40);show(title,turn+.19);
  const note=banner(p,c.long?900:207,c.long?513:153,c.long?497:416,69,'띠 방향 확인!',C.r,L.r,42);
  show(note,'방향부터 확인하는');
  if(!c.long){
@@ -556,11 +567,11 @@ SCENES.L16=scene('지키는 대신 내주는 0.7V',o=>{
  const block=group(p);arrowTo(block,310,534,450,534,C.o,7);line(block,471,511,471,559,C.r,9);show(block,'반대여도');
  const side=group(p);card(side,720,167,731,365,'#f9fbf9');
  battery(side,849,365,'9V',false);
- path(side,'M849 333V275H1015M1085 275H1295V297M1295 400V465H849V397',C.k,5);
+ path(side,'M849 352V275H1015M1085 275H1295V297M1295 400V465H849V377',C.k,5);
  symbol(side,1050,275,66,C.g);card(side,1199,298,192,101,L.t,C.t);text(side,1295,338,'회로',40,C.t,800);
  show(side,'구 볼트 건전지');
  show(text(side,1295,379,'약 8.3V',34,C.o,800),'팔 점 삼 볼트만');
- const loss=text(side,1050,232,'-0.7V',45,C.r,800);const b=at('내주는 셈이에요');
+ const loss=text(side,1050,211,'-0.7V',42,C.r,800);const b=at('내주는 셈이에요');
  o.animate(t=>loss.setAttribute('opacity',t<b?0:.73+.27*Math.cos((t-b)*10)));
  show(banner(p,71,590,1378,51,'거꾸로 끼우면 역방향이라 전류가 안 흘러요',C.r,L.r,34),'전류가 흐르지 않아');
  show(banner(p,71,654,1378,53,'대신 바르게 끼우면 약 0.7V를 내줘요',C.g,L.g,34),'대신 바르게');
@@ -708,14 +719,14 @@ SCENES.S1E=scene('다이오드 속에도 판이 있을까요?',o=>{
  text(p,216,576,'밸브',41,C.g,800);
  line(p,477,373,759,373,C.k,7);symbol(p,618,373,87,C.g);
  text(p,618,576,'다이오드',41,C.g,800);
- const q=group(p);circle(q,618,298,92,'#f5fdf7',C.t,8);
- line(q,683,363,742,422,C.t,12);text(q,618,334,'?',94,C.t,800);
+ const q=group(p);circle(q,652,250,76,'#f5fdf7',C.t,8);
+ line(q,610,311,580,349,C.t,11);text(q,652,281,'?',80,C.t,800);
  show(q,'판이 들어 있을까요');
- step('판이 들어 있을까요',u=>q.setAttribute('transform','translate('+(113*(1-u))+' '+(-84*(1-u))+')'),.7);
+ step('판이 들어 있을까요',u=>q.setAttribute('transform','translate('+(55*(1-u))+' '+(-42*(1-u))+')'),.7);
 });
 SCENES.S2A=scene('빈자리도 움직일까요?',o=>{
  const {p,show,hide,step,animate,at}=o;
- const center=body(p,410,330,334,122,155).a;
+ const center=body(p,410,330,334,122,110).a;
  const s=at('반도체 부품 안에는');
  step(s,u=>center.setAttribute('transform','translate(410 330) scale('+(1+.42*u)+') translate(-410 -330)'),.9);
  hide(center,s+.55,.5);
@@ -726,7 +737,7 @@ SCENES.S2A=scene('빈자리도 움직일까요?',o=>{
  const t1=at('빈자리가');
  animate(t=>a.forEach((n,i)=>n.setAttribute('stroke-width',t>=t1?4+3*Math.sin((t-t1)*9-i*.62)**2:4)));
  show(holes,s+.45,.5);
- show(text(p,652,448,'?',79,C.g,800),'어떻게 움직일');
+ show(text(p,690,502,'?',65,C.g,800),'어떻게 움직일');
 });
 SCENES.S2E=scene('맞붙이면 무슨 일이 생길까요?',o=>{
  const {p,show,step}=o;
@@ -758,7 +769,7 @@ SCENES.S3E=scene('왜 한쪽으로만 열릴까요?',o=>{
  line(zoom,loop.cx-98,300,loop.cx+98,300,C.k,6);
  const s=symbol(zoom,loop.cx,300,110,C.g);
  s.setAttribute('transform','rotate(180 '+loop.cx+' 300)');
- const q=text(zoom,loop.cx,399,'?',77,C.t,800);
+ const q=text(zoom,loop.cx,408,'?',52,C.t,800);
  show(q,'열릴까요');
  step('왜 한쪽으로만',u=>{
   zoom.setAttribute('transform','translate('+loop.cx+' 300) scale('+(.46+.54*u)+') translate('+(-loop.cx)+' -300)');
