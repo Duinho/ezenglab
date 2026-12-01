@@ -341,7 +341,7 @@ def main():
     host_svg = open(os.path.join(HERE, "characters", "sojang_face.svg"), encoding="utf-8").read() if not a.no_host else ""
     cssf = os.path.join(a.folder, "style.css")
     extra_css = open(cssf, encoding="utf-8").read() if os.path.exists(cssf) else ""
-    lib = "\n".join(Path(HERE, name).read_text(encoding="utf-8") for name in ("text_notation.js", "lib.js", "intro.js"))
+    lib = "\n".join(Path(HERE, name).read_text(encoding="utf-8") for name in ("text_notation.js", "lib.js", "intro.js", "render_layout.js"))
     scn = open(os.path.join(a.folder, "scenes.js"), encoding="utf-8").read()
     html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style><style>{extra_css}</style></head><body>
 <div id="stage"></div>{hook}<div id="host">{host_svg}</div><div id="sub"></div>
@@ -398,8 +398,24 @@ def main():
         rep["rendered_text"] = texts.report()
         return rep
 
+    def capture_layout(pg, f0, f1):
+        """Read coordinates from the same page and video frames as the imagery."""
+        pg.evaluate("resetScene()")
+        frames = []
+        # Include the last frame before the transition. Visual fingerprints use the
+        # same half-second stride, including on cached segments.
+        for frame in sorted(set(range(f0, f1, FPS // 2)) | {f1 - 1}):
+            stamp = frame / FPS
+            data = pg.evaluate("t => { render(t); return captureLayout(); }", stamp)
+            if data["elements"]:
+                frames.append({"time": round((frame - f0) / FPS, 4), **data})
+        return frames
+
     def merge(sid, f0, rep):
         t0 = f0 / FPS
+        metadata = report.setdefault("layout_metadata", {"version": 1, "scenes": {}})
+        metadata["scenes"][sid] = [{**frame, "time": round(t0 + frame["time"], 4)}
+                                   for frame in rep["layout_metadata"]]
         merge_text(report, sid, t0, rep["rendered_text"])
         report["subtitle_max_lines"] = max(report["subtitle_max_lines"], rep.get("subtitle_max_lines", 0))
         report["subtitle_over_1line"] += [[round(t0 + x[0], 2)] + x[1:] for x in rep.get("subtitle_over_1line", [])]
@@ -474,7 +490,9 @@ def main():
         report["이어진 전환"] = join_same_scenes(pg)
         if whole:
             for sid, f0, f1 in segs:
-                merge(sid, f0, check_range(pg, f0, f1, os.path.join(work, "f")))
+                rep = check_range(pg, f0, f1, os.path.join(work, "f"))
+                rep["layout_metadata"] = capture_layout(pg, f0, f1)
+                merge(sid, f0, rep)
         else:
             for sid, f0, f1 in segs:
                 fp = fingerprint(pg, f0, f1)
@@ -484,10 +502,17 @@ def main():
                 ofp = np.load(cf) if os.path.exists(cf) else None
                 if not a.full and old and same_fp(ofp, fp) and old["frames"] == f1 - f0 and os.path.exists(cv):
                     old["report"]["rendered_text"] = cached_text(old["report"].get("rendered_text"), f1-f0)
+                    if old["report"].get("layout_version") != 1:
+                        old["report"]["layout_metadata"] = capture_layout(pg, f0, f1)
+                        old["report"]["layout_version"] = 1
+                        with open(cj, "w", encoding="utf-8") as stream:
+                            json.dump(old, stream, ensure_ascii=False)
                     merge(sid, f0, old["report"]); reused.append(sid); continue
                 d = os.path.join(work, "f_" + sid); os.makedirs(d, exist_ok=True)
                 pg.evaluate("resetScene()")
                 rep = check_range(pg, f0, f1, d)
+                rep["layout_metadata"] = capture_layout(pg, f0, f1)
+                rep["layout_version"] = 1
                 if not same_fp(fingerprint(pg, f0, f1), fp):   # 같은 순간을 두 번 찍어도 같은지(지문 신뢰성)
                     report.setdefault("fingerprint_unstable", []).append(sid)
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", str(f0), "-i", os.path.join(d, "%05d.jpg"),
@@ -523,6 +548,8 @@ def main():
     total = report["최종 출력 처리"]["duration"]
     n = report["최종 출력 처리"]["frames"]; report["frames"] = n
     trim_text(report, n)
+    for sid, frames in report.get("layout_metadata", {}).get("scenes", {}).items():
+        report["layout_metadata"]["scenes"][sid] = [frame for frame in frames if frame["time"] < total]
     for scene in tl:
         scene["dur"] = round(max(0, min(scene["dur"], total-scene["start"])), 4)
     json.dump({"timeline": [{k: v for k, v in s.items() if k != "words"} for s in tl], "report": report},
