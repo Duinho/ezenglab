@@ -134,8 +134,24 @@ window.render = function (t) {
   // 자막은 말보다 먼저 뜬다(팀장님 2026-11-05: 자막이 나오고 음성이 나와야 함). 겹치는 순간에는 뒤 구절을 보여 줌
   let ph = null; for (const p of sc.phrases) if (lt >= p.start - SUB_LEAD && lt < p.end + .25) ph = p;
   const txt = ph ? ph.text : '';
-  if (sub.dataset.t !== txt) { sub.dataset.t = txt; sub.innerHTML = txt ? '<span></span>' : '';
-    if (txt) { const box = sub.firstChild; txt.split(' ').forEach((w, i) => { if (i) box.appendChild(document.createTextNode(' ')); const e = document.createElement('i'); e.textContent = w; e.style.fontStyle = 'normal'; box.appendChild(e); }); TextNotation.normalize(box); } }
+  const shortBreak = TL.layout === 'short' && SCENES[sc.id].shortSubtitleBreaks?.[txt];
+  const breakKey = shortBreak ? String(shortBreak) : '';
+  if (sub.dataset.t !== txt || sub.dataset.breakAt !== breakKey) {
+    sub.dataset.breakAt = breakKey;
+    sub.dataset.t = txt;
+    sub.innerHTML = txt ? '<span></span>' : '';
+    if (txt) {
+      const box = sub.firstChild;
+      txt.split(' ').forEach((word, index) => {
+        if (index) box.appendChild(index === shortBreak ? document.createElement('br') : document.createTextNode(' '));
+        const token = document.createElement('i');
+        token.textContent = word;
+        token.style.fontStyle = 'normal';
+        box.appendChild(token);
+      });
+      TextNotation.normalize(box);
+    }
+  }
   TextNotation.normalize(document.body); // HTML·SVG·훅·끝카드·동적 글자 모두 공통 처리
 };
 // 자막의 저항 단위도 기호로(영상_제작_기준: 화면·자막 모두 Ω, 킬로옴은 kΩ(SI 소문자 k), 팀장님 2026-11-12·11-14).

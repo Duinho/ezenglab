@@ -123,8 +123,8 @@ function reference(g,x,y,text,color=TEAL,down=false){
  label(layer,g.X(x)+22,g.Y(y)+(down?33:-18),text,27,color,'start');
  return layer;
 }
-function panelRows(o,x,y,w,rows,height=69){
- const box=card(o.p,x,y,w,rows.length*height+22);
+function panelRows(o,x,y,w,rows,height=69,padding=22){
+ const box=card(o.p,x,y,w,rows.length*height+padding);
  rows.forEach(({content,cue,color=INK,at=.2,size=32},i)=>{
   const yy=y+15+(i+1)*height;
   const item=group(box);
@@ -154,8 +154,8 @@ SCENES.L01=frame('로지스틱 회귀 계산편',o=>{
  const g=axes(o.p,180,195,770,378);
  curve(g,t=>sig(t,27));days(g);
  o.show(reference(g,29,sig(29,27),'88%',TEAL,true),'곡선 높이를 보고',.18);
- o.show(textCard(o.p,1010,249,357,98,'88% = ?',GREEN,PALE_GREEN,48),'어떻게 계산할까요',.52);
- o.show(textCard(o.p,1010,388,357,91,'직접 계산해요',BLUE,PALE_BLUE,35),'직접 계산해',.72);
+ o.show(textCard(o.p,1010,249,357,98,'88% = ?',GREEN,'#d6eadf',48),'어떻게 계산할까요',.52);
+ o.show(textCard(o.p,1010,388,357,91,'직접 계산해요',BLUE,'#d3e3f3',35),'직접 계산해',.72);
  o.step('눈으로 읽지 않아요',u=>g.g.setAttribute('opacity',1-u*.35),.45);
 });
 SCENES.L03=frame('기온을 확률로, 확률을 다시 기온으로',o=>{
@@ -278,7 +278,7 @@ SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
 SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  const g=probabilityGraph(o);
  const x=o.long?826:84,y=o.long?245:501,w=o.long?580:652;
- probFormula(o.p,o.long?x+w/2:455,o.long?y-37:133,o.long?36:29);
+ probFormula(o.p,o.long?x+w/2:430,o.long?y-37:133,o.long?36:29);
  panelRows(o,x,y,w,[
   {content:'아주 크면   1 ÷ (1 + 0) → 100%',cue:'아주 크면',at:.21,size:o.long?34:26},
   {content:'아주 작으면   1 ÷ (아주 큰 수) → 0%',cue:'아주 작으면',at:.38,size:o.long?34:26},
@@ -291,26 +291,31 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  o.step('아주 작으면',u=>{small.setAttribute('cx',g.X(-5.8*u));small.setAttribute('cy',g.Y(sig(-5.8*u)));},.41,.76);
  o.show(dot(g.layer,g.X(0),g.Y(50),11,GREEN),'영이면',.57);
  const invalid=group(g.g);
- line(invalid,g.X(-4.8),g.Y(-12),g.X(4.8),g.Y(120),BLUE,'',4);
+ const comparison=line(invalid,g.X(o.long?-4.8:-5.4),g.Y(-12),g.X(o.long?4.8:5.4),g.Y(120),BLUE,'',4);
+ if(!o.long)comparison.setAttribute('data-layout-role','line');
  o.show(invalid,'백이십 퍼센트',.83);
 },2);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
  const geo=o.long?[873,270,470,266]:[175,157,509,238];
  const g=axes(o.p,...geo,{axisBelow:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
- const x=o.long?94:93,y=o.long?265:491,w=o.long?700:632;
- label(o.p,o.long?446:476,o.long?218:137,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
+ const x=o.long?94:93,y=o.long?265:465,w=o.long?700:632;
+ label(o.p,o.long?446:455,o.long?218:137,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:28},
   {content:'② 점수 = ln 9 ≈ 2.2',cue:'이 점 이',at:.52,size:o.long?36:28},
   {content:'③ 기온 = 27 + 2.2 ≈ 29.2°C',cue:'이십구 점 이',at:.68,size:o.long?35:28,color:GREEN}
- ],o.long?69:44);
+ ],o.long?69:41,o.long?22:12);
  const odds=group(o.p);
- const width=o.long?35:13,start=o.long?272:487,barY=o.long?519:101;
+ if(!o.long)odds.setAttribute('data-layout-role','shape');
+ const width=o.long?35:13,start=o.long?272:208,barY=o.long?519:221;
  for(let i=0;i<10;i++)rect(odds,start+i*(width+3),barY,width,o.long?24:13,i===9?BLUE:ORANGE,'none',3);
  o.show(odds,'오즈를 구해요',.22);
  if(o.long){
   o.show(textCard(o.p,111,537,105,55,'ln',BLUE,PALE_BLUE,35),'엘엔 버튼이에요',.42);
   o.show(textCard(o.p,288,617,898,64,'로짓 = ln(오즈) · 1944년 버크슨 · 점수의 이름',GRAY,'#f1f1f1',33),'로짓이라고',.82);
+ }else{
+  o.show(textCard(o.p,376,204,63,45,'ln',BLUE,PALE_BLUE,35),'엘엔 버튼이에요',.42);
+  o.show(textCard(o.p,93,601,632,34,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
  }
  const result=reference(g,27+Math.log(9),90,'',RED);
  label(result,g.X(27+Math.log(9))+18,g.Y(90)+63,'29.2°C',25,RED,'start');
@@ -439,4 +444,7 @@ SCENES.S3A=frame('확률에서 기온을 거꾸로 구해요',o=>{
 });
 SCENES.S3E=frame('곡선은 무엇으로 채점할까요?',o=>scoreQuestion(o,'어떻게 채점할까요'));
 for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D'])SCENES[id]={init(){},frame(){}};
+const probabilitySubtitleBreaks = {'확률은 1 ÷ (1 + e의 -점수 제곱)이에요': 3};
+SCENES.L08.shortSubtitleBreaks = probabilitySubtitleBreaks;
+SCENES.S2A.shortSubtitleBreaks = probabilitySubtitleBreaks;
 })();

@@ -37,17 +37,27 @@ window.captureLayout = function(root = document.getElementById('stage')) {
     }
     if (ancestors.length) row.ancestors = ancestors;
     if (layoutTarget) row.target = layoutTarget;
+    const lineEndpoints = (line) => {
+      const matrix = line.getScreenCTM();
+      if (!matrix) return null;
+      return [[line.x1.baseVal.value, line.y1.baseVal.value],
+        [line.x2.baseVal.value, line.y2.baseVal.value]].map(([x, y]) => {
+        const point = new DOMPoint(x, y).matrixTransform(matrix);
+        return [round(point.x), round(point.y)];
+      });
+    };
+    if (role === 'line' && node.localName === 'line') {
+      const endpoints = lineEndpoints(node);
+      if (endpoints) {
+        row.segment = endpoints;
+        row.stroke_width = round(pad * 2);
+      }
+    }
     if (layoutConnector) {
       const connector = nodes.find((element) => element.dataset.layoutId === layoutConnector);
       if (connector?.localName === 'line' && visible(connector)) {
-        const matrix = connector.getScreenCTM();
-        if (matrix) {
-          row.connector = [[connector.x1.baseVal.value, connector.y1.baseVal.value],
-            [connector.x2.baseVal.value, connector.y2.baseVal.value]].map(([x, y]) => {
-            const point = new DOMPoint(x, y).matrixTransform(matrix);
-            return [round(point.x), round(point.y)];
-          });
-        }
+        const endpoints = lineEndpoints(connector);
+        if (endpoints) row.connector = endpoints;
       }
     }
     elements.push(row);
