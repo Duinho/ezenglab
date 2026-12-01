@@ -806,7 +806,7 @@ function bananaPhone(p,x,y,w,h){
 }
 function pixels(p,x,y,r,rows=3,cols=4){
  const g=group(p),tag='led-pixel-window';
- const defs=p.querySelector('defs');
+ const defs=p.closest('svg').querySelector('defs');
  const clip=el('clipPath',{id:tag},defs);
  circle(clip,x,y,r-5,'#fff');
  circle(g,x,y,r,'#263039','#a0bbc2',5);
@@ -862,7 +862,7 @@ SCENES.L13=scene('화면에 물 한 방울',o=>{
  const {p,long,at,show,hide,step}=o;
  const phase=group(p),px=long?135:55,py=long?194:142,pw=long?443:297,ph=long?404:321;
  bananaPhone(phase,px,py,pw,ph);
- const dx=px+pw*.64,dy=py+ph*.48,drop=group(phase);
+ const dx=px+pw*.64,dy=py+ph*.64,drop=group(phase);
  path(drop,'M'+dx+' '+(dy-47)+'q51 65 0 69q-49 -4 0 -69Z','#67a4ca',4,'#cce7f8');
  path(drop,'M'+(dx-13)+' '+(dy-7)+'q6 -13 13 -21','#fff',4);
  show(drop,'한 방울 떨어뜨려',.26);
@@ -872,7 +872,7 @@ SCENES.L13=scene('화면에 물 한 방울',o=>{
  line(detail,dx+29,dy-10,x-r-9,y-r*.42,'#657e89',5,'11 8');
  pixels(detail,x,y,r);
  txt(detail,x,long?594:479,'노랗게 보이는 곳',long?44:37,O);
- const subtitle=badge(detail,long?864:431,long?626:497,long?390:330,long?68:60,'노란 점이 없어요',V,BG.purple,long?42:37);
+ const subtitle=badge(detail,long?864:431,long?622:497,long?390:330,60,'노란 점이 없어요',V,BG.purple,long?42:37);
  show(subtitle,'노란 점이 없어요');
  show(detail,'크게 보여 줘요',.55);
  show(txt(phase,long?760:410,long?724:625,'화면마다 점의 모양과 배열은 조금씩 달라요',long?36:32,GR,600),'노란 점이 없어요');
@@ -1025,10 +1025,11 @@ SCENES.L15={init(c){
  };
 },frame(c,t){this.update(t);}};
 
-function unoBoard(p){
+function unoBoard(p,spaceForPinLabel=false){
  const b=group(p);
  path(b,'M109 257H539L590 307V557L547 598H105V272Z','#205158',8,'#338b8b');
- rect(b,78,325,109,103,'#d1d8d8','#527174',11,5);
+ const socket=rect(b,78,spaceForPinLabel?377:325,109,spaceForPinLabel?92:103,'#d1d8d8','#527174',11,5);
+ socket.dataset.usbSocket='';
  rect(b,84,470,72,62,'#313d3c','#1d2d2c',9,5);
  rect(b,250,381,212,77,'#2d4244','#213335',8,4);
  for(let i=0;i<10;i++){
@@ -1049,13 +1050,13 @@ function pwmPath(x,y,portion){
 
 SCENES.L16=scene('아두이노에서 켜고 밝기 바꾸기',o=>{
  const {p,show,hide,at,animate}=o;
- card(p,41,166,710,516,'#f9fcf9',BORDER);
- card(p,775,166,698,204,'#fff6e6','#e2d1aa');
+ card(p,41,147,710,535,'#f9fcf9',BORDER);
+ card(p,775,147,698,223,'#fff6e6','#e2d1aa');
  card(p,775,386,698,296,'#edfaf7','#bddcd8');
- const b=unoBoard(p);b.setAttribute('transform','translate(23 114) scale(.82 .74)');
+ const b=unoBoard(p,true);b.setAttribute('transform','translate(23 114) scale(.82 .74)');
  const pin=187.82,ground=438.74, yPin=317.5;
  const v=group(p);terminal(v,pin,yPin,TEAL);terminal(v,ground,yPin,G);
- txt(v,pin,374,'9번 핀',34,'#fff');
+ txt(v,pin,374,'9번 핀',34,'#fff').dataset.wireLabel='';
  txt(v,ground,374,'GND',34,'#fff');
  const input=path(p,'M'+pin+' '+yPin+'V210H280',TEAL,7);
  const res=icon(p,'zig',280,210,.78);
@@ -1063,12 +1064,13 @@ SCENES.L16=scene('아두이노에서 켜고 밝기 바꾸기',o=>{
  icon(led,'red',0,0);
  line(led,-14,95,-14,237,'#888',7);line(led,14,95,14,179,'#888',7);
  const plus=path(p,'M373.6 210H424V277.65H482.7',TEAL,7);
- const minus=path(p,'M495.3 251.55H550V297H'+ground+'V'+yPin,G,7);
- txt(p,315,193,'220Ω',34,TEAL);
- txt(p,630,228,'긴 다리 (+)',33,TEAL);
- txt(p,630,269,'짧은 다리 (−)',33,G);
- line(p,568,213,520,240,TEAL,3);
- line(p,564,260,545,251.6,G,3);
+ const minus=path(p,'M495.3 251.55H530V297H'+ground+'V'+yPin,G,7);
+ for(const wire of [input,plus,minus])wire.dataset.arduinoWire='';
+ txt(p,315,193,'220Ω',34,TEAL).dataset.wireLabel='';
+ txt(p,631,225,'긴 다리 (+)',33,TEAL).dataset.wireLabel='';
+ txt(p,631,274,'짧은 다리 (−)',33,G).dataset.wireLabel='';
+ circle(p,482.7,277.65,5,TEAL);
+ circle(p,495.3,251.55,5,G);
  const connect=at('순서로 이어요');
  drawIn(o,input,connect,.26);show(res,connect+.22,.25);
  drawIn(o,plus,connect+.38,.28);drawIn(o,minus,connect+.67,.30);
@@ -1117,8 +1119,9 @@ function flake(p,x,y,s=1,color='#93b7d0'){
  return g;
 }
 SCENES.L17=scene('끝으로 이야기 하나',o=>{
- const {p,show,hide,step}=o;
+ const {p,show,animate,step}=o;
  const old=group(p);
+ old.dataset.storyBackdrop='';
  card(old,41,166,710,516,'#f9fcf9',BORDER);
  const b=unoBoard(old);b.setAttribute('transform','translate(23 114) scale(.82 .74)');
  icon(old,'red',480,185,.50);
@@ -1130,8 +1133,8 @@ SCENES.L17=scene('끝으로 이야기 하나',o=>{
  card(old,775,386,698,296,'#edfaf7','#bddcd8');
  txt(old,1124,435,'켜져 있는 시간의 비율 · PWM',38,TEAL);
  for(let i=0;i<3;i++)path(old,pwmPath(1035,483+i*64,[1,.5,0][i]),TEAL,5);
- old.setAttribute('filter','blur(2px)');
- hide(old,0,.72);
+ old.style.filter='blur(3px)';
+ animate(t=>old.setAttribute('opacity',.36+.64*(1-E.ease(clamp(t/.80)))));
  const speech=group(p);
  card(speech,477,278,566,186,'#edf3fa','#adc2d8',42);
  path(speech,'M751 463l60 45 26 -45','#adc2d8',3,'#edf3fa');
