@@ -302,7 +302,7 @@ SCENES.L07=scene('직선은 두 숫자',o=>{
  pulse(rect(p,604,285,171,82,'none',C.gray,12,6),'절편은');
  show(message(p,246,490,370,86,'기울기 ?     절편 ?',C.t,light.t,45),'두 숫자뿐이에요');
 },1);
-function errorLayout(o) {
+function errorLayout(o, moveRowsAsGroups=false) {
  const {c,p}=o;
  const a=c.long?graph(p,134,198,670,399):graph(p,104,116,639,292);
  const rows=data.map(([x,y],i)=>[x,y,4*x-28,signed(residual[i]),(residual[i]<0?'(-5)':Math.abs(residual[i]))+'² = '+residual[i]**2]);
@@ -325,7 +325,14 @@ function errorLayout(o) {
   mark.setAttribute('transform','translate(0 '+(-3*rowH)+')');
   return mark;
  };
- const placeRow=first=>t.cells.forEach((cells,i)=>cells.forEach(n=>{
+ // Keep each cell and its drawn exponent under the same row transform.
+ const movingRows=moveRowsAsGroups?t.cells.map(cells=>{
+  const row=g(t.n);
+  row.dataset.errorRow='';
+  cells.forEach(cell=>row.appendChild(cell));
+  return [row];
+ }):t.cells;
+ const placeRow=first=>movingRows.forEach((nodes,i)=>nodes.forEach(n=>{
   n.style.visibility=i>=first&&i<first+3?'visible':'hidden';
   n.setAttribute('transform','translate(0 '+(-first*rowH)+')');
  }));
@@ -354,7 +361,7 @@ SCENES.L08=scene('오차 = 실제값 - 예측값',o=>{
  o.pulse(t.highlight(5,3,C.r),'영이에요');
 },2,'오차 = 실제값 - 예측값');
 SCENES.L09=scene('그래서 제곱해서 더해요',o=>{
- const {a,t,placeRow}=errorLayout(o),bars=errors(a),sq=squares(a);fit(a);plottedDots(a);
+ const {a,t,placeRow}=errorLayout(o,true),bars=errors(a),sq=squares(a);fit(a);plottedDots(a);
  const st=o.at('제곱해서'),cues=['구 이십오','이십오 십육','십육 이십오','이십오 구','구를 더하면'];
  o.animate(q=>{
   const u=E.ease(E.prog(q,st,.78));
