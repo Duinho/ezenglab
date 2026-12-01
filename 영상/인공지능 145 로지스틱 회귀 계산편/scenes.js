@@ -12,7 +12,11 @@ const rect=(p,x,y,width,height,fill,stroke='none',rx=0)=>svg('rect',{x,y,width,h
 const dot=(p,cx,cy,r,fill)=>svg('circle',{cx,cy,r,fill,stroke:WHITE,'stroke-width':3},p);
 const line=(p,x1,y1,x2,y2,stroke=INK,dash='',width=3)=>svg('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-dasharray':dash,'stroke-linecap':'round'},p);
 const path=(p,d,stroke,fill='none',width=5)=>svg('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'},p);
-const label=(p,x,y,text,size=32,fill=INK,anchor='middle')=>svg('text',{x,y,text,fill,'font-size':size,'font-weight':800,'text-anchor':anchor},p);
+function label(p,x,y,text,size=32,fill=INK,anchor='middle'){
+ const width=Number(p.closest('svg')?.getAttribute('width'));
+ const minimum=width===820?35:30;
+ return svg('text',{x,y,text,fill,'font-size':Math.max(size,minimum),'font-weight':800,'text-anchor':anchor},p);
+}
 const sig=(x,c=0,k=1)=>100/(1+Math.exp(-k*(x-c)));
 const arrowLine=(p,x,y,x2,y2,color=GRAY)=>arrow(p,x,y,x2,y2,color,4)(1);
 const clean=s=>String(s).replace(/[^0-9A-Za-z가-힣]/g,'').toLowerCase();
@@ -39,7 +43,7 @@ function frame(title, draw, concept=0){
   rect(p,8,8,w-16,h-16,WHITE,'#c9dfd0',26);
   rect(p,16,16,w-32,72,'#ecf6f0','none',20);
   label(p,w/2,66,title,c.long?44:38);
-  if(concept)badge(p,c.long?43:34,c.long?29:96,concept);
+  if(concept)badge(p,c.long?43:w-152,c.long?29:96,concept);
   this.actions=[];
   const step=(phrase,f,fraction=.4,d=.45)=>{
    const start=timing(c,phrase,fraction);
@@ -79,21 +83,21 @@ function weighted(p,x,y){
  ['2',10,21],['x',-10,32],['2',10,21],[' + … + b',-10,32]];
  for(const [value,dy,size] of parts)svg('tspan',{text:value,dy,'font-size':size},text);
 }
-function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true}={}){
+function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true,axisBelow=false}={}){
  const g=group(p), X=v=>x+w*(v-lo)/(hi-lo), Y=v=>y+h*(1-v/max);
  rect(g,x,y,w,h,'#f8fcf9','none',12);
  const guides=group(g);guides.setAttribute('class','grid');
  for(const v of yt){
   line(guides,x,Y(v),x+w,Y(v),GRID);
-  label(g,x-19,Y(v)+5,v+(percent?'%':''),22,GRAY,'end');
+  label(g,x-19,Y(v)+4,v+(percent?'%':''),22,GRAY,'end');
  }
  for(const v of xt){
   line(guides,X(v),y,X(v),y+h,GRID);
-  label(g,X(v),y+h+31,String(v),23,GRAY);
+  label(g,X(v),y+h+46,String(v),23,GRAY);
  }
  line(g,x,y,x,y+h,INK);line(g,x,y+h,x+w,y+h,INK);
  label(g,x,y-15,ytitle,24,TEAL,'start');
- label(g,x+w,y+h+70,xtitle,22,GRAY,'end');
+ if(xtitle)label(g,x+w+(axisBelow?109:0),axisBelow?y+h+59:y-15,xtitle,22,GRAY,'end');
  const layer=group(g);layer.setAttribute('data-review-role','main-graphic');
  return {g,layer,x,y,w,h,lo,hi,max,X,Y};
 }
@@ -131,8 +135,8 @@ function panelRows(o,x,y,w,rows,height=69){
  return box;
 }
 function probabilityGraph(o,isTemperature=false){
- const cfg=isTemperature?{}:{lo:-6,hi:6,xt:[-6,-4,-2,0,2,4,6],xtitle:'점수 z'};
- const dims=o.long?[165,215,550,324]:[154,165,527,228];
+ const cfg=isTemperature?{}:{lo:-6,hi:6,xt:[-6,-4,-2,0,2,4,6],xtitle:'점수 z',axisBelow:!o.long};
+ const dims=o.long?[165,215,550,324]:[174,157,507,245];
  const g=axes(o.p,...dims,cfg);
  curve(g,t=>sig(t,isTemperature?27:0));
  return g;
@@ -198,7 +202,7 @@ SCENES.L05=frame('계산에 쓰는 세 가지 개념',o=>{
   const base=card(o.p,x,145,410,443);
   const g=group(base);
   badge(g,x+144,164,i+1);label(g,x+205,246,titles[i],37,COLORS[i]);
-  const a=axes(g,x+49,294,311,131,opts[i]);
+  const a=axes(g,x+49,294,311,131,{...opts[i],xtitle:''});
   curve(a,f[i],COLORS[i]);
   if(formula[i])label(g,x+205,526,formula[i],26);
   else power(g,x+205,526,'확률 = 1 ÷ (1 + e','-점수',')',26);
@@ -261,9 +265,9 @@ function probFormula(p,x,y,size=36){return power(p,x,y,'확률 = 1 ÷ (1 + e','-
 SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
  const g=probabilityGraph(o);
  const x=o.long?826:85,y=o.long?245:501,w=o.long?574:650,h=o.long?78:41;
- o.show(probFormula(o.p,x+w/2,y-37,o.long?36:30),'식은 이래요',.12);
+ o.show(probFormula(o.p,o.long?x+w/2:455,o.long?y-37:133,o.long?36:30),'식은 이래요',.12);
  if(o.long)o.show(textCard(o.p,978,608,268,45,'e ≈ 2.718',GRAY,'#f1f1f1',24),'인 자연상수',.25);
- else o.show(label(o.p,700,115,'e ≈ 2.718',24,GRAY,'end'),'인 자연상수',.25);
+ else o.show(label(o.p,103,496,'e ≈ 2.718',24,GRAY,'start'),'인 자연상수',.25);
  panelRows(o,x,y,w,[
   {content:(p,xx,yy,sz)=>power(p,xx,yy,'① e','-2',' ≈ 0.135',sz),cue:'영 점 일삼오',at:.50,size:o.long?35:30},
   {content:'② 1 + 0.135 = 1.135',cue:'일 점 일삼오',at:.64,size:o.long?35:30},
@@ -274,7 +278,7 @@ SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
 SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  const g=probabilityGraph(o);
  const x=o.long?826:84,y=o.long?245:501,w=o.long?580:652;
- probFormula(o.p,x+w/2,y-37,o.long?36:29);
+ probFormula(o.p,o.long?x+w/2:455,o.long?y-37:133,o.long?36:29);
  panelRows(o,x,y,w,[
   {content:'아주 크면   1 ÷ (1 + 0) → 100%',cue:'아주 크면',at:.21,size:o.long?34:26},
   {content:'아주 작으면   1 ÷ (아주 큰 수) → 0%',cue:'아주 작으면',at:.38,size:o.long?34:26},
@@ -285,23 +289,23 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  const small=dot(g.layer,g.X(0),g.Y(50),11,TEAL);
  o.show(small,'아주 작으면',.41);
  o.step('아주 작으면',u=>{small.setAttribute('cx',g.X(-5.8*u));small.setAttribute('cy',g.Y(sig(-5.8*u)));},.41,.76);
- o.show(textCard(o.p,o.long?1000:590,o.long?590:121,o.long?223:170,39,'50%',GREEN,PALE_GREEN,25),'영이면',.57);
+ o.show(dot(g.layer,g.X(0),g.Y(50),11,GREEN),'영이면',.57);
  const invalid=group(g.g);
  line(invalid,g.X(-4.8),g.Y(-12),g.X(4.8),g.Y(120),BLUE,'',4);
  o.show(invalid,'백이십 퍼센트',.83);
 },2);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
- const geo=o.long?[873,270,470,266]:[166,179,504,204];
- const g=axes(o.p,...geo);curve(g,t=>sig(t,27));if(o.long)days(g);
- const x=o.long?94:93,y=o.long?265:479,w=o.long?700:632;
- label(o.p,o.long?446:427,o.long?218:146,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
+ const geo=o.long?[873,270,470,266]:[175,157,509,238];
+ const g=axes(o.p,...geo,{axisBelow:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
+ const x=o.long?94:93,y=o.long?265:491,w=o.long?700:632;
+ label(o.p,o.long?446:476,o.long?218:137,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:28},
   {content:'② 점수 = ln 9 ≈ 2.2',cue:'이 점 이',at:.52,size:o.long?36:28},
   {content:'③ 기온 = 27 + 2.2 ≈ 29.2°C',cue:'이십구 점 이',at:.68,size:o.long?35:28,color:GREEN}
  ],o.long?69:44);
  const odds=group(o.p);
- const width=o.long?35:18,start=o.long?272:564,barY=o.long?519:115;
+ const width=o.long?35:13,start=o.long?272:487,barY=o.long?519:101;
  for(let i=0;i<10;i++)rect(odds,start+i*(width+3),barY,width,o.long?24:13,i===9?BLUE:ORANGE,'none',3);
  o.show(odds,'오즈를 구해요',.22);
  if(o.long){
@@ -423,7 +427,7 @@ SCENES.S2A=frame('점수가 커지면 100%를 넘을까요?',o=>{
  o.show(textCard(o.p,131,471,558,89,'100% 넘을 수 있을까?',GREEN,PALE_GREEN,40),'백 퍼센트를',.68);
 });
 function scoreQuestion(o,cue){
- const g=axes(o.p,124,176,522,236);days(g);curve(g,t=>sig(t,27));
+ const g=axes(o.p,166,176,506,236);days(g);curve(g,t=>sig(t,27));
  o.show(curve(g,t=>sig(t,31),GRAY),cue,.49);
  o.show(textCard(o.p,261,493,301,81,'채점표  ?',RED,PALE_RED,38),cue,.49);
 }
