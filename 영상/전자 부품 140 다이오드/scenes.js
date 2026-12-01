@@ -220,7 +220,7 @@ function tireSetup({c,p,w}){
  line(g,x+86,y+23,mx-r+22,my+16,'#a9b1b4',5,'9 8');
  circle(g,mx,my,r,'#fff',C.g,7);
  const q=group(g);text(q,mx,my+44,'?',120,C.g,800);
- return {...stuff,g,q};
+ return {...stuff,g,q,mx,my,r};
 }
 SCENES.L04=scene('공기는 들어가는데',o=>{
  const {p,w,step,animate,at,show,c}=o;
@@ -236,16 +236,23 @@ SCENES.L04=scene('공기는 들어가는데',o=>{
 SCENES.L05=scene('공기는 들어가는데',o=>{
  const {p,w,c,step,show,hide,at,animate}=o;
  const wheel=tireSetup(o);wheel.pump.setAttribute('transform','translate(-72 -2) rotate(-13 -165 30)');wheel.air.setAttribute('opacity',0);
- const change=at('작은 밸브가');hide(wheel.a,change,.65);hide(wheel.g,change,.65);
+ const change=at('작은 밸브가'),push=at('밖에서');
+ const zoomSize=wheel.r*2.08;
+ const plate=stamp(wheel.g,'valveClosed','0 0 240 240',wheel.mx-zoomSize/2,wheel.my-zoomSize/2,zoomSize,zoomSize);
+ for(const mark of plate.querySelectorAll('[marker-end], [stroke="'+C.r+'"]'))mark.remove();
+ plate.setAttribute('data-valve-reveal','');
+ wheel.g.append(wheel.q);
+ hide(wheel.q,change,.33);show(plate,change,.4);
+ hide(wheel.a,push-.04,.44);hide(wheel.g,push-.04,.44);
  const layers=group(p),title=text(p,w/2,c.long?70:64,'한쪽으로만 열리는 판',c.long?46:39,C.k,800);
- const existing=p.querySelector('text');hide(existing,change,.35);show(title,change+.35);
+ const existing=p.querySelector('text');hide(existing,change,.28);show(title,change+.28);
  const bW=c.long?585:375,bH=c.long?376:354,y=c.long?145:120;
  const shape=(x,heading,when,key,desc,color,fill)=>{
   const a=group(layers);card(a,x,y,bW,bH,fill,color);
   text(a,x+bW/2,y+54,heading,c.long?39:34,color,800);
   const size=c.long?231:214;stamp(a,key,'0 0 240 240',x+(bW-size)/2,y+68,size,size);
   text(a,x+bW/2,y+bH-25,desc,c.long?35:34,color,800);
-  return show(a,when,.6);
+  return show(a,when,.42);
  };
  shape(c.long?145:29,'① 펌프로 넣을 때','밖에서','valveOpen','밖에서 밀면 판이 열려요',C.g,L.g);
  shape(c.long?790:416,'② 펌프를 뺐을 때','안에서 밀면','valveClosed','안에서 밀면 꽉 닫혀요',C.r,L.r);
@@ -354,6 +361,9 @@ SCENES.L10=scene('N형은 전자가 하나 남아요',o=>{
  bonds.forEach((n,i)=>show(n,at('손을 맞잡고')+i*.23,.35));
  const n=group(p);circle(n,x,y,49,L.o,C.o,5);text(n,x,y+14,'P',43,C.o,800);
  show(n,at('인을')+.12,.16);
+ const element=group(n);
+ line(element,x+43,y-23,x+104,y-73,C.o,4,'6 5');
+ banner(element,x+103,y-109,104,63,'인',C.o,L.o,39);
  o.hide(grid.atomCenter.label,'인을',.12);
  const travel=group(p);electron(travel,0,0,22);const nm=text(travel,0,58,'남는 전자',35,C.o,800);
  const start=at('하나 남고'),go=at('돌아다녀요');
@@ -472,8 +482,8 @@ SCENES.L13=scene('정방향과 역방향',o=>{
  const reverse=show(banner(r.a,r.x+78,y+365,w-156,60,'텅 빈 구역이 넓어져요 · 전류 거의 0',C.r,'#fff',34),'전류는 거의');
  o.hide(reverse,'갑자기 흘러요',.23);
  const burst=group(r.a);
- arrowTo(burst,r.x+120,y+395,r.x+263,y+395,C.o,8);
- text(burst,r.x+428,y+407,'갑자기 전류가 흘러요',34,C.o,800);
+ arrowTo(burst,r.x+565,y+395,r.x+418,y+395,C.o,8);
+ text(burst,r.x+230,y+407,'갑자기 전류가 흘러요',34,C.o,800);
  show(burst,at('갑자기 흘러요')+.25);
  show(crack(r.a,r.mid+10,y+154,1.21),'갑자기 흘러요');
  show(banner(p,865,638,380,71,'항복 = 고장',C.r,L.r,41),'항복이라고');
@@ -510,25 +520,28 @@ SCENES.L14=scene('5V와 1킬로옴을 이으면',o=>{
 SCENES.L15=scene('거꾸로 꽂으면',o=>{
  const {p,c,w,show,hide,step,animate,at}=o;
  const loop=diodeLessonCircuit(o);
- const fwd=circuitLabels(o,loop),turn=at('방향만 바꿔'),stop=at('거의 영이에요'),dormant=at('끊어진 것처럼');
+ const fwd=circuitLabels(o,loop),turn=at('방향만 바꿔'),zeroCue=at('거의 영이에요'),dormant=at('끊어진 것처럼');
+ const halfTurn=.78, blocked=turn+halfTurn;
  const before=p.querySelector('text');
  before.textContent=c.long?'5V와 1킬로옴을 이으면':'정방향이면 전류가 흘러요';
  hide(before,turn,.18);
- show(text(p,w/2,c.long?70:64,'거꾸로 꽂으면',c.long?46:39,C.k,800),turn+.19);
+ show(text(p,w/2,c.long?70:64,'거꾸로 꽂으면',c.long?46:39,C.k,800),blocked);
  if(c.long){
   hide(banner(p,270,141,380,64,'정방향',C.g,L.g,40),turn,.18);
   hide(banner(p,897,240,556,89,'다이오드: 약 0.7V',C.g,L.g,41),turn,.23);
   hide(banner(p,897,359,556,89,'저항: 5 - 0.7 = 4.3V',C.o,L.o,41),turn,.23);
   hide(banner(p,897,478,556,89,'전류: 4.3V ÷ 1킬로옴 = 4.3mA',C.o,L.o,35),turn,.23);
  }
- step(turn,u=>loop.rotate(180*u),.78);
- animate(t=>loop.flow(t,0,stop));
+ step(turn,u=>loop.rotate(180*u),halfTurn);
+ animate(t=>loop.flow(t,0,blocked));
  step(dormant,u=>loop.g.setAttribute('opacity',1-u*.49),.65);
- hide(fwd.top,turn);hide(fwd.volt,stop);if(c.long)fwd.main.setAttribute('opacity',0);else hide(fwd.main,stop);
- show(text(p,loop.right+37,loop.cy+17,'0V',42,C.gray,800,'start'),'저항에도');
+ hide(fwd.top,turn);hide(fwd.volt,turn,.3);if(c.long)fwd.main.setAttribute('opacity',0);else hide(fwd.main,turn,.3);
+ show(text(p,loop.right+37,loop.cy+17,'0V',42,C.gray,800,'start'),blocked);
  const zero=banner(p,c.long?916:129,c.long?389:540,c.long?465:562,76,'전류 ≈ 0',C.r,L.r,45);
- show(zero,stop);
- const title=banner(p,c.long?270:191,c.long?141:126,c.long?380:424,64,'거꾸로 꽂으면',C.r,L.r,40);show(title,turn+.19);
+ show(zero,blocked);
+ const emphasis=zero.querySelector('rect');
+ step(zeroCue,u=>emphasis.setAttribute('stroke-width',3+4*Math.sin(Math.PI*u)),.65);
+ const title=banner(p,c.long?270:191,c.long?141:126,c.long?380:424,64,'거꾸로 꽂으면',C.r,L.r,40);show(title,blocked);
  const note=banner(p,c.long?900:207,c.long?513:153,c.long?497:416,69,'띠 방향 확인!',C.r,L.r,42);
  show(note,'방향부터 확인하는');
  if(!c.long){
@@ -678,7 +691,11 @@ SCENES.L19=scene('띠가 지워졌을 때는 멀티미터',o=>{
   show(m.read,when);show(banner(m.a,x+64,612,552,62,foot,col,fill,38),when);
  });
  show(text(f.a,446,276,'예시 값',33,C.g,800),'숫자가 나와요');
- show(banner(f.a,f.black-93,f.bb+58,186,57,'캐소드',C.r,L.r,34),'캐소드예요');
+ const cathode=group(f.a);
+ banner(cathode,f.black-92,221,184,57,'캐소드',C.r,L.r,34);
+ line(cathode,f.black,281,f.black,f.bb-23,C.r,3,'7 6');
+ circle(cathode,f.black,f.bb,17,'none',C.r,4);
+ show(cathode,'캐소드예요');
 });
 SCENES.L20=scene('저항 없이 잇지 않기',o=>{
  const {p,show,animate,at}=o;
@@ -706,7 +723,11 @@ SCENES.L21=scene('한쪽으로만 열리는 문',o=>{
   const active=at(key);animate(t=>a.setAttribute('opacity',t<active?.31:.89+.11*Math.cos(Math.min(1,t-active)*Math.PI*2)));
  });
  show(banner(p,162,414,1196,63,'띠 = N = 마이너스 = 막대',C.b,L.b,40),'띠 쪽이 캐소드예요');
- show(banner(p,162,491,1196,63,'계산: 전원 - 0.7V → 옴의 법칙',C.o,L.o,41),'계산할 때는');
+ const calculation=group(p);card(calculation,162,491,1196,63,L.o,C.o);
+ text(calculation,622,537,'계산: 전원 - 0.7V',41,C.o,800);
+ arrowTo(calculation,783,524,837,524,C.o,5);
+ text(calculation,958,537,'옴의 법칙',41,C.o,800);
+ show(calculation,'계산할 때는');
  const blog=group(p);
  banner(blog,162,601,376,67,'튀는 전압 잡기',C.t,L.t,39);
  banner(blog,563,601,376,67,'고르는 법',C.t,L.t,39);
