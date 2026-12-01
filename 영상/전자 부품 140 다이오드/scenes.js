@@ -286,7 +286,7 @@ SCENES.L06=scene('용수철 문의 세 가지 규칙',o=>{
   text(a,x+cw/2,y+49,label,38,col,800);show(a,when);
  });
  const spring=doors[0].parentNode;
- line(spring,160,267,160,275,C.k,3);
+ line(spring,160,275,160,281,C.k,3);
  text(spring,160,262,'용수철',29,C.k,800);
  const stop=doors[2].parentNode;
  line(stop,1290,500,1227,498,C.k,3);
@@ -587,13 +587,10 @@ SCENES.L16=scene('지키는 대신 내주는 0.7V',o=>{
  rect(polarity,82,522,57,38,L.t,C.t,7,4);
  line(polarity,139,531,157,531,C.t,4);
  line(polarity,139,550,157,550,C.t,4);
- const plus=text(polarity,199,552,'+',46,C.r,800);
- const minus=text(polarity,267,552,'−',46,C.b,800);
- show(polarity,'어댑터의');
- step('반대여도',u=>{
-  plus.setAttribute('x',199+68*u);minus.setAttribute('x',267-68*u);
-  plus.setAttribute('y',552-26*Math.sin(Math.PI*u));minus.setAttribute('y',552+26*Math.sin(Math.PI*u));
- },.63);
+ const initial=group(polarity),reversed=group(polarity);
+ text(initial,199,552,'+',46,C.r,800);text(initial,267,552,'−',46,C.b,800);
+ text(reversed,199,552,'−',46,C.b,800);text(reversed,267,552,'+',46,C.r,800);
+ show(polarity,'어댑터의');hide(initial,'반대여도',.20);show(reversed,at('반대여도')+.21,.22);
  const block=group(p);arrowTo(block,304,541,447,541,C.o,7);line(block,471,519,471,563,C.r,9);
  text(block,495,551,'반대면 막혀요',32,C.r,800,'start');show(block,'반대여도');
  const side=group(p);card(side,720,167,731,365,'#f9fbf9');
