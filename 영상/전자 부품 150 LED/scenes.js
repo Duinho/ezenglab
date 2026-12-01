@@ -716,7 +716,7 @@ SCENES.L11=scene('건전지 하나로는 문턱을 못 넘어요',o=>{
  fullLed(l,'darkRed',322,319,.42);
  levelBar(o,l,517,318,'1.5V',.50,'못 미쳐요',B);
  const rightPower=group(r);
- icon(rightPower,'flipAA',847,449,.64);
+ icon(rightPower,'flipAA',847,449,.64).dataset.thresholdBattery='';
  txt(rightPower,972,489,'1.5V',33,'#fff');
  const back=group(rightPower);
  icon(back,'flipAA',1023.64,449,.64);
@@ -730,12 +730,12 @@ SCENES.L11=scene('건전지 하나로는 문턱을 못 넘어요',o=>{
  show(actual,'켜져요',.39);
  show(rightPower,seriesAt,.36);
  const wire=group(r);
- path(wire,'M847 477.8H825V445.98H909 M989.4 445.98H1062.98',R,5);
+ path(wire,'M847 477.8H825V416H909 M989.4 416H1035V445.98H1062.98',R,5);
  path(wire,'M1200.28 477.8H1214V428.78H1075.02',K,5);
- icon(wire,'zig',909,445.98,.67);
- txt(wire,949,416,'저항',35,TEAL);
+ icon(wire,'zig',909,416,.67).dataset.thresholdResistor='';
+ txt(wire,949,374,'저항',35,TEAL);
  show(wire,seriesAt+.60,.34);
- flash(o,rect(r,896,431,110,30,'none',TEAL,8,4),'저항은',1.01);
+ flash(o,rect(r,896,399,110,31,'none',TEAL,8,4),'저항은',1.01);
  levelBar(o,r,1257,318,'3V',1,'한 줄로 이으면',TEAL);
  show(badge(l,99,572,601,51,'문턱 약 2V에 못 미쳐요',B,BG.blue,35),'못 미쳐요');
  show(badge(r,818,572,600,51,'1.5V + 1.5V = 3V',G,LG,41),'일 점 오 더하기');
@@ -943,7 +943,7 @@ SCENES.L14=scene('저항이 전류를 정해요',o=>{
  card(p,xl,y,w,h,'#fff7f6','#efc3c0');card(p,xr,y,w,h,'#f0f9f8','#b5d7d6');
  txt(p,xl+w/2,223,'LED만 이으면',44,R);
  txt(p,xr+w/2,223,'저항을 같이 달면',44,TEAL);
- const l=series(p,xl+26,250,w-65,315), r=series(p,xr+26,250,w-65,315);
+ const l=series(p,xl+26,278,w-65,287), r=series(p,xr+26,278,w-65,287);
  l.resistance.setAttribute('opacity',0);r.bridge.setAttribute('opacity',0);
  show(l.ledText,'이 볼트를');
  l.leds.light.setAttribute('opacity',0);
@@ -963,8 +963,12 @@ SCENES.L14=scene('저항이 전류를 정해요',o=>{
  hide(r.dead,0,.001);r.lamp.setAttribute('opacity',0);
  animate(r.run(add,Infinity,76));
  const v=badge(p,r.r0-16,248,156,48,'저항 3V',TEAL,'#e1f6f2',33);
+ v.dataset.resistorVoltage='';
+ r.resistance.dataset.safeResistor='';
  show(v,'남는 전압을 맡고',.28);
- flash(o,rect(p,r.r0-18,246,160,52,'none',TEAL,15,6),'남는 전압을 맡고',.88);
+ const border=rect(p,r.r0-18,246,160,52,'none',TEAL,15,6);
+ border.dataset.voltageHighlight='';
+ flash(o,border,'남는 전압을 맡고',.88);
  const ending=group(p);
  txt(ending,xr+w/2,591,'남는 전압은 저항이 맡아요',38,TEAL);
  txt(ending,xr+w/2,641,'전류 제한 저항',37,TEAL);
