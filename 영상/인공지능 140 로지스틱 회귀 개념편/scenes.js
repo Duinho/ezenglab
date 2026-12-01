@@ -586,7 +586,7 @@ SCENES.L12=scene('직선으로 그으면 안 될까요?',o=>{
  if(long){
   rect(gr.base,gr.x,154,gr.w,gr.y-154,soft.r);
   rect(gr.base,gr.x,gr.Y(0),gr.w,146,soft.r);
-  text(gr.marks,gr.x+gr.w,737,'기온(°C)',34,K,800,'end');
+  text(gr.marks,gr.x+gr.w,126,'기온(°C)',34,K,800,'end');
  }else{
   rect(gr.base,gr.x,179,gr.w,gr.y-179,soft.r);
   rect(gr.base,gr.x,gr.Y(0),gr.w,113,soft.r);
@@ -599,14 +599,18 @@ SCENES.L12=scene('직선으로 그으면 안 될까요?',o=>{
  drawIn(o,basic,'직선을 그으면',1.04);
  for(const [a,z] of [[from,18],[to,34]]){
   const outside=line(gr.plot,gr.X(a),gr.Y(yAt(a)),gr.X(z),gr.Y(yAt(z)),B,7);
+  if(z===18)outside.setAttribute('data-linear-lower-tail','');
   drawIn(o,outside,'끝없이',1.25);
  }
  dots(gr,{r:long?12:11});
  const low=group(gr.plot),high=group(gr.plot);
  circle(low,gr.X(18),gr.Y(yAt(18)),12,R,'#fff',3);
  circle(high,gr.X(34),gr.Y(yAt(34)),12,R,'#fff',3);
- const yLow=gr.Y(yAt(18))-(long?20:6),yHigh=gr.Y(yAt(34))-(long?15:13);
- text(low,gr.X(18)+26,yLow,'18°C · -0.45',long?42:36,R,800,'start');
+ const yTail=gr.Y(yAt(18)),yHigh=gr.Y(yAt(34))-(long?15:13);
+ const lowLabelX=gr.X(18)+(long?167:139);
+ line(low,gr.X(18)+18,yTail,lowLabelX-19,yTail,R,3,'7 7');
+ const negative=text(low,lowLabelX,yTail-(long?15:-4),'18°C · -0.45',long?42:36,R,800,'start');
+ negative.setAttribute('data-linear-lower-label','');
  text(high,gr.X(34)-31,yHigh,'34°C · 1.20',long?42:36,R,800,'end');
  show(low,'마이너스 영 점 사오');show(high,'일 점 이');
  const cg=curve(gr,{width:7,key:true});
@@ -623,7 +627,7 @@ SCENES.L12=scene('직선으로 그으면 안 될까요?',o=>{
  }
  show(advice,'직선을 그으면');
  const safe=long?box(p,1152,598,310,69,'0%~100% 안',G,soft.g,39):
-                 box(p,205,591,410,49,'S자 곡선 · 0%~100% 안',G,soft.g,34);
+                 box(p,205,580,410,46,'S자 곡선 · 0%~100% 안',G,soft.g,34);
  show(safe,'눕기 때문에');
 });
 SCENES.L13=scene('곡선의 두 손잡이',o=>{
@@ -706,13 +710,14 @@ SCENES.L14=scene('기준을 옮기면 판단이 바뀌어요',o=>{
   ['기준 90% · 스팸','약 29.2°C부터',high]
  ];
  entries.forEach(([a,b,start],i)=>{
-  const x=long?1157:34+i*252, y=long?227+i*135:557;
-  const cw=long?295:236,ch=long?107:85;
+  const x=long?1157:30+i*255, y=long?227+i*135:550;
+  const cw=long?295:246,ch=long?107:84;
   card(p,x,y,cw,ch,'#faf8f8','#f4e3e4',15);
   const row=group(p);
+  row.setAttribute('data-threshold-card','');
   card(row,x,y,cw,ch,soft.r,R,15);
-  text(row,x+cw/2,y+(long?44:29),a,long?43:35,R);
-  text(row,x+cw/2,y+(long?87:71),b,long?35:34,K);
+  text(row,x+cw/2,y+(long?46:33),a,long?38:32,R);
+  text(row,x+cw/2,y+(long?87:72),b,long?35:34,K);
   show(row,start,.34);
   const rim=rect(row,x,y,cw,ch,'none',O,16,5);
   flash(o,rim,'판단이 달라져요',1.15);
