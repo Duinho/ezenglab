@@ -639,10 +639,16 @@ SCENES.L13=scene('곡선의 두 손잡이',o=>{
   const x=58+i*735;
   card(p,x,127,669,449,'#f8faf9','#dce5df');
   const a=group(p);
-  card(a,x,127,669,449,soft.g,G);
+  a.dataset.handlePanel=String(i+1);
+  const border=card(a,x,127,669,449,soft.g,G);
+  border.dataset.handleBorder='';
   text(a,x+335,185,title,42,G);
-  const dial=helperDial(a,x+560,246,40,G);
-  const gr=graph(a,{x:x+119,y:239,w:355,h:204},{xt:[18,27,34],font:32,axis:false,tickGap:43});
+  const dialGroup=group(a);
+  const dial=helperDial(dialGroup,x+560,246,40,G);
+  dialGroup.dataset.curveDial='';
+  const gr=graph(a,{x:x+151,y:239,w:323,h:204},{xt:[18,27,34],font:32,axis:false,tickGap:43});
+  gr.marks.dataset.probabilityTicks='';
+  gr.grids.dataset.probabilityGrid='';
   const c=curve(gr,{width:7,key:true});
   panels.push({a,gr,dial,c,x});
   if(i===0){
@@ -669,10 +675,12 @@ SCENES.L13=scene('곡선의 두 손잡이',o=>{
   const a=E.prog(t,leftCue,3.1),b=E.prog(t,rightCue,3.4),u=E.prog(t,computer,6.3);
   const leftDev=.98*Math.sin(Math.PI*2*a), steep=Math.pow(2.0,1.5*Math.sin(Math.PI*2*b));
   const alt=u>0&&u<1?Math.sin(Math.PI*7*u)*(1-u):0;
-  p1.c.shape(27+leftDev+.5*alt,1);
-  p2.c.shape(27,steep+Math.sin(6*Math.PI*u)*.3*(1-u));
-  p1.dial(leftDev*42+alt*47);
-  p2.dial((steep-1)*35+Math.sin(6*Math.PI*u)*24*(1-u));
+  const center=27+leftDev+.5*alt;
+  const slope=steep+Math.sin(6*Math.PI*u)*.3*(1-u);
+  p1.c.shape(center,1);
+  p2.c.shape(27,slope);
+  p1.dial(-20+(center-27)*62);
+  p2.dial(20+Math.log2(slope)*44);
  });
  for(const m of panels){
   const layer=group(m.gr.plot);
