@@ -37,7 +37,7 @@ function timing(c,phrase,fallback){
 }
 function frame(title, draw, concept=0, shortRaised=false){
  return {init(c){
-  const w=c.long?1520:820,h=c.long?750:shortRaised?662:650;
+  const w=c.long?1520:820,h=c.long?750:shortRaised?668:650;
   const p=svg('svg',{class:'abs',width:w,height:h,viewBox:'0 0 '+w+' '+h,
    style:{left:c.long?'200px':'20px',top:c.long?'86px':shortRaised?'2px':'12px'}},c.stage);
   rect(p,8,8,w-16,h-16,WHITE,'#c9dfd0',26);
@@ -83,7 +83,7 @@ function weighted(p,x,y){
  ['2',10,21],['x',-10,32],['2',10,21],[' + … + b',-10,32]];
  for(const [value,dy,size] of parts)svg('tspan',{text:value,dy,'font-size':size},text);
 }
-function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true,axisBelow=false}={}){
+function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true,axisBelow=false,axisLift=0}={}){
  const g=group(p), X=v=>x+w*(v-lo)/(hi-lo), Y=v=>y+h*(1-v/max);
  rect(g,x,y,w,h,'#f8fcf9','none',12);
  const guides=group(g);guides.setAttribute('class','grid');
@@ -93,11 +93,11 @@ function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtit
  }
  for(const v of xt){
   line(guides,X(v),y,X(v),y+h,GRID);
-  label(g,X(v),y+h+46,String(v),23,GRAY);
+  label(g,X(v),y+h+46-axisLift,String(v),23,GRAY);
  }
  line(g,x,y,x,y+h,INK);line(g,x,y+h,x+w,y+h,INK);
  label(g,x,y-15,ytitle,24,TEAL,'start');
- if(xtitle)label(g,x+w+(axisBelow?109:0),axisBelow?y+h+59:y-15,xtitle,22,GRAY,'end');
+ if(xtitle)label(g,x+w+(axisBelow?109:0),axisBelow?y+h+59-axisLift:y-15,xtitle,22,GRAY,'end');
  const layer=group(g);layer.setAttribute('data-review-role','main-graphic');
  return {g,layer,x,y,w,h,lo,hi,max,X,Y};
 }
@@ -300,8 +300,8 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
 },2);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
  const geo=o.long?[873,270,470,266]:[175,157,509,238];
- const g=axes(o.p,...geo,{axisBelow:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
- const x=o.long?94:93,y=o.long?265:465,w=o.long?650:632;
+ const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:10});curve(g,t=>sig(t,27));if(o.long)days(g);
+ const x=o.long?94:93,y=o.long?265:454,w=o.long?650:632;
  label(o.p,o.long?446:455,o.long?218:137,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:28},
@@ -318,7 +318,7 @@ SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
   o.show(textCard(o.p,288,617,898,64,'로짓 = ln(오즈) · 1944년 버크슨 · 점수의 이름',GRAY,'#f1f1f1',33),'로짓이라고',.82);
  }else{
   o.show(textCard(o.p,376,204,63,45,'ln',BLUE,PALE_BLUE,35),'엘엔 버튼이에요',.42);
-  o.show(textCard(o.p,93,609,632,34,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
+  o.show(textCard(o.p,93,598,632,56,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
  }
  const result=reference(g,27+Math.log(9),90,'',RED);
  label(result,g.X(27+Math.log(9))+18,g.Y(90)+63,'29.2°C',25,RED,'start');
