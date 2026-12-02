@@ -93,7 +93,10 @@ const stage = document.getElementById('stage'), sub = document.getElementById('s
 const SUB_LEAD = 0.25;   // 자막이 말보다 먼저 뜨는 시간(초)
 window.resetScene = () => { cur = null; };   // 다음 render에서 장면을 처음부터 다시 그림(지문을 앞 상태와 무관하게)
 window.render = function (t) {
-  let sc = TL.scenes.find(s => t >= s.start && t < s.start + s.dur);
+  const sc = TL.scenes.find(s => t >= s.start && t < s.start + s.dur)
+    // The timeline stores four decimal places. A frame inside that rounding
+    // gap belongs to the upcoming scene instead of the full-screen end card.
+    ?? TL.scenes.find(s => s.start > t && s.start - t <= 0.0001);
   const end = document.getElementById('endcard');
   const pill = document.getElementById('ctapill');
   if (pill && TL.ctaAt != null) {
@@ -111,7 +114,7 @@ window.render = function (t) {
     ctx = makeCtx(sc, stage, TL.layout);
     SCENES[sc.id].init(ctx);
   }
-  const lt = t - sc.start;
+  const lt = Math.max(0, t - sc.start);
   SCENES[sc.id].frame(ctx, lt);
   // 장면 전환: 앞뒤 0.2초 살짝 밝게. 앞뒤 장면 그림이 거의 같으면(joinPrev/joinNext) 깜빡이지 않고 그대로 이어 감(팀장님 2026-11-14)
   stage.style.opacity = Math.min(1, sc.joinPrev ? 1 : lt / .2, sc.joinNext ? 1 : (sc.dur - lt) / .2 + .0001);
