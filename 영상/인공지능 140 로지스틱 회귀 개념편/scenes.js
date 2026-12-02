@@ -134,11 +134,11 @@ function locate(c,phrase,n=1){
  }
  throw Error(c.id+' 장면 동작 표지 없음: '+phrase);
 }
-function scene(title,draw,concept=0){
+function scene(title,draw,concept=0,shortHeight=650){
  return {init(c){
-  const long=c.long,w=long?1520:820,h=long?750:650;
+  const long=c.long,w=long?1520:820,h=long?750:shortHeight;
   const p=el('svg',{class:'abs',width:w,height:h,viewBox:'0 0 '+w+' '+h,
-    style:{left:long?'200px':'20px',top:long?'86px':'12px'}},c.stage);
+    style:{left:long?'200px':'20px',top:long?'86px':shortHeight>650?'8px':'12px'}},c.stage);
   p.setAttribute('data-logistic-scene',title);
   card(p,8,8,w-16,h-16,'#fff','#c9dfd0',26);
   rect(p,16,16,w-32,long?78:68,'#e9f5ee','none',20);
@@ -720,19 +720,19 @@ SCENES.L14=scene('기준을 옮기면 판단이 바뀌어요',o=>{
   ['기준 90% · 스팸','약 29.2°C부터',high]
  ];
  entries.forEach(([a,b,start],i)=>{
-  const x=long?1157:30+i*255, y=long?227+i*135:550;
-  const cw=long?295:246,ch=long?107:84;
+  const x=long?1157:26+i*257, y=long?227+i*135:562;
+  const cw=long?295:252,ch=long?107:86;
   card(p,x,y,cw,ch,'#faf8f8','#f4e3e4',15);
   const row=group(p);
   row.setAttribute('data-threshold-card','');
   card(row,x,y,cw,ch,soft.r,R,15);
-  text(row,x+cw/2,y+(long?46:33),a,long?38:32,R);
+  text(row,x+cw/2,y+(long?46:35),a,long?38:32,R);
   text(row,x+cw/2,y+(long?87:72),b,long?35:34,K);
   show(row,start,.34);
   const rim=rect(row,x,y,cw,ch,'none',O,16,5);
   flash(o,rim,'판단이 달라져요',1.15);
  });
-},3);
+},3,670);
 
 
 SCENES.L15=scene('입력이 여러 개라면',o=>{
@@ -885,9 +885,11 @@ SCENES.S1E=scene('기록만 보고 확률을 구할까요?',o=>{
  const {p,show}=o;
  const gr=graph(p,shortPlot,{outcome:true,yt:[0,100],yLabels:{0:'아니오',100:'예'},yTitle:'80개 넘음'});
  dots(gr,{r:12});
- const iconCloud=cloud(p,659,125,.72);
+ const iconCloud=cloud(p,445,147,.72);
+ iconCloud.setAttribute('data-s1e-cloud','');
  show(iconCloud,0,.31);
- const cross=mark(p,665,126,R,30);
+ const cross=mark(p,451,148,R,28);
+ cross.setAttribute('data-s1e-cross','');
  show(cross,'일기예보 없이');
  show(box(p,340,318,203,103,'?%',TEAL,soft.t,61),'어떻게 구할까요');
 });
