@@ -165,25 +165,27 @@ function pattern(p,x,y,w,h,initial=0,cols=3,rows=2){
  update(initial);
  return {a,update,mid,holes,electrons,limit};
 }
-function atom(p,x,y,name='Si',fill=L.b,col=C.b){
- const a=group(p);circle(a,x,y,49,fill,col,4);
- const label=text(a,x,y+13,name,42,col,800);
+function atom(p,x,y,name='Si',fill=L.b,col=C.b,{radius=49,size=42}={}){
+ const a=group(p);circle(a,x,y,radius,fill,col,4);
+ const label=text(a,x,y+size*13/42,name,size,col,800);
  return {a,label};
 }
-function pair(p,x,y,vertical=false,vacant=false){
- const a=group(p);rect(a,x-(vertical?25:44),y-(vertical?44:25),vertical?50:88,vertical?88:50,'#fff','#cfd5da',12,3);
- electron(a,x-(vertical?0:18),y-(vertical?18:0),11,C.b);
- const bx=x+(vertical?0:18),by=y+(vertical?18:0);
- if(vacant)hole(a,bx,by,12);else electron(a,bx,by,11,C.b);
+function pair(p,x,y,vertical=false,vacant=false,{axis=88,cross=50,offset=18,dot=11,ring=12}={}){
+ const a=group(p);
+ const width=vertical?cross:axis,height=vertical?axis:cross;
+ rect(a,x-width/2,y-height/2,width,height,'#fff','#cfd5da',12,3);
+ electron(a,x-(vertical?0:offset),y-(vertical?offset:0),dot,C.b);
+ const bx=x+(vertical?0:offset),by=y+(vertical?offset:0);
+ if(vacant)hole(a,bx,by,ring);else electron(a,bx,by,dot,C.b);
  return a;
 }
-function atomGrid(p,x,y,spread=144,center='Si',vacant=false){
+function atomGrid(p,x,y,spread=144,center='Si',vacant=false,{atomStyle,pairStyle}={}){
  const a=group(p);
- const atomCenter=atom(a,x,y,center,center==='B'?L.g:L.b,center==='B'?C.g:C.b);
+ const atomCenter=atom(a,x,y,center,center==='B'?L.g:L.b,center==='B'?C.g:C.b,atomStyle);
  const bonds=[];
  for(const [dx,dy] of [[-1,0],[0,-1],[1,0],[0,1]]){
-  atom(a,x+dx*spread,y+dy*spread);
-  bonds.push(pair(a,x+dx*spread*.5,y+dy*spread*.5,dx===0,vacant&&dy===1));
+  atom(a,x+dx*spread,y+dy*spread,'Si',L.b,C.b,atomStyle);
+  bonds.push(pair(a,x+dx*spread*.5,y+dy*spread*.5,dx===0,vacant&&dy===1,pairStyle));
  }
  return {a,atomCenter,bonds};
 }
@@ -322,8 +324,12 @@ SCENES.L07=scene('생김새와 다리',o=>{
  show(banner(physical,443,427,242,69,'캐소드(−)',C.r,L.r,36),'캐소드로');
  show(banner(physical,116,427,242,69,'애노드(+)',C.b,L.b,36),'애노드로');
  const link=group(p);
- path(link,'M502 266V119H1180V247',C.o,5).setAttribute('stroke-dasharray','8 9');
- text(link,846,151,'막대 = 띠',35,C.o,800);show(link,'막대가 바로');
+ for(const segment of ['M502 266V122H710','M982 122H1180V247']){
+  const connector=path(link,segment,C.o,5);
+  connector.setAttribute('stroke-dasharray','8 9');
+  connector.setAttribute('data-diode-name-connector','');
+ }
+ text(link,846,139,'막대 = 띠',35,C.o,800);show(link,'막대가 바로');
  const flow=group(p);arrowTo(flow,946,584,1310,584,C.o,7);
  text(flow,1118,649,'삼각형이 가리키는 쪽으로 흘러요',36,C.o,800);
  show(flow,'삼각형이 가리키는');
@@ -397,7 +403,7 @@ SCENES.L10=scene('N형은 전자가 하나 남아요',o=>{
 function bus(o){
  const {c,p,w,show,step,animate,at}=o,isLong=c.long;
  const a=group(p);a.setAttribute('data-hole-bus','');const bw=isLong?890:698,x=(w-bw)/2;
- const by=isLong?438:392, y=by+72, sp=(bw-198)/6,sx=x+76,vacancy=5;
+ const by=isLong?484:392, y=by+72, sp=(bw-198)/6,sx=x+76,vacancy=5;
  rect(a,x+5,by+22,bw-13,127,'#f2f6fa','#718698',27,5);
  path(a,'M'+(x+bw-151)+' '+(by+22)+'L'+(x+bw-53)+' '+(by+22)+'L'+(x+bw-8)+' '+(by+79)+'V'+(by+122), '#718698',6);
  for(let i=0;i<7;i++)rect(a,sx+sp*i-24,y-23,48,46,'#edf2f6','#b7c4cf',8,3);
@@ -413,7 +419,7 @@ function bus(o){
   free.setAttribute('cx',sx+(vacancy-one-two)*sp);
  });
  show(a,'버스를');
- const direction=group(p);const mid=w/2,base=isLong?652:606;
+ const direction=group(p);const mid=w/2,base=isLong?698:606;
  arrowTo(direction,mid+104,base-29,mid+257,base-29,C.o,6);arrowTo(direction,mid-101,base-29,mid-254,base-29,C.g,6);
  text(direction,mid+175,base+24,'승객(전자)',c.long?41:35,C.o,800);
  text(direction,mid-175,base+24,'빈자리(정공)',c.long?41:35,C.g,800);
@@ -421,13 +427,17 @@ function bus(o){
 }
 SCENES.L11=scene('P형은 빈자리가 움직여요',o=>{
  const {p,w,c,show}=o;
- const inner=group(p);const x=c.long?600:313,y=c.long?251:234,spread=c.long?122:128;
- const small=group(inner,'translate('+x+' '+y+') scale(.79) translate('+(-x)+' '+(-y)+')');
- const grid=atomGrid(small,x,y,spread,'B',true);
+ const inner=group(p), x=c.long?581:308, y=c.long?293:234, spread=c.long?150:112;
+ const atomStyle=c.long?{radius:43,size:41}:{radius:32,size:34};
+ const pairStyle=c.long?{axis:49,cross:34,offset:11,dot:8,ring:8}
+                       :{axis:37,cross:28,offset:8,dot:6,ring:6};
+ const grid=atomGrid(inner,x,y,spread,'B',true,{atomStyle,pairStyle});
+ grid.a.setAttribute('data-boron-grid','');
  const h=grid.a.querySelector('[data-hole]');
  show(h,'빈자리가 생겨요');
- const label=group(inner);line(label,x+14,y+64,x+140,y+100,C.g,5,'8 7');
- text(label,x+(c.long?275:255),y+108,'빈자리(정공)',c.long?43:35,C.g,800);
+ const holeY=y+spread/2+pairStyle.offset, labelX=x+(c.long?142:94);
+ const label=group(inner);line(label,x+pairStyle.ring+8,holeY,labelX-12,holeY,C.g,4,'8 7');
+ text(label,labelX,holeY+(c.long?13:11),'빈자리(정공)',c.long?40:35,C.g,800,'start');
  show(label,'정공이라고 해요');
  bus(o);
  const badge=c.long
