@@ -436,17 +436,20 @@ SCENES.L06=scene('LED의 다리와 회로 기호',o=>{
  const measures=group(p);
  line(measures,x-67,endL,x-24,endL,O,5);line(measures,x+25,endR,x+66,endR,B,5);
  show(measures,'다리 길이가');
- const a=group(p);
- card(a,85,600,355,68,'#fff',O,17);
- txt(a,262.5,646,'긴 다리 애노드(+)',36,O);
- ray(a,320,599,x-19,endL+11,O,5,14);
- show(a,'긴 다리가');
- const z=group(p);
- card(z,449,513,247,62,'#fff',B,15);
- txt(z,573,554,'짧은 다리',36,B);
- show(z,'짧은 다리가');
- const cat=badge(p,466,590,233,53,'캐소드(−)',B,BG.blue,37);show(cat,'짧은 다리가');
- ray(z,445,537,x+30,endR,B,5,12);
+ const legs=[
+  {key:'anode',left:82,kind:'긴 다리',name:'애노드(+)',cue:'긴 다리가',
+   color:O,fill:BG.warm,arrow:[335,544,x-43,endL-9]},
+  {key:'cathode',left:453,kind:'짧은 다리',name:'캐소드(−)',cue:'짧은 다리가',
+   color:B,fill:BG.blue,arrow:[447,544,x+43,endR+9]}
+ ];
+ for(const {key,left,kind,name,cue,color,fill,arrow} of legs){
+  const label=group(p);
+  label.setAttribute('data-led-leg',key);
+  badge(label,left,513,247,64,kind,color,'#fff',36);
+  badge(label,left+7,590,233,64,name,color,fill,37);
+  ray(label,...arrow,color,5,12);
+  show(label,cue);
+ }
  const rim=group(p);
  circle(rim,535,335,67,'#fff',R,4);
  path(rim,'M501 352V325 Q535 286 561 319V351Z',R,5,'#f7bdbe');
