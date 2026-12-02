@@ -206,6 +206,12 @@ function trace(n,a,t,st,duration=.8){
 function equationChip(p,x,y,w,v,color=C.g){
  const n=g(p);rect(n,x,y,w,61,light.g,color,10,2);label(n,x+w/2,y+43,v,39,color,'middle',800);return n;
 }
+function centerTableCells(table){
+ table.cells.forEach(row=>row.forEach((cell,j)=>{
+  cell.setAttribute('x',(table.edges[j]+table.edges[j+1])/2);
+  cell.setAttribute('text-anchor','middle');
+ }));
+}
 function revealRows(o,table,cues){
  table.cells.forEach((row,i)=>row.forEach(n=>o.show(n,cues[i]??0)));
 }
@@ -231,6 +237,7 @@ SCENES.L03=scene('먼저 한 줄로',o=>{
 SCENES.L04=scene('오늘 쓸 기록 다섯 개',o=>{
  const {p,show,at,pulse}=o,a=graph(p,866,191,570,418);
  const t=grid(p,105,174,604,71,[.25,.35,.40],['날','기온(°C)','판매량(개)'],data.map(([x,y],i)=>[signs[i],x,y]));
+ centerTableCells(t);
  const cues=['이십 도','이십이 도','이십오 도','이십팔 도','삼십 도'];
  const ps=plottedDots(a);
  cues.forEach((cue,i)=>{
@@ -521,12 +528,13 @@ SCENES.L16=scene('기울기 공식',o=>{
  const table=c.long?grid(p,894,136,595,72,[.11,.19,.19,.30,.21],
    ['날','가로 차','세로 차','가로×세로','가로 차²'],[...products,['합','','',272,68]],
    {accents:[C.k,C.b,C.o,C.t,C.b]}):grid(p,528,113,255,61,[.56,.44],['가로×세로','가로 차²'],diffs.map(([dx,dy])=>[dx*dy,dx*dx]).concat([[272,68]]),{font:34,headerFont:32,accents:[C.t,C.b]});
+ if(c.long)centerTableCells(table);
  const iNum=c.long?3:0,iDen=c.long?4:1;
  pulse(table.highlight(5,iNum),'곱하기 세로 차의 합을');
  pulse(table.highlight(5,iDen),'제곱의 합으로');
  const paths=g(p),bottom=table.y+7*table.rowH,tableX=table.edges[0];
  const pathsForSums=[iNum,iDen].map((col,j)=>{
-  const x=table.edges[col+1]-22;
+  const x=c.long?(table.edges[col]+table.edges[col+1])/2:table.edges[col+1]-22;
   const low=bottom+12+j*18;
   const gutter=tableX-(j===0?12:32);
   const y=oralY+oralH/2+j*(oralH+10);
