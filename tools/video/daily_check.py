@@ -2,14 +2,15 @@
 
 사용: python3 tools/video/daily_check.py [--days 14]
 - 오늘(KST)부터 N일 동안 날마다 유튜브 공개(이미 공개됐거나 예약 공개) 영상 수를 센다.
-- 오늘과 어제 인스타 게시물 수를 센다(인스타는 예약이 없어 지난 것만 확인 가능).
+- 하루 한 번 저장된 인스타 수집과 게시기 공식 조회 영수증에서 오늘과 어제 인스타 게시물 수를 센다.
+- 전날 인스타 API 호출이 50회를 넘으면 사이트에 날짜별로 한 번 경보를 남긴다.
 - 빈 날(유튜브 0개)이 있으면 그 날짜를 「빈 날」로, 오늘 인스타가 0이면 「인스타 빠짐」으로 알린다.
 - 최근 7일 안에 공개된 영상(공개 30분 지난 것)에 채널 본인 댓글(고정용: 블로그·타임라인 또는 전체 영상 안내)이
   없으면 「댓글 빠짐」으로 알린다(팀장님 2026-11-17 「유튜브 댓글 또 안 달려있는디? 같은 실수 왜 자꾸 하지」).
 - 마지막 줄은 JSON 한 줄(점검 결과). 빈 날이나 빠짐이 있으면 종료 코드 1.
 토큰 값은 출력하지 않는다.
 """
-import sys, os, json, datetime, urllib.request, urllib.error
+import sys, os, json, datetime
 os.environ.setdefault('EZ_HOME','/home/ezworker/ez')
 sys.path.insert(0, os.path.dirname(__file__))
 import youtube_upload as yt
@@ -96,20 +97,30 @@ def missing_comments(recent, work=None):
     return out
 
 
+def instagram_records():
+    base = Path(os.environ['EZ_HOME'])
+    modules = base / 'ezenglab-work/우체통'
+    if not (modules / 'instagram_daily.py').is_file():
+        raise FileNotFoundError('인스타 읽기 영수증 도구 미설치')
+    sys.path.insert(0, str(modules))
+    import instagram_daily
+    return base, instagram_daily
+
+
 def instagram_days(start):
-    ez = os.environ.get("EZ_HOME", "/home/claude")
-    t = json.load(open(os.path.join(ez, "instagram", "token.json")))
-    url = f"https://graph.facebook.com/v21.0/{t['ig_user_id']}/media?fields=timestamp,media_product_type&limit=25"
     try:
-        r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer " + t["access_token"]}), timeout=60).read())
-    except urllib.error.HTTPError as e:
-        e.close()
-        return None, f"인스타 조회 실패 HTTP {e.code}"
-    per = {}
-    for m in r.get("data", []):
-        d = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(KST).date()
-        per[d] = per.get(d, 0) + 1
-    return per, ""
+        base, records = instagram_records()
+        return records.days(base, start)
+    except (ImportError, OSError, RuntimeError, ValueError, KeyError) as error:
+        return None, '인스타 보관 영수증 조회 실패 · ' + type(error).__name__
+
+
+def instagram_budget(when):
+    try:
+        base, records = instagram_records()
+        return records.budget_alert(base, when)
+    except Exception as error:
+        return {'alert': False, 'error': type(error).__name__}
 
 
 def release_readback(today):
@@ -140,13 +151,17 @@ def publication_check(prevention=None):
     for t in no_comment:
         print("★ 댓글 빠짐:", t)
     now = datetime.datetime.now(KST)
+    budget = instagram_budget(now)
     late = now.hour >= 20                                 # 19시 공개 뒤에만 오늘 인스타를 따진다
     out = {"날짜": today.isoformat(), "유튜브 빈 날": empty, "인스타 오늘": ig_today, "인스타 어제": ig_yday,
            "인스타 오류": err, "다음 빈 날": empty[0] if empty else None, "댓글 빠짐": no_comment,
            "공개 후속": release,"오류대장":prevention}
+    out["인스타 전날 호출"] = budget
+    if budget.get("alert"):
+        print("★ 인스타 API 호출 수 확인 필요", budget["calls"])
     release_due = late and bool(release.get('youtube') or release.get('instagram') or release.get('errors'))
     problem = bool(empty) or bool(err) or (late and ig_today == 0) or bool(no_comment) or (release_due and not release.get('complete'))
-    problem = problem or bool(prevention and prevention.get('problem'))
+    problem = problem or budget.get("alert", False) or bool(prevention and prevention.get('problem'))
     work = Path(os.environ.get('EZ_HOME', '/home/ezworker/ez'))/'ezenglab-work'
     if (work/'업로드/최종화면_현황.json').is_file():
         sys.path.insert(0, str(work/'우체통'))
