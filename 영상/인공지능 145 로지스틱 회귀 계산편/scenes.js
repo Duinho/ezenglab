@@ -35,11 +35,11 @@ function timing(c,phrase,fallback){
  }
  return c.dur*fallback;
 }
-function frame(title, draw, concept=0){
+function frame(title, draw, concept=0, shortRaised=false){
  return {init(c){
-  const w=c.long?1520:820,h=c.long?750:650;
+  const w=c.long?1520:820,h=c.long?750:shortRaised?662:650;
   const p=svg('svg',{class:'abs',width:w,height:h,viewBox:'0 0 '+w+' '+h,
-   style:{left:c.long?'200px':'20px',top:c.long?'86px':'12px'}},c.stage);
+   style:{left:c.long?'200px':'20px',top:c.long?'86px':shortRaised?'2px':'12px'}},c.stage);
   rect(p,8,8,w-16,h-16,WHITE,'#c9dfd0',26);
   rect(p,16,16,w-32,72,'#ecf6f0','none',20);
   label(p,w/2,66,title,c.long?44:38);
@@ -264,10 +264,10 @@ SCENES.L07=frame('기온을 점수로 바꿔요',o=>{
 function probFormula(p,x,y,size=36){return power(p,x,y,'확률 = 1 ÷ (1 + e','-점수',')',size,GREEN);}
 SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
  const g=probabilityGraph(o);
- const x=o.long?826:85,y=o.long?245:501,w=o.long?574:650,h=o.long?78:41;
+ const x=o.long?826:85,y=o.long?245:478,w=o.long?574:650,h=o.long?78:41;
  o.show(probFormula(o.p,o.long?x+w/2:455,o.long?y-37:133,o.long?36:30),'식은 이래요',.12);
  if(o.long)o.show(textCard(o.p,978,608,268,45,'e ≈ 2.718',GRAY,'#f1f1f1',24),'인 자연상수',.25);
- else o.show(label(o.p,103,496,'e ≈ 2.718',24,GRAY,'start'),'인 자연상수',.25);
+ else o.show(label(o.p,225,234,'e ≈ 2.718',24,GRAY,'start'),'인 자연상수',.25);
  panelRows(o,x,y,w,[
   {content:(p,xx,yy,sz)=>power(p,xx,yy,'① e','-2',' ≈ 0.135',sz),cue:'영 점 일삼오',at:.50,size:o.long?35:30},
   {content:'② 1 + 0.135 = 1.135',cue:'일 점 일삼오',at:.64,size:o.long?35:30},
@@ -277,7 +277,7 @@ SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
 },2);
 SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  const g=probabilityGraph(o);
- const x=o.long?826:84,y=o.long?245:501,w=o.long?580:652;
+ const x=o.long?826:84,y=o.long?245:478,w=o.long?580:652;
  probFormula(o.p,o.long?x+w/2:430,o.long?y-37:133,o.long?36:29);
  panelRows(o,x,y,w,[
   {content:'아주 크면   1 ÷ (1 + 0) → 100%',cue:'아주 크면',at:.21,size:o.long?34:26},
@@ -291,14 +291,17 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  o.step('아주 작으면',u=>{small.setAttribute('cx',g.X(-5.8*u));small.setAttribute('cy',g.Y(sig(-5.8*u)));},.41,.76);
  o.show(dot(g.layer,g.X(0),g.Y(50),11,GREEN),'영이면',.57);
  const invalid=group(g.g);
- const comparison=line(invalid,g.X(o.long?-4.8:-5.4),g.Y(-12),g.X(o.long?4.8:5.4),g.Y(120),BLUE,'',4);
+ // Keep the same straight line but trim its short-layout continuation before the badge.
+ const extension=o.long?120:111;
+ const end=o.long?4.8:-5.4+10.8*(extension+12)/132;
+ const comparison=line(invalid,g.X(o.long?-4.8:-5.4),g.Y(-12),g.X(end),g.Y(extension),BLUE,'',4);
  if(!o.long)comparison.setAttribute('data-layout-role','line');
  o.show(invalid,'백이십 퍼센트',.83);
 },2);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
  const geo=o.long?[873,270,470,266]:[175,157,509,238];
  const g=axes(o.p,...geo,{axisBelow:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
- const x=o.long?94:93,y=o.long?265:465,w=o.long?700:632;
+ const x=o.long?94:93,y=o.long?265:465,w=o.long?650:632;
  label(o.p,o.long?446:455,o.long?218:137,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:28},
@@ -315,12 +318,12 @@ SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
   o.show(textCard(o.p,288,617,898,64,'로짓 = ln(오즈) · 1944년 버크슨 · 점수의 이름',GRAY,'#f1f1f1',33),'로짓이라고',.82);
  }else{
   o.show(textCard(o.p,376,204,63,45,'ln',BLUE,PALE_BLUE,35),'엘엔 버튼이에요',.42);
-  o.show(textCard(o.p,93,601,632,34,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
+  o.show(textCard(o.p,93,609,632,34,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
  }
  const result=reference(g,27+Math.log(9),90,'',RED);
  label(result,g.X(27+Math.log(9))+18,g.Y(90)+63,'29.2°C',25,RED,'start');
  o.show(result,'이십구 점 이',.68);
-},2);
+},2,true);
 SCENES.L11=frame('정답에 준 확률로 벌점을 계산해요',o=>{
  const g=axes(o.p,169,223,565,344,{lo:0,hi:1,max:4,xt:[.2,.4,.6,.8,1],yt:[0,1,2,3,4],
  xtitle:'정답에 준 확률',ytitle:'벌점',percent:false});
@@ -348,7 +351,9 @@ SCENES.L12=frame('26°C 하루의 벌점 비교',o=>{
  o.show(first,'곡선 에이는',.19);o.show(second,'곡선 비는',.31);
  const y1=sig(26,27),y2=sig(26,31);
  o.show(reference(g,26,y1,'0.269',GREEN),'영 점 이육구',.46);
- o.show(reference(g,26,y2,'0.007',TEAL),'영 점 영영칠',.64);
+ const lowReference=reference(g,26,y2,'',TEAL);
+ textCard(lowReference,642,400,126,45,'0.007',TEAL);
+ o.show(lowReference,'영 점 영영칠',.64);
  panelRows(o,841,202,568,[
   {content:'A: -ln 0.269 ≈ 1.31',cue:'영 점 이육구',at:.46,color:GREEN,size:36},
   {content:'B: -ln 0.007 ≈ 5.01',cue:'영 점 영영칠',at:.64,color:RED,size:36}
@@ -371,8 +376,15 @@ SCENES.L13=frame('열이틀의 벌점 합으로 곡선을 골라요',o=>{
  }
  const g=axes(o.p,876,235,469,277);days(g);
  const active=curve(g,t=>sig(t,31,.8));
+ const lossCard=card(o.p,934,143,353,52,PALE_GREEN,GREEN);
+ const total=label(lossCard,1110,180,'',35,GREEN);
+ o.show(lossCard,'조금씩 바꿔 가며',.56);
  o.step('조금씩 바꿔 가며',u=>{
-  const center=31-(31-27.4)*u,steep=.8+u*.19;
+  const fraction=Math.floor(u*8)/8;
+  const center=31-(31-27.4)*fraction,steep=.8+fraction*.19;
+  const penalty=(temperature,sign)=>Math.log1p(Math.exp(sign*steep*(temperature-center)));
+  const loss=NO.reduce((sum,t)=>sum+penalty(t,1),0)+YES.reduce((sum,t)=>sum+penalty(t,-1),0);
+  total.textContent='벌점 합 = '+loss.toFixed(2);
   const parts=Array.from({length:91},(_,i)=>{
    const t=g.lo+(g.hi-g.lo)*i/90;
    return g.X(t)+','+g.Y(sig(t,center,steep));
