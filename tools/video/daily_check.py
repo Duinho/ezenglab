@@ -132,7 +132,7 @@ def release_readback(today):
     return module.Observer(base, notify=True).postcheck(today, retry=False, send=True)
 
 
-def publication_check(prevention=None):
+def publication_check(prevention=None, delivery=None):
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 14
     today = datetime.datetime.now(KST).date()
     navigation_items = {}
@@ -156,12 +156,14 @@ def publication_check(prevention=None):
     out = {"날짜": today.isoformat(), "유튜브 빈 날": empty, "인스타 오늘": ig_today, "인스타 어제": ig_yday,
            "인스타 오류": err, "다음 빈 날": empty[0] if empty else None, "댓글 빠짐": no_comment,
            "공개 후속": release,"오류대장":prevention}
+    out["우체통 전달 점검"] = delivery
     out["인스타 전날 호출"] = budget
     if budget.get("alert"):
         print("★ 인스타 API 호출 수 확인 필요", budget["calls"])
     release_due = late and bool(release.get('youtube') or release.get('instagram') or release.get('errors'))
     problem = bool(empty) or bool(err) or (late and ig_today == 0) or bool(no_comment) or (release_due and not release.get('complete'))
     problem = problem or budget.get("alert", False) or bool(prevention and prevention.get('problem'))
+    problem = problem or bool(delivery and delivery.get('problem'))
     work = Path(os.environ.get('EZ_HOME', '/home/ezworker/ez'))/'ezenglab-work'
     if (work/'업로드/최종화면_현황.json').is_file():
         sys.path.insert(0, str(work/'우체통'))
@@ -193,8 +195,14 @@ def main():
         prevention=run_daily(work)
     except Exception as error:
         prevention={'problem':True,'state':'오류대장 재검사 실행 실패','reason':type(error).__name__}
-    print(json.dumps({'오류대장':prevention},ensure_ascii=False))
-    publication_check(prevention)
+    try:
+        sys.path.insert(0, str(work/'서버'))
+        from relay_daily import run_daily as delivery_check
+        delivery = delivery_check(work)
+    except Exception as error:
+        delivery = {'problem':True,'state':'전달 점검 실행 실패','reason':type(error).__name__}
+    print(json.dumps({'오류대장':prevention,'우체통 전달 점검':delivery},ensure_ascii=False))
+    publication_check(prevention, delivery)
 
 
 if __name__ == "__main__":
