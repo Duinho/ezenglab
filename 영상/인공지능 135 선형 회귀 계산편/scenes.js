@@ -126,7 +126,7 @@ function scene(title,fn,concept=0,stable='') {
  },frame(c,t){this.steps.forEach(fn=>fn(t));}};
 }
 let serial=0;
-function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['기온(°C)','판매량(개)'],xt=[20,25,30],yt=[55,72,95],portrait=false}={}) {
+function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['기온(°C)','판매량(개)'],xt=[20,25,30],yt=[55,72,95],portrait=false,yTitleShift=0}={}) {
  const root=g(p), X=v=>x+(v-xrange[0])*w/(xrange[1]-xrange[0]),Y=v=>y+h-(v-yrange[0])*h/(yrange[1]-yrange[0]);
  const size=compact?32:34;
  const background=rect(root,x,y,w,h,'#dce9e3','#c4d8cd',7,1);
@@ -147,7 +147,7 @@ function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['�
     tick.setAttribute('stroke-linejoin','round');
    }
   });
-  label(root,x,y-14,names[1],size,C.pt,'start');
+  label(root,x+yTitleShift,y-14,names[1],size,C.pt,'start');
   label(root,x+w,y-14,names[0],size,C.pt,'end');
  }
  line(root,x,y,x,y+h,C.gray,3);line(root,x,y+h,x+w,y+h,C.gray,3);
@@ -421,7 +421,7 @@ SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
  });
 });
 SCENES.L11=scene('평균점 찍기',o=>{
- const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268):graph(p,120,306,620,286,{portrait:true});
+ const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268):graph(p,120,286,620,286,{portrait:true,yTitleShift:-36});
  plottedDots(a);
  const xText=c.long?770:410;
  show(label(p,xText,c.long?142:112,'(20 + 22 + 25 + 28 + 30) ÷ 5',c.long?43:37,C.b),'기온 다섯 개를');
@@ -429,7 +429,7 @@ SCENES.L11=scene('평균점 찍기',o=>{
  show(label(p,xText,c.long?247:204,'(55 + 55 + 76 + 79 + 95) ÷ 5',c.long?43:37,C.o),'판매량을');
  show(label(p,xText,c.long?301:250,'= 360 ÷ 5 = 72   ·   ȳ',40,C.o),'칠십이예요');
  show(means(a,true,false),'이십오예요');show(means(a,false,true),'칠십이예요');
- show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?563:204,c.long?678:597,c.long?424:412,c.long?55:44,'평균점 (25, 72)',C.p,light.p,38),'평균점 이십오');
+ show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?563:204,c.long?678:585,c.long?424:412,c.long?55:44,'평균점 (25, 72)',C.p,light.p,38),'평균점 이십오');
  const ln=fit(a,3.1);const st=at('반드시 이 점을');animate(t=>{trace(ln,a,t,st);if(t>st+1)ln.setAttribute('opacity',1-.65*E.prog(t,st+1,.65));});
 },3);
 function sharedDelta(o){
