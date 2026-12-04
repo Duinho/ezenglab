@@ -1,7 +1,7 @@
 // The rectangles are measured in final video pixels, after the SVG/CSS transforms.
 window.captureLayout = function(root = document.getElementById('stage')) {
   const roles = new Set([
-    'text', 'label', 'table-header', 'main-graphic', 'thumbnail-title',
+    'text', 'label', 'table-header', 'main-graphic', 'main-plot', 'thumbnail-title',
     'shape', 'line', 'decoration', 'border', 'background', 'cell'
   ]);
   const nodes = [...root.querySelectorAll('text, [data-layout-role], [data-review-role]')];
