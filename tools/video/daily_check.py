@@ -4,7 +4,7 @@
 - 오늘(KST)부터 N일 동안 날마다 유튜브 공개(이미 공개됐거나 예약 공개) 영상 수를 센다.
 - 하루 한 번 저장된 인스타 수집과 게시기 공식 조회 영수증에서 오늘과 어제 인스타 게시물 수를 센다.
 - 전날 인스타 API 호출이 50회를 넘으면 사이트에 날짜별로 한 번 경보를 남긴다.
-- 빈 날(유튜브 0개)이 있으면 그 날짜를 「빈 날」로, 오늘 인스타가 0이면 「인스타 빠짐」으로 알린다.
+- 빈 날(유튜브 0개)을 알린다. 승인된 릴스가 있는 날에는 인스타 게시와 첫 댓글의 누락도 확인한다.
 - 최근 7일 안에 공개된 영상(공개 30분 지난 것)에 채널 본인 댓글(고정용: 블로그·타임라인 또는 전체 영상 안내)이
   없으면 「댓글 빠짐」으로 알린다(팀장님 2026-11-17 「유튜브 댓글 또 안 달려있는디? 같은 실수 왜 자꾸 하지」).
 - 마지막 줄은 JSON 한 줄(점검 결과). 빈 날이나 빠짐이 있으면 종료 코드 1.
@@ -161,7 +161,9 @@ def publication_check(prevention=None, delivery=None):
     if budget.get("alert"):
         print("★ 인스타 API 호출 수 확인 필요", budget["calls"])
     release_due = late and bool(release.get('youtube') or release.get('instagram') or release.get('errors'))
-    problem = bool(empty) or bool(err) or (late and ig_today == 0) or bool(no_comment) or (release_due and not release.get('complete'))
+    out["인스타 승인 슬롯"] = bool(release.get('instagram'))
+    out["인스타 빠짐"] = late and out["인스타 승인 슬롯"] and ig_today == 0
+    problem = bool(empty) or bool(err) or out["인스타 빠짐"] or bool(no_comment) or (release_due and not release.get('complete'))
     problem = problem or budget.get("alert", False) or bool(prevention and prevention.get('problem'))
     problem = problem or bool(delivery and delivery.get('problem'))
     work = Path(os.environ.get('EZ_HOME', '/home/ezworker/ez'))/'ezenglab-work'
