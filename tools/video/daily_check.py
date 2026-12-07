@@ -1,21 +1,17 @@
 """매일 업로드 점검(팀장님 2026-11-15 「매일 유튜브와 인스타에 1개 이상, 꾸준히 올리는 게 중요해」).
 
 사용: python3 tools/video/daily_check.py [--days 14]
-- 오늘(KST)부터 N일 동안 날마다 유튜브 공개(이미 공개됐거나 예약 공개) 영상 수를 센다.
-- 하루 한 번 저장된 인스타 수집과 게시기 공식 조회 영수증에서 오늘과 어제 인스타 게시물 수를 센다.
-- 전날 인스타 API 호출이 50회를 넘으면 사이트에 날짜별로 한 번 경보를 남긴다.
-- 빈 날(유튜브 0개)을 알린다. 승인된 릴스가 있는 날에는 인스타 게시와 첫 댓글의 누락도 확인한다.
-- 최근 7일 안에 공개된 영상(공개 30분 지난 것)에 채널 본인 댓글(고정용: 블로그·타임라인 또는 전체 영상 안내)이
-  없으면 「댓글 빠짐」으로 알린다(팀장님 2026-11-17 「유튜브 댓글 또 안 달려있는디? 같은 실수 왜 자꾸 하지」).
-- 마지막 줄은 JSON 한 줄(점검 결과). 빈 날이나 빠짐이 있으면 종료 코드 1.
-토큰 값은 출력하지 않는다.
+기본 실행은 비공개 작업 저장소에 공유된 서버 게시 영수증으로 판정합니다.
+14일 유튜브 예정표와 7일간의 공개·고정용 댓글·인스타 게시·첫 댓글을 출력합니다.
+오류대장과 우체통 전달 점검 결과도 기록합니다. 마지막 줄은 점검 결과 JSON입니다.
+확인된 당일 승인 인스타 미게시로 직접 게시가 필요하면 종료 코드 1을 반환합니다.
 """
 import sys, os, json, datetime
-os.environ.setdefault('EZ_HOME','/home/ezworker/ez')
+from pathlib import Path
+os.environ.setdefault('EZ_HOME',str(Path(__file__).resolve().parents[3]))
 sys.path.insert(0, os.path.dirname(__file__))
 import youtube_upload as yt
 from comment_retry import enqueue
-from pathlib import Path
 import importlib.util
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -188,6 +184,20 @@ def publication_check(prevention=None, delivery=None):
     sys.exit(1 if problem else 0)
 
 
+def shared_publication_check(work, prevention, delivery):
+    script = work/'클라우드/일일점검.py'
+    if not script.is_file():
+        result = {'상태':'받음','판정':'공유 영수증 도구 동기화 대기','팀장님 조치':None,
+                  '오류대장':prevention,'우체통 전달 점검':delivery}
+        print(json.dumps(result,ensure_ascii=False))
+        return
+    spec = importlib.util.spec_from_file_location('shared_publication_daily', script)
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    days = int(sys.argv[sys.argv.index('--days')+1]) if '--days' in sys.argv else 14
+    sys.exit(reader.render(work, days=days, prevention=prevention, delivery=delivery))
+
+
 def main():
     # 게시/댓글 조회 실패로 중단되더라도 오류 재검사는 먼저 한 번 실행합니다.
     work=Path(os.environ.get('EZ_HOME','/home/ezworker/ez'))/'ezenglab-work'
@@ -204,7 +214,7 @@ def main():
     except Exception as error:
         delivery = {'problem':True,'state':'전달 점검 실행 실패','reason':type(error).__name__}
     print(json.dumps({'오류대장':prevention,'우체통 전달 점검':delivery},ensure_ascii=False))
-    publication_check(prevention, delivery)
+    shared_publication_check(work, prevention, delivery)
 
 
 if __name__ == "__main__":

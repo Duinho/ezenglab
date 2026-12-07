@@ -31,4 +31,31 @@ class DailyTests(unittest.TestCase):
   code,result=self.run_daily({'complete':False,'youtube':[{'video_id':'v','ok':False}],'errors':[{'code':'youtube:v'}]});self.assertEqual(code,1);self.assertIn('v',result['댓글 빠짐'])
  def test_complete_shared_readback_passes_without_retry_author(self):
   code,result=self.run_daily({'complete':True,'youtube':[{'video_id':'v','ok':True}],'instagram':[{'id':'slot','ok':True}],'errors':[]});self.assertEqual(code,0);self.assertFalse(result['문제'])
+ def test_main_uses_the_shared_reader_and_never_enters_platform_reads(self):
+  output=io.StringIO()
+  with tempfile.TemporaryDirectory() as temp, mock.patch.dict(os.environ,{'EZ_HOME':temp}):
+   work=Path(temp)/'ezenglab-work'
+   (work/'클라우드').mkdir(parents=True)
+   (work/'클라우드/일일점검.py').write_text(
+    'def render(work, **kwargs):\n print("shared receipts")\n return 0\n',encoding='utf-8')
+   checks=types.ModuleType('error_ledger_daily');checks.run_daily=lambda path:{'problem':False}
+   relay=types.ModuleType('relay_daily');relay.run_daily=lambda path:{'problem':False}
+   with (mock.patch.dict(sys.modules,{'error_ledger_daily':checks,'relay_daily':relay}),
+         mock.patch.object(d,'publication_check',side_effect=AssertionError('live platform path')),
+         redirect_argv(), contextlib.redirect_stdout(output)):
+    with self.assertRaises(SystemExit) as exit_code:
+     d.main()
+   self.assertEqual(exit_code.exception.code,0)
+   self.assertIn('shared receipts',output.getvalue())
+ def test_missing_shared_reader_does_not_fall_back_to_platform(self):
+  output=io.StringIO()
+  with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(output):
+   d.shared_publication_check(Path(temp),None,None)
+  result=json.loads(output.getvalue())
+  self.assertEqual(result['상태'],'받음')
+  self.assertIsNone(result['팀장님 조치'])
+
+def redirect_argv():
+ return mock.patch.object(sys,'argv',['daily_check.py'])
+
 if __name__=='__main__':unittest.main()
