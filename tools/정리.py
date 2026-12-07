@@ -26,7 +26,7 @@ import blogger as B  # noqa: E402
 import 강좌코드 as K  # noqa: E402  강좌 코드(AI-130 등), 팀장님 2026-11-19
 
 ROOT = B.ROOT
-FIELDS = ["인공지능", "전자공학", "전자 부품", "생활 기기"]   # 블로그 목차·README에 놓는 분야 순서(없는 분야는 뒤에)
+FIELDS = ["인공지능", "전자공학", "전자 부품", "생활 기기", "통신"]   # 블로그 목차·README에 놓는 분야 순서(없는 분야는 뒤에)
 PAGES_JSON = os.path.join(ROOT, "pages.json")
 TOC_TITLE = "강좌 목차"
 LIST_RE = re.compile(r"(<!-- 강좌 목록 -->\n)(.*?)(<!-- /강좌 목록 -->)", re.S)

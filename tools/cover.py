@@ -14,6 +14,7 @@ FIELD = {  # 분야: (강조색, 배경색)
     "전자공학": ("#e0701b", "#fff7f0"),
     "전자 부품": ("#14936a", "#f1faf6"),
     "생활 기기": ("#00798c", "#eef8fa"),
+    "통신": ("#7b4fb5", "#f6f1fc"),
 }
 
 # 그림(440x440 SVG 안쪽). {c}=강조색
@@ -173,7 +174,17 @@ M["induction"] = """
 <g fill="none" stroke="#d1495b" stroke-width="7" stroke-linecap="round"><path d="M180 190 q10 -16 0 -32 q-10 -16 0 -32"/><path d="M220 190 q10 -16 0 -32 q-10 -16 0 -32"/><path d="M260 190 q10 -16 0 -32 q-10 -16 0 -32"/></g>
 <text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">냄비가 스스로 뜨겁게</text>"""
 
+M["comm"] = """<rect x="40" y="120" width="120" height="90" rx="12" fill="#1f8a9a" stroke="#126470" stroke-width="5"/>
+<rect x="72" y="150" width="56" height="28" rx="4" fill="#1d1f22"/>
+<rect x="290" y="125" width="100" height="80" rx="8" fill="#2b2e32"/>
+<g stroke="#9aa3ab" stroke-width="5"><line x1="278" y1="140" x2="290" y2="140"/><line x1="278" y1="165" x2="290" y2="165"/><line x1="278" y1="190" x2="290" y2="190"/><line x1="390" y1="140" x2="402" y2="140"/><line x1="390" y1="165" x2="402" y2="165"/><line x1="390" y1="190" x2="402" y2="190"/></g>
+<line x1="160" y1="165" x2="278" y2="165" stroke="#7d8798" stroke-width="6"/>
+<path d="M60 310 L100 310 L100 260 L140 260 L140 310 L340 310 L340 260 L380 260" fill="none" stroke="#3a6db5" stroke-width="8" stroke-linejoin="round"/>
+<g font-family="P" font-weight="800" font-size="30" fill="#3a6db5" text-anchor="middle"><text x="80" y="246">0</text><text x="120" y="246">1</text><text x="160" y="246">0</text><text x="200" y="246">0</text><text x="240" y="246">0</text><text x="280" y="246">0</text><text x="320" y="246">0</text><text x="360" y="246">1</text></g>
+<text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">0과 1로 주고받기</text>"""
+
 COVERS = {
+    "통신 100 통신 첫걸음": ("comm", "0과 1을 약속한 규칙대로\n주고받는 일이에요"),
     "전자 부품 150 LED": ("led", "다이오드처럼 한쪽으로만 흐르고\n저항과 함께 달아서 써요"),
     "전자 부품 140 다이오드": ("diode", "띠 쪽으로만 전류를 내보내고\n반대쪽은 거의 막아요"),
     "전자 부품 130 가변저항": ("pot", "손잡이로 나누는 자리를 옮겨서\n출력 전압을 바꿔요"),  # 폴더: (그림, 한 줄 문구 — 강좌 본문 문장에서 가져옴, \n=줄바꿈)
@@ -195,6 +206,7 @@ COVERS = {
 }
 
 TITLE_LINES = {  # 왼쪽 정사각형에 크게 넣을 제목 줄(없으면 띄어쓰기 기준으로 나눔)
+    "통신 100 통신 첫걸음": ["통신", "첫걸음"],
     "생활 기기 100 생활 기기 들여다보기": ["생활 기기", "들여다보기"],
     "생활 기기 110 냉장고와 에어컨": ["냉장고와", "에어컨"],
     "전자공학 110 전압·전류·저항": ["전압", "전류", "저항"],
