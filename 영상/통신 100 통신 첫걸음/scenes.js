@@ -121,7 +121,7 @@ const SCENES = (() => {
   function bit(p,x,y,value,s=48,color=DATA){
     const g=GROUP(p,'translate('+x+' '+y+')');
     RCT(g,0,0,s,s,value==='1'?color:PAPER,color,8,3);
-    txt(g,s/2,s*.73,value,s*.72,value==='1'?'#fff':color);
+    txt(g,s/2,s*.75,value,Math.max(32,s*.74),value==='1'?'#fff':color);
     return g;
   }
   function bits(p,x,y,value,s=54,gap=10,color=DATA){
@@ -165,8 +165,10 @@ const SCENES = (() => {
   }
   function runner(p,x,y){
     const group=GROUP(p,'translate('+x+' '+y+')');
-    dot(group,0,-36,9,INK);
-    path(group,'M0 -24L-9 -2L-28 14 M-9 -2L10 8L25 -1 M-1 -20L18 -21L28 -31 M-1 -20L-18 -13',INK,7);
+    dot(group,1,-39,10,INK);
+    path(group,'M-2 -34Q8 -33 8 -22L2 -8Q-2 0 -14 -3L-11 -20Q-9 -31 -2 -34Z','none',0,INK);
+    path(group,'M-9 -5L-20 7L-33 12 M-6 -4L10 6L29 -1',INK,10);
+    path(group,'M3 -24L18 -21L29 -31 M-5 -24L-17 -12L-27 -16',INK,8);
     return group;
   }
 
@@ -283,16 +285,17 @@ const SCENES = (() => {
     const left=panel(p,margin,y,pw,h,O,TINT[O]),right=panel(p,margin+pw+gap,y,pw,h,CLK,TINT[CLK]);
     txt(left,pw/2,56,'보내는 쪽',long?46:37,O);
     txt(right,pw/2,56,'받는 쪽',long?46:37,CLK);
-    const phone=icon(left,'phone0',pw*.23,long?175:147,long?1.15:.82);
+    const phone=icon(left,'phone0',pw*.23,long?220:180,long?1.15:.82);
     const stripW=pw-(long?128:61), atX=(pw-stripW)/2;
-    txt(left,pw/2,long?297:248,'켜면 1, 끄면 0',long?42:35,O);
-    const transmit=strip(left,atX,long?348:291,stripW,53);
+    txt(left,pw/2,long?319:273,'켜면 1, 끄면 0',long?42:35,O);
+    const transmit=strip(left,atX,long?362:304,stripW,53);
     const receive=strip(right,atX,long?174:151,stripW,53);
-    const lightAt=solution?0:at('휴대폰 손전등으로'), off=solution?-2:at('끄면 영이에요');
+    const lightAt=solution?0:at('휴대폰 손전등으로');
     const run=solution?0:at('이 초 동안');
-    animate(t=>setIcon(phone,'phone'+(t>=lightAt&&!(t>=off&&t<off+.47)?1:0)));
+    const timed=solution?at('일 초라고'):run;
+    animate(t=>setIcon(phone,'phone'+(!solution&&t>=lightAt&&t<lightAt+.8||t>=timed&&t<timed+2?1:0)));
     if(!solution){show(transmit,run);show(receive,run);}
-    const labelY=long?442:390;
+    const labelY=long?452:399;
     [...'1100'].forEach((b,i)=>{
       const token=txt(left,atX+stripW*(i+.5)/4,labelY,b,long?42:36,DATA);
       if(!solution)show(token,i<2?'이 초 동안':'끄면 영이에요');
@@ -313,7 +316,7 @@ const SCENES = (() => {
     show(hand,clapAt);
     animate(t=>hand.setAttribute('transform','translate('+(pw*.28)+' '+((long?319:284)+Math.sin(E.prog(t,clapAt,.86)*Math.PI*4)*8)+')'));
     const [g,tr]=clock(right,pw*.46,long?306:270,3,pw*.12,30);show(g,clapAt);inks(o,tr,clapAt,.65);
-    show(tag(right,atX,long?374:341,stripW,54,'보라 눈금 = 약속한 박자',CLK,long?38:35),'일 초라고');
+    show(tag(right,long?atX:12,long?374:341,long?stripW:pw-24,54,'보라 눈금 = 약속한 박자',CLK,long?38:34),'일 초라고');
     show(tag(p,(w-(long?1250:750))/2,long?665:573,long?595:365,57,'빠르기를 약속 = 비동기',CLK,long?42:33),'비동기');
     show(tag(p,w/2+12,long?665:573,long?595:365,57,'박자를 같이 = 동기',CLK,long?42:33),'뒤의 방법이');
   }
@@ -374,10 +377,10 @@ const SCENES = (() => {
       }else if(i===2){
         boardLine(g,99,157,485,.72,false);
         const move=at('선 하나로 차례로');
-        const cells=bits(g,147,133,A,40,8);
+        const cells=bits(g,147,94,A,40,8);
         animate(t=>cells.forEach((b,j)=>{
           const u=E.ease(E.prog(t,move+j*.19,.53));
-          b.setAttribute('transform','translate('+(135+370*u)+' '+(132+5*Math.sin(u*Math.PI))+')');
+          b.setAttribute('transform','translate('+(135+370*u)+' '+(92+5*Math.sin(u*Math.PI))+')');
           b.setAttribute('opacity',t<move+j*.19||u>=.99?0:1);
         }));
       }else{
@@ -423,7 +426,7 @@ const SCENES = (() => {
     const many=panel(lanes,90,217,652,451,O);
     tag(single,32,26,186,56,'직렬',DATA,41,true);
     txt(single,390,70,'선 1개 · 한 비트씩',41);
-    line(single,60,251,588,251,DATA,7);
+    line(single,60,285,588,285,DATA,7);
     const marks=bits(single,58,210,A,51,20);
     marks.forEach((b,i)=>show(b,at('직렬은 여덟 번')+.16*i));
     show(txt(single,321,372,'8번의 박자',46,DATA),'직렬은 여덟 번');
@@ -431,14 +434,20 @@ const SCENES = (() => {
     show(many,'한꺼번에 보내면');
     txt(many,400,70,'선 8개 · 한꺼번에',41);
     const together=GROUP(many);
-    [...A].forEach((b,i)=>{
-      const y=121+i*33.3;
-      line(together,83,y+16,551,y+16,O,4);
-      bit(together,92,y,b,32,O);
+    const parallel=[...A].map((b,i)=>{
+      const y=137+i*36;
+      const left=line(together,83,y+16,90,y+16,O,3.2);
+      const right=line(together,130,y+16,551,y+16,O,3.2);
+      return {mark:bit(together,92,y,b,34,O),left,right,y};
     });
     show(together,'한꺼번에 보내면');
-    step('병렬은 한 번',u=>together.querySelectorAll('g').forEach((b,i)=>b.setAttribute('transform','translate('+(92+374*u)+' '+(121+i*33.3)+')')),1);
-    show(txt(many,413,427,'1번의 박자',42,O),'병렬은 한 번');
+    step('병렬은 한 번',u=>parallel.forEach(({mark,left,right,y})=>{
+      const x=92+374*u;
+      mark.setAttribute('transform','translate('+x+' '+y+')');
+      left.setAttribute('x2',x-4);
+      right.setAttribute('x1',x+38);
+    }),1);
+    show(txt(many,421,122,'1번의 박자',40,O),'병렬은 한 번');
     show(tag(lanes,w/2-231,695,462,61,'같은 박자라면 8배?',O,43),'팔 배');
   },2);
 
@@ -700,8 +709,8 @@ const SCENES = (() => {
     txt(group,w/2,55,'시리얼 모니터',40,INK);
     RCT(group,19,89,w-38,h-153,'#27343c','none',13);
     const content=GROUP(group);
-    (correct?['A','A','A','A']:['x','~','?','%']).forEach((token,i)=>
-      txt(content,77,small?115+i*26:126+i*42,token,small?29:40,correct?'#dff4ea':'#ffd4d8','start'));
+    (small?['A','A']:correct?['A','A','A','A']:['x','~','?','%']).forEach((token,i)=>
+      txt(content,77,small?121+i*44:115+i*49,token,small?33:34,correct?'#dff4ea':'#ffd4d8','start'));
     txt(group,w-28,h-25,baud,37,correct?TEAL:R,'end');
     if(!correct)txt(group,28,h-25,'예시예요',36,R,'start');
     return [group,content];
@@ -741,7 +750,7 @@ const SCENES = (() => {
   });
 
   function cables(o,y,withText){
-    const {p,w,long}=o, wide=long?260:175;
+    const {p,w,long}=o, wide=long?260:215;
     const leftX=long?330:198,rightX=w-leftX;
     const left=GROUP(p),right=GROUP(p);
     const size=long?1.42:.90;
@@ -762,10 +771,10 @@ const SCENES = (() => {
       const name=left?'병렬 포트 · 핀 25개':'USB',
         color=left?O:DATA,g=panel(row,margin+(left?0:cw+gap),y,cw,h,color);
       txt(g,cw/2,53,name,long?43:35,color);
-      icon(g,left?'db25':'usb',cw/2,long?154:135,long?1.42:.92);
+      icon(g,left?'db25':'usb',cw/2,long?180:154,long?1.42:.92);
       const wires=GROUP(g);
       for(let k=0;k<(left?8:1);k++){
-        const sy=(long?234:201)+k*(long?10:9);
+        const sy=(long?250:207)+k*(long?10:9);
         line(wires,cw*.17,sy,cw*.83,sy,color,left?5:8);
       }
       const caption=tag(g,23,h-63,cw-46,47,left?'8비트를 한꺼번에':'비트를 차례로',color,long?38:35);
@@ -778,7 +787,7 @@ const SCENES = (() => {
     if(reveal){
       show(top,'프린터 여덟 대를');
       show(left.g,'굵은 병렬 선');show(right.g,'가는 유에스비 선이에요');
-      const bet=tag(left.g,cw-(long?152:121),long?74:75,long?125:98,52,'승?',O,long?39:34);
+      const bet=tag(left.g,cw/2-(long?70:60),67,long?140:120,41,'승?',O,long?39:34);
       show(bet,'이길 것 같죠');hide(bet,'일 분 넘게');
       show(result,'일 분 넘게');show(question,'왜 더 빨랐을까요');
     }else{
@@ -788,19 +797,23 @@ const SCENES = (() => {
   }
   scenes.L22=scene('굵은 프린터 선이 더 빨랐을까요?',o=>printerStory(o,true),2);
   scenes.L23=scene('굵은 프린터 선이 더 빨랐을까요?',o=>{
-    const {p,w,long,show,at}=o;
+    const {p,w,long,show,at,animate}=o;
     const {left,right,cw,y,h}=printerStory(o,false);
     const scale=long?.98:.55;
-    const crossing=lineInterference(GROUP(p,'translate('+(left.x+(cw-551*scale)/2)+' '+(y+(long?206:168))+') scale('+scale+')'),long?24:35,false);
+    const crossing=lineInterference(GROUP(p,'translate('+(left.x+(cw-551*scale)/2)+' '+(y+(long?188:154))+') scale('+scale+')'),long?24:35,false);
     interferenceMotion(o,crossing,'어긋나고','번져 들어와요');
     show(crossing.group,'어긋나고');
-    show(tag(p,left.x+cw-(long?187:150),y+(long?205:174),long?164:135,43,'늦은 비트',R,long?35:33),'어긋나고');
+    show(tag(p,left.x+21,115,cw-42,54,'늦게 도착한 비트',R,long?37:35),at('어긋나고')+.36);
     show(tag(p,left.x+23,y+h-63,cw-46,47,'박자를 못 올려요',R,long?38:35),'번져 들어와요');
-    const cells=long?58:32, stride=long?13:8;
+    const cells=long?58:36, stride=long?13:5;
     const bx=right.x+(cw-8*(cells+stride)+stride)/2, by=y+(long?243:220);
     const packet=bits(p,bx,by,A,cells,stride);
     const start=at('훨씬 빠르게');
     packet.forEach((b,i)=>show(b,start+.15*i));
+    animate(t=>packet.forEach((b,i)=>{
+      const x=bx+i*(cells+stride)-13*(1-E.ease(E.prog(t,start+.15*i,.26)));
+      b.setAttribute('transform','translate('+x+' '+by+')');
+    }));
     show(tag(p,right.x+23,y+h-63,cw-46,47,'박자를 빠르게',DATA,long?38:35),'훨씬 빠르게');
     show(tag(p,w/2-(long?388:354),long?640:551,long?776:708,65,'요즘 부품 통신은 거의 다 직렬',TEAL,long?44:36),'직렬이에요');
   },2);
