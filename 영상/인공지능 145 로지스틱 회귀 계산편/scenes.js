@@ -215,7 +215,7 @@ SCENES.L06=frame('네 컷으로 보는 계산 순서',o=>{
  const titles=['기온을 점수로','점수를 확률로','기준과 비교','벌점으로 곡선 고르기'];
  const cues=['첫째','둘째','셋째','넷째'];
  for(const [i,title] of titles.entries()){
-  const x=120+(i%2)*659,y=132+Math.floor(i/2)*274;
+  const x=120+(i%2)*659,y=150+Math.floor(i/2)*274;
   const outer=card(o.p,x,y,622,250);
   const page=group(outer);
   dot(page,x+54,y+55,26,[BLUE,GREEN,ORANGE,RED][i]);
@@ -224,7 +224,7 @@ SCENES.L06=frame('네 컷으로 보는 계산 순서',o=>{
   if(i!==2)badge(page,x+474,y+24,i===3?3:i+1);
   if(i===0){label(page,x+310,y+139,'29°C',47);label(page,x+310,y+208,'점수 = 29 - 27 = 2',38,BLUE);}
   if(i===1){
-   const g=axes(page,x+66,y+106,263,89,{lo:-5,hi:5,yt:[],xt:[],xtitle:'',ytitle:''});
+   const g=axes(page,x+66,y+111,263,102,{lo:-5,hi:5,yt:[],xt:[],xtitle:'',ytitle:''});
    curve(g,t=>sig(t));dot(g.layer,g.X(2),g.Y(sig(2)),9,TEAL);
    power(page,x+465,y+150,'1 ÷ (1 + e','-2',')',28);label(page,x+465,y+205,'≈ 88%',37,GREEN);
   }
@@ -240,25 +240,28 @@ SCENES.L06=frame('네 컷으로 보는 계산 순서',o=>{
 });
 SCENES.L07=frame('기온을 점수로 바꿔요',o=>{
  const positions=[24,25,26,27,28,29,30], x=t=>170+(t-24)*180;
- line(o.p,x(24),205,x(30),205,BLUE,'',5);
+ const ruler=group(o.p);
+ line(ruler,x(24),205,x(30),205,BLUE,'',5);
  for(const t of positions){
   const color=t===27?'#75529f':BLUE;
-  dot(o.p,x(t),205,t===27?14:9,color);
-  label(o.p,x(t),168,t+'°C',34,color);
+  dot(ruler,x(t),205,t===27?14:9,color);
+  label(ruler,x(t),168,t+'°C',34,color);
   const v=t-27;
-  label(o.p,x(t),258,v>0?'+'+v:String(v),33,color);
+  label(ruler,x(t),258,v>0?'+'+v:String(v),33,color);
  }
- const arrows=group(o.p);
+ const arrows=group(ruler);
  arrowLine(arrows,x(27)+15,307,x(29)-15,307,BLUE);
  o.show(arrows,'두 칸 오른쪽이라',.26);
- const back=group(o.p);arrowLine(back,x(27)-15,344,x(26)+15,344,BLUE);
+ const back=group(ruler);arrowLine(back,x(27)-15,344,x(26)+15,344,BLUE);
  o.show(back,'한 칸 왼쪽이라',.38);
- o.show(dial(o.p,273,447,'반반 기온',BLUE,21),'두 손잡이를',.50);
- o.show(dial(o.p,508,447,'가파름',TEAL,-35),'두 손잡이를',.50);
- panelRows(o,667,376,725,[
+ o.step('한 칸 왼쪽이라',u=>ruler.setAttribute('transform','translate(0 '+(166-67*u)+')'),.38);
+ o.step('두 손잡이를',u=>{if(u>0)ruler.setAttribute('transform','translate(0 '+(99-65*u)+')');},.50);
+ o.show(dial(o.p,273,466,'반반 기온',BLUE,21),'두 손잡이를',.50);
+ o.show(dial(o.p,508,466,'가파름',TEAL,-35),'두 손잡이를',.50);
+ o.show(panelRows(o,667,402,725,[
   {content:'점수 = 가파름 × (기온 - 반반 기온)',cue:'가파름',at:.47,color:BLUE},
-  {content:'점수 = a × 기온 + b',cue:'괄호를 풀면',at:.57,color:BLUE}]);
- o.show(textCard(o.p,128,600,1270,72,'컴퓨터 a ≈ 0.992, b ≈ -27.145    ·    이 강좌 a = 1, b = -27',BLUE,PALE_BLUE,35),'일과 마이너스',.76);
+  {content:'점수 = a × 기온 + b',cue:'괄호를 풀면',at:.57,color:BLUE}]),'두 손잡이를',.50);
+ o.show(textCard(o.p,128,605,1270,72,'컴퓨터 a ≈ 0.992, b ≈ -27.145    ·    이 강좌 a = 1, b = -27',BLUE,PALE_BLUE,35),'계수 에이는',.76);
 },1);
 
 function probFormula(p,x,y,size=36){return power(p,x,y,'확률 = 1 ÷ (1 + e','-점수',')',size,GREEN);}
@@ -392,7 +395,7 @@ SCENES.L13=frame('열이틀의 벌점 합으로 곡선을 골라요',o=>{
   active.setAttribute('d','M'+parts.join('L'));
  },.56,3);
  o.show(textCard(o.p,823,597,559,42,'반반 기온 약 27.4°C · 가파름 약 0.99',GREEN,PALE_GREEN,30),'사 점 이이',.72);
- o.show(textCard(o.p,252,642,1023,59,'공식 없음 → 조금씩 고쳐 가며(경사하강법)',GRAY,'#f1f1f1',31),'공식이 없어서',.84);
+ o.show(textCard(o.p,252,667,1023,55,'공식 없음 → 조금씩 고쳐 가며(경사하강법)',GRAY,'#f1f1f1',31),'공식이 없어서',.84);
 },3);
 SCENES.L14=frame('입력이 두 개일 때',o=>{
  o.show(label(o.p,493,170,'점수 = (기온 - 27) - 강수확률 ÷ 10',38,BLUE),'한 번 더 빼요',.16);

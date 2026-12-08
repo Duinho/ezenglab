@@ -186,7 +186,7 @@ function delta(a,i,col,offset=0) {
  if(col==='y')arrowTo(n,a.X(x),y0,a.X(x),a.Y(y),C.o,3);
  return n;
 }
-function grid(p,x,y,w,rowH,fractions,heads,rows,{font=34,headerFont=30,accents=[]}={}) {
+function grid(p,x,y,w,rowH,fractions,heads,rows,{font=34,headerFont=30,accents=[],emphasizeLast=true}={}) {
  const n=g(p),nRows=rows.length+1;
  rect(n,x,y,w,nRows*rowH,'#fff',C.border,12);
  rect(n,x+2,y+2,w-4,rowH-2,'#dbeae3','none',9);
@@ -198,7 +198,7 @@ function grid(p,x,y,w,rowH,fractions,heads,rows,{font=34,headerFont=30,accents=[
   a.forEach((s,k)=>label(n,(edges[j]+edges[j+1])/2,y+rowH/2+headerFont*.33+(k-(a.length-1)/2)*(headerFont+1),s,headerFont,accents[j]||C.k));
  });
  const cells=rows.map((row,i)=>row.map((value,j)=>{
-  const note=label(n,j?edges[j+1]-13:(edges[0]+edges[1])/2,y+(i+1.5)*rowH+font*.35,value,font,accents[j]||C.k,j?'end':'middle',i===rows.length-1?800:600);
+  const note=label(n,j?edges[j+1]-13:(edges[0]+edges[1])/2,y+(i+1.5)*rowH+font*.35,value,font,accents[j]||C.k,j?'end':'middle',emphasizeLast&&i===rows.length-1?800:600);
   note.setAttribute('data-cell',i+':'+j);return note;
  }));
  const highlight=(i,j,col=C.t)=>rect(n,edges[j]+3,y+(i+1)*rowH+3,edges[j+1]-edges[j]-6,rowH-6,'none',col,5,5);
@@ -207,7 +207,8 @@ function grid(p,x,y,w,rowH,fractions,heads,rows,{font=34,headerFont=30,accents=[
 function deltaTable(p,x,y,w,h=73,full=true){
  const rows=diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]);
  rows.push(['합','','',272,68]);
- return grid(p,x,y,w,h,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로 차 × 세로 차','가로 차²'],
+ const productHeading=full?['가로 차 ×','세로 차']:'가로 차 × 세로 차';
+ return grid(p,x,y,w,h,[.11,.19,.19,.30,.21],['날','가로 차','세로 차',productHeading,'가로 차²'],
   full?rows:rows.map(row=>row.map((v,i)=>i===0?v:'')),{accents:[C.k,C.b,C.o,C.t,C.b]});
 }
 function fitMain(o,opts={}) {
@@ -252,7 +253,7 @@ SCENES.L03=scene('먼저 한 줄로',o=>{
 });
 SCENES.L04=scene('오늘 쓸 기록 다섯 개',o=>{
  const {p,show,at,pulse}=o,a=graph(p,866,191,570,418);
- const t=grid(p,105,174,604,71,[.25,.35,.40],['날','기온(°C)','판매량(개)'],data.map(([x,y],i)=>[signs[i],x,y]));
+ const t=grid(p,105,174,604,71,[.25,.35,.40],['날','기온(°C)','판매량(개)'],data.map(([x,y],i)=>[signs[i],x,y]),{emphasizeLast:false});
  centerTableCells(t);
  const cues=['이십 도','이십이 도','이십오 도','이십팔 도','삼십 도'];
  const ps=plottedDots(a);
@@ -434,6 +435,7 @@ SCENES.L11=scene('평균점 찍기',o=>{
 },3);
 function sharedDelta(o){
  const {p}=o,a=graph(p,130,192,625,310),t=deltaTable(p,818,157,666,73);
+ centerTableCells(t);
  const areas=data.map((_,i)=>i===2?null:area(a,i));
  means(a);star(a.plot,a.X(25),a.Y(72));
  const arrows=data.map((_,i)=>[delta(a,i,'x',i===1?13:i===3?-12:0),delta(a,i,'y',i===1?13:i===3?-12:0)]);

@@ -148,8 +148,9 @@ const SCENES = (() => {
   }
   function mountain(p,x,y,width,height,n,scale){
     const g=GROUP(p,'translate('+x+' '+y+')');
-    path(g,'M'+(-width/2)+' '+height+'L0 0L'+(width/2)+' '+height+'Z','#7aa36f',3,'#d7e8cf');
-    const beacon=icon(g,'fire'+n,0,4,scale);
+    const ridge=108*scale;
+    path(g,'M'+(-width/2)+' '+height+'L'+(-ridge)+' 0H'+ridge+'L'+(width/2)+' '+height+'Z','#7aa36f',3,'#d7e8cf');
+    const beacon=icon(g,'fire'+n,0,0,scale);
     return {g,beacon};
   }
   function boardLine(p,x,y,width,zoom,label=true){
@@ -158,8 +159,9 @@ const SCENES = (() => {
     icon(group,'chip',width,0,zoom);
     line(group,86*zoom,0,width-76*zoom,0,TEAL,6);
     if(label){
-      txt(group,0,89*zoom,'보내는 보드',35,TEAL);
-      txt(group,width,86*zoom,'받는 칩',35);
+      const baseline=55*zoom+50;
+      txt(group,0,baseline,'보내는 보드',35,TEAL);
+      txt(group,width,baseline,'받는 칩',35);
     }
     return group;
   }
@@ -193,10 +195,10 @@ const SCENES = (() => {
     const {p,w,show}=o;
     tag(p,148,138,w-296,92,'0과 1을 약속한 규칙대로 주고받는 일',G,50);
     show(boardLine(p,265,391,990,1.24,false),'아두이노가');
-    show(txt(p,265,492,'아두이노',41,TEAL),'아두이노가');
-    show(txt(p,1255,492,'온도 센서',41,TEAL),'아두이노가');
-    show(tag(p,161,257,226,64,'지금 몇 도?',TEAL,41),'몇 도냐고');
-    show(tag(p,1142,257,226,64,'25도',TEAL,41),'물으면');
+    show(txt(p,265,518,'아두이노',41,TEAL),'아두이노가');
+    show(txt(p,1255,518,'온도 센서',41,TEAL),'아두이노가');
+    show(tag(p,152,245,226,55,'지금 몇 도?',TEAL,41),'몇 도냐고');
+    show(tag(p,1142,245,226,55,'25도',TEAL,41),'물으면');
     const signals=wave(p,515,457,'10100110',60,65,DATA,false);
     show(signals[0],'높였다 낮췄다');
     inks(o,signals[1],'높였다 낮췄다',.85);
@@ -452,7 +454,7 @@ const SCENES = (() => {
       right.setAttribute('x1',x+38);
     }),1);
     show(txt(many,421,122,'1번의 박자',40,O),'병렬은 한 번');
-    show(tag(lanes,w/2-231,695,462,61,'같은 박자라면 8배?',O,43),'팔 배');
+    show(tag(lanes,w/2-231,695,462,61,'같은 박자라면 8배?',O,43),'여덟 배');
   },2);
 
   function lineInterference(p,pitch,withTag=true){
@@ -510,7 +512,7 @@ const SCENES = (() => {
   },2);
 
   function compare(o,leftLabel,rightLabel,cues,leftLines,rightLines,leftColor,rightColor){
-    const {p,show,hide,at}=o;
+    const {p,show}=o;
     tag(p,248,125,551,64,leftLabel,leftColor,44,true);
     tag(p,819,125,551,64,rightLabel,rightColor,44,true);
     ['장점','단점','잘 맞는 곳'].forEach((label,r)=>{
@@ -521,9 +523,10 @@ const SCENES = (() => {
         const cell=cells[c], color=c===0?leftColor:rightColor;
         const events=cues[c][r], texts=column[r];
         texts.forEach((content,i)=>{
-          const mark=txt(cell,275.5,80,content,content.length>21?36:40,color);
-          show(mark,events[i],.22);
-          if(i+1<texts.length) hide(mark,at(events[i+1])-.13,.13);
+          const size=content.length>19?34:38;
+          const baseline=texts.length===1?78:57+i*51;
+          const mark=txt(cell,275.5,baseline,content,size,color);
+          show(mark,events[i]??events[0],.22);
         });
       });
     });
@@ -537,7 +540,7 @@ const SCENES = (() => {
       ['같은 박자면 하나씩이라 느려요'],['부품끼리, 보드와 컴퓨터']
     ],[
       ['같은 박자면 한 번에 여러 비트'],
-      ['선이 많아 크고, 빠를수록 어긋나요'],['칩 안, 아주 짧은 거리']
+      ['선이 많아 크고,','빠를수록 어긋나요'],['칩 안, 아주 짧은 거리']
     ],DATA,O);
   },2);
 
@@ -663,7 +666,7 @@ const SCENES = (() => {
     const returning=panel(p,91,179,651,521,G);
     show(returning,'되돌려 보내');
     txt(returning,325,69,'되돌려 보내 맞춰 보기',44,G);
-    icon(returning,'tele',133,306,.82);icon(returning,'tape',512,307,.86);
+    icon(returning,'tele',133,306,.82);icon(returning,'tape',443,307,.76);
     colorArrow(returning,225,226,437,226,DATA,6);
     colorArrow(returning,437,355,225,355,G,6);
     txt(returning,129,433,'워싱턴',39,DATA);
@@ -687,7 +690,7 @@ const SCENES = (() => {
     return group;
   }
   function radioCard(p,x,y,title){
-    const group=panel(p,x,y,534,175,TEAL);
+    const group=panel(p,x,y,534,151,TEAL);
     txt(group,165,98,title,44,TEAL);
     line(group,330,131,330,74,TEAL,7);
     dot(group,330,70,7,TEAL);
@@ -699,11 +702,12 @@ const SCENES = (() => {
   }
   scenes.L19=scene('자주 만나는 통신 방법',o=>{
     const {p,show}=o;
-    txt(p,760,143,'유선',35,G);
-    const uart=wireCard(p,89,168,'UART',['TX','RX'],[DATA,TEAL]);
-    const i2c=wireCard(p,435,168,'I2C',['SDA','SCL'],[DATA,CLK]);
-    const spi=wireCard(p,781,168,'SPI',['SCK','MOSI','MISO','CS'],[CLK,DATA,TEAL,O]);
-    const can=panel(p,1127,168,305,268,G,PAPER,17);
+    txt(p,760,137,'유선',35,G);
+    const wireX=[58,424,790,1156];
+    const uart=wireCard(p,wireX[0],158,'UART',['TX','RX'],[DATA,TEAL]);
+    const i2c=wireCard(p,wireX[1],158,'I2C',['SDA','SCL'],[DATA,CLK]);
+    const spi=wireCard(p,wireX[2],158,'SPI',['SCK','MOSI','MISO','CS'],[CLK,DATA,TEAL,O]);
+    const can=panel(p,wireX[3],158,305,268,G,PAPER,17);
     txt(can,152.5,51,'CAN',43);
     txt(can,66,109,'H',37,DATA);txt(can,235,109,'L',37,TEAL);
     const twist=GROUP(can);
@@ -716,16 +720,14 @@ const SCENES = (() => {
     const inputs=['유아트는','아이투씨는','에스피아이는','캔은'];
     [uart,i2c,spi,can].forEach((card,i)=>show(card,inputs[i]));
     ['비동기','동기','동기','박자 선 없음'].forEach((label,i)=>{
-      const x=89+i*346;
-      show(tag(p,x+34,440,237,40,label,i===1||i===2?CLK:DATA,31),inputs[i]);
+      show(tag(p,wireX[i]+34,442,237,40,label,i===1||i===2?CLK:DATA,31),inputs[i]);
     });
     show(txt(can,152,241,'자동차에서 많이 써요',32,TEAL),'자동차에서');
-    show(txt(p,760,547,'무선',35,TEAL),'블루투스와');
-    const [bluetooth,btAir]=radioCard(p,148,479,'블루투스');
-    const [zigbee,zigAir]=radioCard(p,838,479,'지그비');
+    show(txt(p,760,543,'무선',35,TEAL),'블루투스와');
+    const [bluetooth,btAir]=radioCard(p,171,566,'블루투스');
+    const [zigbee,zigAir]=radioCard(p,815,566,'지그비');
     show(bluetooth,'블루투스와');show(zigbee,'지그비는');
     show(btAir,'전파로');show(zigAir,'전파로');
-    show(tag(p,878,677,449,62,'지그비에 쓰는 모듈 · XBee',TEAL,37),'엑스비는');
   });
 
   function monitor(p,x,y,w,h,baud,correct,small=false){
@@ -883,9 +885,9 @@ const SCENES = (() => {
     mountain(hillLayer,w/2,243,442,198,1,1.26);
     step('불 대신',u=>hillLayer.setAttribute('transform','translate('+(-105*u)+' '+(149*u)+') scale('+(1-.30*u)+')'),.64);
     show(boardLine(p,443,337,251,.74),'불 대신');
-    const waveMark=wave(p,457,438,'10110',44,40,DATA,false);
+    const waveMark=wave(p,457,503,'10110',44,40,DATA,false);
     show(waveMark[0],'불 대신');
-    show(tag(p,134,535,552,62,'어떤 약속을 쓸까요?',G,40,true),'어떤 약속을');
+    show(tag(p,134,554,552,62,'어떤 약속을 쓸까요?',G,40,true),'어떤 약속을');
   });
   scenes.S2E=scene('박자는 어떻게 맞출까요?',o=>{
     const {p,w,show,hide,step}=o;
@@ -905,10 +907,10 @@ const SCENES = (() => {
     path(hands,'M-35 15L-21 -4Q-13 -10 -7 -4L3 4M40 17L20 -4Q14 -9 8 -3L-4 7',O,8);
     path(hands,'M-7 -12L-14 -25M0 -14V-31M8 -12L15 -25',O,4);
     show(boardLine(p,166,362,492,1.08),'진짜 부품들은');
-    const [g,pulse]=clock(p,147,454,4,131,50);
+    const [g,pulse]=clock(p,147,546,4,131,48);
     show(g,'박자를');
     inks(o,pulse,'박자를',.66);
-    show(tag(p,w/2-232,538,464,62,'어떻게 박자를 약속할까요?',CLK,38),'약속할까요');
+    show(tag(p,w/2-232,573,464,62,'어떻게 박자를 약속할까요?',CLK,38),'약속할까요');
   },3);
   for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D']) scenes[id]={init(){},frame(){}};
   for(const [id,value] of Object.entries(scenes)) {

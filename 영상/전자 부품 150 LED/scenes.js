@@ -635,11 +635,12 @@ SCENES.L10=scene('띠틈이 색과 문턱을 정해요',o=>{
    b.node.setAttribute('cy',b.top+(b.base-b.top)*fall-Math.sin(Math.PI*bounce)*b.bounce);
   });
  },1.32);
- const block=group(p);card(block,646,137,807,296,BG.purple,'#d4c3e8');
+ const block=group(p);block.setAttribute('transform','translate(0 -14)');
+ card(block,646,137,807,320,BG.purple,'#d4c3e8');
  rect(block,682,229,732,37,'#d7ceed','none',12);
  rect(block,682,356,732,37,'#dfecdf','none',12);
  txt(block,697,206,'위층(전자)',40,V,800,'start');
- txt(block,697,417,'아래층(빈자리)',40,G,800,'start');
+ txt(block,697,443,'아래층 (빈자리)',40,G,800,'start');
  const gap=group(block);
  ray(gap,1321,280,1321,345,V,6,16);ray(gap,1321,348,1321,279,V,6,16);
  txt(gap,1300,331,'띠틈',41,V,800,'end');
@@ -665,7 +666,7 @@ SCENES.L10=scene('띠틈이 색과 문턱을 정해요',o=>{
   txt(k,x+w/2,640,labels[i],35,colors[i]);
   show(k,cues[i],.33);
   if(i!==0){
-   const wv=wave(spectrum,1119,326,75,colors[i],-28,7);
+   const wv=wave(spectrum,1119,312,75,colors[i],-28,7);
    flash(o,wv,cues[i],.84);
   }
  }
@@ -1002,10 +1003,11 @@ const calculateResistance=scene('저항 값 정하기',o=>{
  txt(cells[0],1101,291,'저항이 맡을 전압',34);
  txt(cells[0],1101,341,'5 − 2 = 3V',43,TEAL);
  show(cells[0],'뺀 값이에요');
- txt(cells[1],940,415,'저항',34,INK,800,'start');
- txt(cells[1],879,463,'3V ÷ 0.015A',40,TEAL,800,'start');
+ txt(cells[1],1108,415,'저항',34);
+ const div=txt(cells[1],1108,463,'3V ÷ 0.015A',40,TEAL);
+ const ohms=txt(cells[1],1108,463,'3V ÷ 0.015A = 200Ω',40,TEAL);
  show(cells[1],'십오 밀리암페어를');
- show(txt(cells[1],1263,463,'= 200Ω',40,TEAL),'이백 옴이에요');
+ shift(o,div,ohms,'이백 옴이에요');
  txt(cells[2],1112,547,'흔한 220Ω',34);
  txt(cells[2],1112,597,'전류 ≈ 13.6mA',45,O);
  const flowAt=at('십삼 점 육 밀리암페어로');

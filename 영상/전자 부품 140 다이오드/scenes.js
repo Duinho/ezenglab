@@ -59,8 +59,9 @@ function pumpWheel(p,cx,cy,small=false){
  const handle=group(pump);
  line(handle,-164,-108,-164,-167,'#666',10);line(handle,-197,-167,-131,-167,'#555',14);
  path(pump,'M-137 19 C-76 23 -37 75 -6 102',C.k,8);
- const air=group(base);arrowTo(air,-117,26,-12,83,C.o,6);
- line(base,5,105,118,22,'#a9b1b4',3,'7 6');
+ const air=group(base);
+ path(air,'M-117 4 C-75 6 -49 21 -25 44',C.o,6);
+ arrowTo(air,-25,44,-2,67,C.o,6);
  return {a,pump,handle,air};
 }
 const plain=s=>String(s).replace(/[^0-9A-Za-z가-힣]/g,'');
@@ -234,7 +235,9 @@ SCENES.L03=scene('전류를 한쪽으로만 흘려요',o=>{
 function tireSetup({c,p,w}){
  const x=c.long?538:336,y=c.long?321:234;
  const stuff=pumpWheel(p,x,y,!c.long),g=group(p),mx=c.long?928:623,my=c.long?331:258,r=c.long?144:128;
- line(g,x+86,y+23,mx-r+22,my+16,'#a9b1b4',5,'9 8');
+ const scale=c.long?1:.79, bendY=my+16;
+ const connector=path(g,'M'+(x+5*scale)+' '+(y+105*scale)+'L'+(x+118*scale)+' '+bendY+'H'+(mx-r+22),'#a9b1b4',4);
+ connector.setAttribute('stroke-dasharray','9 8');
  circle(g,mx,my,r,'#fff',C.g,7);
  const q=group(g);text(q,mx,my+44,'?',120,C.g,800);
  return {...stuff,g,q,mx,my,r};

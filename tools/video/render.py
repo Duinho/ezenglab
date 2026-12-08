@@ -107,8 +107,14 @@ window.render = function (t) {
     const d = Math.min(1, Math.max(0, (t - TL.ctaAt - .2) / .5));
     pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L * (1 - d); hd.style.opacity = d >= 1 ? 1 : 0;
   }
-  if (!sc) { end.style.opacity = 1; sub.innerHTML = ''; TextNotation.normalize(document.body); return; }
-  end.style.opacity = TL.endAt != null ? Math.min(1, Math.max(0, (t - TL.endAt) / .35)) : 0;
+  if (!sc) {
+    if (!end) throw new Error('롱폼 타임라인의 장면이 비었습니다: ' + t);
+    end.style.opacity = 1;
+    sub.innerHTML = '';
+    TextNotation.normalize(document.body);
+    return;
+  }
+  if (end) end.style.opacity = TL.endAt != null ? Math.min(1, Math.max(0, (t - TL.endAt) / .35)) : 0;
   if (cur !== sc.id) {
     stage.innerHTML = ''; cur = sc.id;
     ctx = makeCtx(sc, stage, TL.layout);
@@ -273,6 +279,8 @@ def main():
     ap.add_argument("--next-label", default="다음 편", help="상자 위 작은 글자(마지막 편이면 「다음 강의」)")
     ap.add_argument("--end-tail", type=float, default=0.5, help="--end-cue 쇼츠 최종 출력에서 마지막 말 뒤 남길 시간(초)")
     a = ap.parse_args()
+    if a.layout == "long" and (a.hook or a.endtext or a.end_cue or a.cta or a.next):
+        ap.error("쇼츠 훅과 끝 카드 옵션은 쇼츠에만 사용할 수 있습니다")
     if not math.isfinite(a.end_tail) or a.end_tail < 0:ap.error("--end-tail은 0 이상이어야 합니다")
 
     md = open(os.path.join(a.folder, "장면표.md"), encoding="utf-8").read()
@@ -356,7 +364,12 @@ def main():
                     '<svg id="ctaarrow" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="ctapath" d="M 400 1090 C 210 1150 120 1360 150 1560 C 160 1650 220 1700 300 1730" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>'
                     '<path id="ctahead" d="M 262 1690 L 312 1736 L 250 1758" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     hook = f'<div id="hook">{a.hook}</div>' if a.layout == "short" else ""   # 아래 채널 문구는 댓글 칸에 가려 뺌(2판)
-    endtext = a.endtext or "전체 설명은<br>관련 동영상에서"
+    endcard = ""
+    if a.layout == "short":
+        endtext = a.endtext or "전체 설명은<br>관련 동영상에서"
+        end_class = ' class="cta"' if a.cta else ''
+        endcard = (f'<div id="endcard"{end_class}><div class="a">{endtext}</div>'
+                   f'<div class="b">눈높이가 바닥에 있는 공학 연구소</div>{cta_html}</div>')
     host_svg = open(os.path.join(HERE, "characters", "sojang_face.svg"), encoding="utf-8").read() if not a.no_host else ""
     cssf = os.path.join(a.folder, "style.css")
     extra_css = open(cssf, encoding="utf-8").read() if os.path.exists(cssf) else ""
@@ -364,7 +377,7 @@ def main():
     scn = open(os.path.join(a.folder, "scenes.js"), encoding="utf-8").read()
     html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style><style>{extra_css}</style></head><body>
 <div id="stage"></div>{hook}<div id="host">{host_svg}</div><div id="sub"></div>
-<div id="endcard"{' class="cta"' if a.cta else ''}><div class="a">{endtext}</div><div class="b">눈높이가 바닥에 있는 공학 연구소</div>{cta_html}</div>
+{endcard}
 <script>const TL={json.dumps({"layout": a.layout, "scenes": tl, "endAt": end_at, "ctaAt": cta_at, "nextAt": tl[-1]["start"] if a.cta else None}, ensure_ascii=False)};</script>
 <script>const FOLDER={json.dumps(os.path.abspath(a.folder), ensure_ascii=False)};</script><script>{lib}</script><script>{scn}</script><script>{RUNTIME}</script></body></html>"""
     page_path = os.path.join(work, "page.html")
