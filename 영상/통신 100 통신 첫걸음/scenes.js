@@ -393,7 +393,7 @@ const SCENES = (() => {
     show(first,'글자를 번호로');
     show(colorArrow(p,418,189,523,189,DATA),'글자를 번호로');
     show(tag(p,542,155,424,68,'아스키 표 · 숫자 65',DATA,43),'육십오 번이고');
-    const aBits=bits(p,301,264,A,86,16);
+    const aBits=bits(p,278,264,A,76,15);
     aBits.forEach((b,i)=>show(b,at('영 일 영 영 영 영 영 일')+.14*i));
     show(tag(p,1045,269,351,74,'64 + 1 = 65',DATA,43),'영 일 영 영 영 영 영 일');
     show(tag(p,314,371,809,65,'비트 8개 = 1바이트',DATA,47),'바이트라고');
@@ -442,7 +442,7 @@ const SCENES = (() => {
     show(tag(lanes,w/2-231,695,462,61,'같은 박자라면 8배?',O,43),'팔 배');
   },2);
 
-  function lineInterference(p,pitch){
+  function lineInterference(p,pitch,withTag=true){
     const group=GROUP(p);
     for(let i=0;i<4;i++){
       const y=51+i*pitch;
@@ -452,7 +452,7 @@ const SCENES = (() => {
     line(group,370,25,370,71+pitch*3,CLK,4,'7 8');
     const markers=GROUP(group);
     const arrivals=Array.from({length:4},(_,i)=>dot(markers,54,51+i*pitch,10,i===3?R:DATA));
-    const delay=tag(group,392,0,154,50,'늦게 도착',R,32);
+    const delay=withTag?tag(group,392,0,154,50,'늦게 도착',R,34):null;
     const leakage=GROUP(group);
     path(leakage,'M215 '+(51+pitch)+' q24 -25 48 0 t48 0 t48 0',R,6);
     path(leakage,'M232 '+(51+2*pitch)+' q24 -22 48 0 t48 0 t48 0',R,6);
@@ -466,7 +466,7 @@ const SCENES = (() => {
         mark.setAttribute('cx',x);
       });
     },1.45);
-    show(graphic.delay,arrive);
+    if(graphic.delay)show(graphic.delay,arrive);
     show(graphic.leakage,leak);
   }
   scenes.L12=scene('선이 여럿이면 박자가 어긋날 수 있어요',o=>{
@@ -581,7 +581,7 @@ const SCENES = (() => {
     const {p,w,show,hide,at}=o;
     const ruler=GROUP(p);
     tag(ruler,366,146,788,70,'모스가 약속한 길이',O,48);
-    const units=[1,1,3,3,7], captions=['점','사이','선','글자 사이','단어 사이'], atCue=['점 하나를','점 하나를','선은 삼','선은 삼','칠만큼'];
+    const units=[1,1,3,3,7], captions=['점','쉼','선','글자 사이','단어 사이'], atCue=['점 하나를','점 하나를','선은 삼','선은 삼','칠만큼'];
     let left=145;
     units.forEach((n,i)=>{
       const group=GROUP(ruler);
@@ -594,7 +594,7 @@ const SCENES = (() => {
     });
     hide(ruler,'다섯 가지를');
     const titles=['시작과 끝','빠르기','순서','말하는 차례','확인'];
-    const summaries=['어디부터 어디까지?','한 비트는 얼마나 길게?','어떤 비트가 먼저?','누가 언제 말하지?','맞게 받았을까?'];
+    const summaries=['어디서 시작·끝?','1초에 몇 비트?','어느 비트가 먼저?','누가 언제 말할까?','잘 받았을까?'];
     const cue=['첫째','둘째','셋째','넷째','다섯째'];
     titles.forEach((title,i)=>{
       const y=130+i*118,g=panel(p,254,y,w-508,100,G);
@@ -664,7 +664,8 @@ const SCENES = (() => {
     return [group,field];
   }
   scenes.L19=scene('자주 만나는 통신 방법',o=>{
-    const {p,show,at,step}=o;
+    const {p,show}=o;
+    txt(p,760,143,'유선',35,G);
     const uart=wireCard(p,89,168,'UART',['TX','RX'],[DATA,TEAL]);
     const i2c=wireCard(p,435,168,'I2C',['SDA','SCL'],[DATA,CLK]);
     const spi=wireCard(p,781,168,'SPI',['SCK','MOSI','MISO','CS'],[CLK,DATA,TEAL,O]);
@@ -678,7 +679,14 @@ const SCENES = (() => {
       path(twist,s,color,6);
     });
     show(twist,'두 선의 전압 차이로');
-    [uart,i2c,spi,can].forEach((card,i)=>show(card,['유아트는','아이투씨는','에스피아이는','캔은'][i]));
+    const inputs=['유아트는','아이투씨는','에스피아이는','캔은'];
+    [uart,i2c,spi,can].forEach((card,i)=>show(card,inputs[i]));
+    ['비동기','동기','동기','박자 선 없음'].forEach((label,i)=>{
+      const x=89+i*346;
+      show(tag(p,x+34,440,237,40,label,i===1||i===2?CLK:DATA,31),inputs[i]);
+    });
+    show(txt(can,152,241,'자동차에서 많이 써요',32,TEAL),'자동차에서');
+    show(txt(p,760,547,'무선',35,TEAL),'블루투스와');
     const [bluetooth,btAir]=radioCard(p,148,479,'블루투스');
     const [zigbee,zigAir]=radioCard(p,838,479,'지그비');
     show(bluetooth,'블루투스와');show(zigbee,'지그비는');
@@ -783,9 +791,10 @@ const SCENES = (() => {
     const {p,w,long,show,at}=o;
     const {left,right,cw,y,h}=printerStory(o,false);
     const scale=long?.98:.55;
-    const crossing=lineInterference(GROUP(p,'translate('+(left.x+(cw-551*scale)/2)+' '+(y+(long?219:178))+') scale('+scale+')'),long?38:50);
+    const crossing=lineInterference(GROUP(p,'translate('+(left.x+(cw-551*scale)/2)+' '+(y+(long?206:168))+') scale('+scale+')'),long?24:35,false);
     interferenceMotion(o,crossing,'어긋나고','번져 들어와요');
     show(crossing.group,'어긋나고');
+    show(tag(p,left.x+cw-(long?187:150),y+(long?205:174),long?164:135,43,'늦은 비트',R,long?35:33),'어긋나고');
     show(tag(p,left.x+23,y+h-63,cw-46,47,'박자를 못 올려요',R,long?38:35),'번져 들어와요');
     const cells=long?58:32, stride=long?13:8;
     const bx=right.x+(cw-8*(cells+stride)+stride)/2, by=y+(long?243:220);
