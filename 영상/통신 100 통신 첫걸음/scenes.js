@@ -202,7 +202,7 @@ const SCENES = (() => {
     inks(o,signals[1],'높였다 낮췄다',.85);
     show(tag(p,187,565,268,61,'높은 전압 = 1',DATA,36),'높은 전압은');
     show(tag(p,1064,565,268,61,'낮은 전압 = 0',DATA,36),'낮은 전압은');
-    show(tag(p,w/2-270,653,540,70,'통신 규칙 = 프로토콜',G,44,true),'프로토콜이라고');
+    show(tag(p,w/2-483,653,966,70,'순서는? 빠르기는? → 통신 규칙(프로토콜)',G,44,true),'프로토콜이라고');
   });
   function relayMountains(o,visible=0){
     const {w,long,p}=o, y=long?390:317, gap=long?268:143;
@@ -416,7 +416,7 @@ const SCENES = (() => {
     line(tele,410,335,1100,335,TEAL,9);
     txt(tele,244,466,'워싱턴',43);
     txt(tele,1268,466,'볼티모어',43);
-    const signal=tag(tele,421,250,162,61,'·  ━',DATA,42,true);
+    const signal=tag(tele,421,250,224,61,'A = ·  ━',O,42,true);
     show(signal,'짧은 점과 긴 선으로');
     step('짧은 점과 긴 선으로',u=>signal.setAttribute('transform','translate('+(421+498*u)+' 250)'),1.4);
     hide(tele,'직렬이에요');
@@ -476,23 +476,33 @@ const SCENES = (() => {
       });
     },1.45);
     if(graphic.delay)show(graphic.delay,arrive);
-    show(graphic.leakage,leak);
+    if(leak)show(graphic.leakage,leak);
+    else graphic.leakage.setAttribute('opacity','0');
   }
   scenes.L12=scene('선이 여럿이면 박자가 어긋날 수 있어요',o=>{
-    const {p,w,show}=o;
+    const {p,w,show,at,step}=o;
     const left=panel(p,94,157,658,418,DATA);
     txt(left,329,64,'같이 출발한 비트',43,DATA);
-    const crossing=lineInterference(GROUP(left,'translate(49 114)'),61);
-    interferenceMotion(o,crossing,'서로 다른 때에','번져 들어와요');
+    const crossing=lineInterference(GROUP(left,'translate(49 108)'),56);
+    interferenceMotion(o,crossing,'서로 다른 때에',null);
+    show(tag(left,94,358,470,48,'늦게 온 비트 · 스큐',R,40),'스큐라고');
     const right=panel(p,788,157,638,418,R);
     txt(right,319,63,'옆 선으로 신호가 번져요',40,R);
-    const signal=lineInterference(GROUP(right,'translate(35 114)'),61);
-    interferenceMotion(o,signal,'서로 다른 때에','번져 들어와요');
-    show(right,'번져 들어와요');
+    line(right,78,166,560,166,DATA,6);
+    line(right,78,260,560,260,DATA,6);
+    const echo=GROUP(right);
+    path(echo,'M149 164 q38 -42 76 0 t76 0 t76 0 t76 0',R,7);
+    path(echo,'M149 258 q38 -26 76 0 t76 0 t76 0 t76 0',R,6);
+    colorArrow(echo,315,192,315,234,R,5);
+    show(right,'번져 들어와요');show(echo,'번져 들어와요');
+    show(tag(right,104,333,430,57,'크로스토크',R,40),'크로스토크라고');
     const serial=panel(p,94,612,w-188,112,TEAL);
-    txt(serial,260,69,'선 하나 · 훨씬 빠르게',41,TEAL);
-    bits(serial,561,26,A,60,28);
-    show(serial,'훨씬 빠르게');
+    txt(serial,260,69,'선 하나 → 박자를 빠르게',41,TEAL);
+    const marks=bits(serial,561,26,A,60,28);
+    const start=at('훨씬 빠르게');
+    marks.forEach((mark,i)=>show(mark,start+.09*i));
+    show(serial,start);
+    step(start,u=>marks.forEach((mark,i)=>mark.setAttribute('transform','translate('+(561+i*88-30*(1-u))+' 26)')),.9);
   },2);
 
   function compare(o,leftLabel,rightLabel,cues,leftLines,rightLines,leftColor,rightColor){
@@ -637,19 +647,21 @@ const SCENES = (() => {
       show(row,names[i]);
     });
     hide(group,'되돌려 보내');
-    const returning=GROUP(p);
+    const returning=panel(p,91,179,651,521,G);
     show(returning,'되돌려 보내');
-    icon(returning,'tele',219,351,1.18);icon(returning,'tape',1301,351,1.20);
-    colorArrow(returning,365,316,1150,316,DATA,7);
-    colorArrow(returning,1150,431,365,431,G,7);
-    txt(returning,760,296,'워싱턴 → 볼티모어',42,DATA);
-    txt(returning,760,503,'받은 신호를 되돌려 확인',43,G);
-    hide(returning,'불 하나처럼');
-    const watch=mountain(p,760,342,498,250,1,1.38);
-    show(watch.g,'불 하나처럼');
+    txt(returning,325,69,'되돌려 보내 맞춰 보기',44,G);
+    icon(returning,'tele',133,306,.82);icon(returning,'tape',512,307,.86);
+    colorArrow(returning,225,226,437,226,DATA,6);
+    colorArrow(returning,437,355,225,355,G,6);
+    txt(returning,129,433,'워싱턴',39,DATA);
+    txt(returning,511,433,'볼티모어',39,G);
+    const beaconCard=panel(p,778,179,651,521,O);
+    show(beaconCard,'불 하나처럼');
+    txt(beaconCard,325,69,'평소 신호로 끊김 알아채기',42,O);
+    const watch=mountain(beaconCard,325,232,414,191,1,1.1);
     const fail=at('끊긴 것도');
-    animate(t=>setIcon(watch.beacon,t<fail?'fire1':'fire0'));
-    show(tag(p,501,642,518,70,'끊긴 것도 알아챌 수 있어요',R,40),'끊긴 것도');
+    animate(t=>setIcon(watch.beacon,t<fail||t>fail+1?'fire1':'fire0'));
+    show(tag(beaconCard,144,433,363,60,'불이 꺼지면 확인',R,39),'끊긴 것도');
   },4);
   function wireCard(p,x,y,title,labels,colors){
     const group=panel(p,x,y,305,268,G,PAPER,17);
@@ -718,6 +730,7 @@ const SCENES = (() => {
   scenes.L20=scene('전송 속도가 다르면 글자가 깨져요',o=>{
     const {p,show}=o;
     tag(p,414,145,692,69,'Serial.begin(9600);',DATA,44,true);
+    show(line(p,688,211,811,211,DATA,5),'구천육백이');
     const [good,ok]=monitor(p,85,342,630,342,'9600 bps',true);
     const [bad,broken]=monitor(p,805,342,630,342,'115200 bps',false);
     show(tag(p,85,245,630,65,'보내는 쪽 9600 = 받는 쪽 9600',TEAL,37),'구천육백이');
@@ -791,7 +804,7 @@ const SCENES = (() => {
       show(bet,'이길 것 같죠');hide(bet,'일 분 넘게');
       show(result,'일 분 넘게');show(question,'왜 더 빨랐을까요');
     }else{
-      for(const node of [top,result,question,left.wires,left.caption,right.wires,right.caption])hide(node,'어긋나고',.35);
+      for(const node of [top,result,question,left.wires,left.caption,right.wires,right.caption])hide(node,'어긋나고',.20);
     }
     return {left,right,cw,y,h};
   }
@@ -803,7 +816,7 @@ const SCENES = (() => {
     const crossing=lineInterference(GROUP(p,'translate('+(left.x+(cw-551*scale)/2)+' '+(y+(long?188:154))+') scale('+scale+')'),long?24:35,false);
     interferenceMotion(o,crossing,'어긋나고','번져 들어와요');
     show(crossing.group,'어긋나고');
-    show(tag(p,left.x+21,115,cw-42,54,'늦게 도착한 비트',R,long?37:35),at('어긋나고')+.36);
+    show(tag(p,left.x+21,115,cw-42,54,'늦게 도착한 비트',R,long?37:35),at('어긋나고')+.22,.14);
     show(tag(p,left.x+23,y+h-63,cw-46,47,'박자를 못 올려요',R,long?38:35),'번져 들어와요');
     const cells=long?58:36, stride=long?13:5;
     const bx=right.x+(cw-8*(cells+stride)+stride)/2, by=y+(long?243:220);
@@ -820,17 +833,18 @@ const SCENES = (() => {
   scenes.L24=scene('네 가지로 통신을 생각해요',o=>{
     const {p,w,show,hide}=o;
     const columns=[
-      ['비트','0과 1로 바꿔요'],
-      ['직렬과 병렬','하나씩 또는 한꺼번에 보내요'],
-      ['동기와 비동기','박자를 함께 주거나 빠르기를 맞춰요'],
-      ['통신 규칙','시작·빠르기·순서·차례·확인을 정해요']
+      ['비트','글자 → 0과 1 → 전압'],
+      ['직렬과 병렬','직렬은 선 하나로 차례로 · 병렬은 여러 선으로 한꺼번에'],
+      ['동기와 비동기','동기는 박자 선을 같이 · 비동기는 빠르기를 약속'],
+      ['통신 규칙','시작과 끝 · 빠르기 · 순서 · 말하는 차례 · 확인']
     ];
     const cues=['비트는','직렬은','동기는','통신은'], all=GROUP(p);
+    tag(all,242,112,1036,54,'0과 1을 약속한 규칙대로 주고받는 일',G,40,true);
     columns.forEach(([short,detail],i)=>{
-      const y=136+i*143;
-      const row=panel(all,162,y,w-324,118,C[i]);
-      tag(row,21,23,441,72,short,C[i],43,true);
-      txt(row,498,73,detail,42,INK,'start');
+      const y=185+i*132;
+      const row=panel(all,112,y,w-224,108,C[i]);
+      tag(row,22,25,319,59,short,C[i],39,true);
+      txt(row,378,69,detail,36,INK,'start');
       show(row,cues[i]);
     });
     hide(all,'블로그 글에');
@@ -840,20 +854,31 @@ const SCENES = (() => {
     tag(group,147,365,594,120,'봉수 · 바다 쪽 약속',O,45);
     tag(group,779,365,594,120,'자주 헷갈리는 점',CLK,45);
   });
+  const initOutro=OUTRO.init;
+  OUTRO.init=function(c){
+    initOutro.call(this,c);
+    if(c.long){
+      this.prev[0].textContent='채널 소개 영상';
+      this.next[0].textContent='통신 재생목록';
+    }
+  };
   scenes.L25=OUTRO;
   scenes.S1A=scene('불로 어떻게 소식을 알렸을까요?',o=>opening(o,true));
   scenes.S1E=scene('불 대신 0과 1을 보내요',o=>{
-    const {p,w,show,hide}=o;
-    const hill=mountain(p,w/2,243,442,198,1,1.26);
-    hide(hill.g,'불 대신');
-    show(boardLine(p,166,330,492,1.10),'불 대신');
-    const waveMark=wave(p,257,438,'10110',61,45,DATA,false);
+    const {p,w,show,step}=o;
+    const hillLayer=GROUP(p);
+    mountain(hillLayer,w/2,243,442,198,1,1.26);
+    step('불 대신',u=>hillLayer.setAttribute('transform','translate('+(-105*u)+' '+(149*u)+') scale('+(1-.30*u)+')'),.64);
+    show(boardLine(p,443,337,251,.74),'불 대신');
+    const waveMark=wave(p,457,438,'10110',44,40,DATA,false);
     show(waveMark[0],'불 대신');
     show(tag(p,134,535,552,62,'어떤 약속을 쓸까요?',G,40,true),'어떤 약속을');
   });
   scenes.S2E=scene('박자는 어떻게 맞출까요?',o=>{
-    const {p,w,show,at}=o;
-    cables(o,217,true);
+    const {p,w,show,hide,step}=o;
+    const connectors=cables(o,217,true);
+    hide(connectors.left,'박자를',.43);
+    step('박자를',u=>connectors.right.setAttribute('transform','translate('+(-280*u)+' '+(-22*u)+') scale('+(1+.12*u)+')'),.62);
     const [g,pulse]=clock(p,132,418,4,139,60);
     show(g,'박자를');
     inks(o,pulse,'박자를',.82);
@@ -863,6 +888,9 @@ const SCENES = (() => {
     const {p,w,show,hide}=o;
     const example=strip(p,140,186,541,94,true);
     show(example,0);
+    const hands=GROUP(p,'translate(735 232)');
+    path(hands,'M-35 15L-21 -4Q-13 -10 -7 -4L3 4M40 17L20 -4Q14 -9 8 -3L-4 7',O,8);
+    path(hands,'M-7 -12L-14 -25M0 -14V-31M8 -12L15 -25',O,4);
     show(boardLine(p,166,362,492,1.08),'진짜 부품들은');
     const [g,pulse]=clock(p,147,454,4,131,50);
     show(g,'박자를');
