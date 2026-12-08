@@ -263,12 +263,16 @@ const SCENES = (() => {
     const one=at('불을 하나씩'), out=at('불이 안 보이면'), rainAt=at('비와 바람에'), run=at('달려가 알렸어요');
     const center=w/2, x=center+(long?68:38), y=network.y;
     animate(t=>network.mountains.forEach((item,i)=>setIcon(item.beacon,'fire'+(i===2&&t>=out?0:t>=one?1:2))));
-    show(tag(p,center-(long?368:292),158,long?736:584,61,'불이 안 보이면?',R,long?50:42),'불이 안 보이면');
+    show(tag(p,center-(long?368:292),long?158:111,long?736:584,61,'불이 안 보이면?',R,long?50:42),'불이 안 보이면');
     const rain=GROUP(p);
-    for(let i=0;i<6;i++) line(rain,center-52+i*19,y-117,center-62+i*19,y-87,DATA,4);
+    for(let i=0;i<6;i++){
+      const drop=line(rain,center-52+i*19,y-117,center-62+i*19,y-87,DATA,4);
+      drop.dataset.layoutRole='line';
+    }
     animate(t=>{
+      const visible=E.prog(t,rainAt,.17)*(1-E.prog(t,run-.3,.19));
       rain.setAttribute('transform','translate(0 '+(10*Math.sin((t-rainAt)*14))+')');
-      rain.setAttribute('opacity',t<rainAt?0:.72);
+      rain.setAttribute('opacity',.76*visible);
     });
     const route=GROUP(p);line(route,x,y+23,x+network.gap*.64,y+23,R,4,'9 9');
     const runArt=runner(route,x,y+22);
@@ -561,26 +565,35 @@ const SCENES = (() => {
   },3);
 
   scenes.L15=scene('출발점만 알려 주고 읽어요 · 비동기',o=>{
-    const {p,w,show,at}=o;
+    const {p,show,at}=o;
     strip(p,141,124,358,52,true);
-    const x=210,cw=113, base=267;
-    const [data,trace]=wave(p,x,base,'1'+'0'+A+'1',cw,61,DATA,false);
-    inks(o,trace,'시작 신호를',.9);
-    show(tag(p,x+cw-5,371,128,54,'시작 0',DATA,34),'시작 신호를');
-    show(tag(p,x+10*cw-5,371,128,54,'끝 1',DATA,34),'끝 신호를');
-    [...A].forEach((b,i)=>show(bit(p,x+(2+i)*cw+37,196,b,47),at('본 순간부터')+i*.22));
+    const x=210,cw=113, y=269;
+    const signal='1'+'0'+A+'1';
+    show(RCT(p,x+cw,241,cw,106,TINT[G],G,10,2),'시작 신호를');
+    show(RCT(p,x+10*cw,241,cw,106,TINT[G],G,10,2),'끝 신호를');
+    const [data,trace]=wave(p,x,y,signal,cw,61,DATA,false);
+    show(data,'시작 신호를');
+    inks(o,trace,'시작 신호를',.82);
+    show(tag(p,x+cw-24,366,164,55,'시작 신호',G,37),'시작 신호를');
+    show(tag(p,x+10*cw-24,366,164,55,'끝 신호',G,37),'끝 신호를');
+    show(txt(p,760,147,'데이터 8비트',43,DATA),'본 순간부터');
+    [...A].forEach((bitText,i)=>show(bit(p,x+(2+i)*cw+37,183,bitText,47),at('본 순간부터')+i*.22));
     const border=GROUP(p);
-    for(let i=0;i<9;i++)line(border,x+(2+i)*cw,250,x+(2+i)*cw,356,CLK,2.5,'7 7');
+    for(let i=0;i<9;i++)line(border,x+(2+i)*cw,247,x+(2+i)*cw,354,CLK,2.5,'7 7');
     show(border,'본 순간부터');
-    show(tag(p,290,470,940,66,'1초 ÷ 9600 ≈ 104µs',CLK,47),'백사 마이크로초예요');
-    const mid=GROUP(p);
-    for(let i=0;i<8;i++){
-      const xx=x+(2.5+i)*cw;
-      colorArrow(mid,xx,370,xx,304,CLK,4);
+    show(tag(p,1015,120,316,56,'9600bps',CLK,42),'구천육백 비피에스는');
+    show(tag(p,110,453,646,67,'1초 ÷ 9600 ≈ 104µs',CLK,44),'백사 마이크로초예요');
+    show(tag(p,782,453,626,67,'빠르기 2배 → 약 52µs(절반)',CLK,43),'절반인');
+    const compressed=GROUP(p);
+    const [,lowerLine]=wave(compressed,x,563,signal,cw/2,47,DATA,false);
+    for(let i=0;i<=signal.length;i++){
+      const edge=x+i*cw/2;
+      line(compressed,edge,543,edge,632,CLK,2.5,'6 7');
     }
-    txt(mid,760,601,'비트 한가운데 · 약 52µs 뒤',42,CLK);
-    show(mid,'절반인');
-    show(tag(p,568,647,384,64,'UART',CLK,44,true),'유아트가');
+    show(compressed,'절반인');
+    inks(o,lowerLine,'절반인',.77);
+    show(txt(p,1093,600,'같은 데이터 · 한 칸은 절반',42,CLK),'절반인');
+    show(tag(p,558,674,405,65,'비동기: UART',CLK,43,true),'유아트가');
   },3);
 
   scenes.L16=scene('동기와 비동기, 무엇이 필요할까요?',o=>{
