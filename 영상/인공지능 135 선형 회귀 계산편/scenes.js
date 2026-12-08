@@ -207,7 +207,7 @@ function grid(p,x,y,w,rowH,fractions,heads,rows,{font=34,headerFont=30,accents=[
 function deltaTable(p,x,y,w,h=73,full=true){
  const rows=diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]);
  rows.push(['합','','',272,68]);
- const productHeading=full?['가로 차 ×','세로 차']:'가로 차 × 세로 차';
+ const productHeading=full?'두 차의 곱':'가로 차 × 세로 차';
  return grid(p,x,y,w,h,[.11,.19,.19,.30,.21],['날','가로 차','세로 차',productHeading,'가로 차²'],
   full?rows:rows.map(row=>row.map((v,i)=>i===0?v:'')),{accents:[C.k,C.b,C.o,C.t,C.b]});
 }
