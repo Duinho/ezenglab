@@ -1,9 +1,10 @@
 """매일 업로드 점검(팀장님 2026-11-15 「매일 유튜브와 인스타에 1개 이상, 꾸준히 올리는 게 중요해」).
 
-사용: python3 tools/video/daily_check.py [--days 14]
+사용: python3 tools/video/daily_check.py [--days 14] [--report-only]
 기본 실행은 비공개 작업 저장소에 공유된 서버 게시 영수증으로 판정합니다.
 14일 유튜브 예정표와 7일간의 공개·고정용 댓글·인스타 게시·첫 댓글을 출력합니다.
-오류대장과 우체통 전달 점검 결과도 기록합니다. 마지막 줄은 점검 결과 JSON입니다.
+오류대장과 우체통 전달도 점검합니다. 서버에서 --report-only를 붙이면 검사 결과만 읽고 공유·알림 기록을 생략합니다.
+마지막 줄은 점검 결과 JSON입니다.
 확인된 당일 승인 인스타 미게시로 직접 게시가 필요하면 종료 코드 1을 반환합니다.
 """
 import sys, os, json, datetime
@@ -201,16 +202,17 @@ def shared_publication_check(work, prevention, delivery):
 def main():
     # 게시/댓글 조회 실패로 중단되더라도 오류 재검사는 먼저 한 번 실행합니다.
     work=Path(os.environ.get('EZ_HOME','/home/ezworker/ez'))/'ezenglab-work'
+    report_only = '--report-only' in sys.argv
     sys.path.insert(0,str(work/'우체통'))
     try:
         from error_ledger_daily import run_daily
-        prevention=run_daily(work)
+        prevention=run_daily(work, report_only=report_only)
     except Exception as error:
         prevention={'problem':True,'state':'오류대장 재검사 실행 실패','reason':type(error).__name__}
     try:
         sys.path.insert(0, str(work/'서버'))
         from relay_daily import run_daily as delivery_check
-        delivery = delivery_check(work)
+        delivery = delivery_check(work, report_only=report_only)
     except Exception as error:
         delivery = {'problem':True,'state':'전달 점검 실행 실패','reason':type(error).__name__}
     print(json.dumps({'오류대장':prevention,'우체통 전달 점검':delivery},ensure_ascii=False))
