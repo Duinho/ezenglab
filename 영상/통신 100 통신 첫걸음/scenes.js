@@ -566,7 +566,7 @@ const SCENES = (() => {
 
   scenes.L15=scene('출발점만 알려 주고 읽어요 · 비동기',o=>{
     const {p,show,at}=o;
-    strip(p,141,124,358,52,true);
+    strip(p,135,112,310,49,true);
     const x=210,cw=113, y=269;
     const signal='1'+'0'+A+'1';
     show(RCT(p,x+cw,241,cw,106,TINT[G],G,10,2),'시작 신호를');
