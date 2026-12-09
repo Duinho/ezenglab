@@ -333,7 +333,11 @@ function errorLayout(o, moveRowsAsGroups=false) {
  const options={font:34,headerFont:32,accents:[C.k,C.k,C.g,C.r,C.r]};
  const fractions=[.14,.15,.15,.19,.37],heads=['기온','실제','예측','오차','오차²'];
  const totals=[...rows,['합','','',0,84]];
- if(c.long)return {a,t:grid(p,865,179,620,71,fractions,heads,totals,options)};
+ if(c.long){
+  const t=grid(p,865,179,620,71,fractions,heads,totals,options);
+  centerTableCells(t);
+  return {a,t};
+ }
 
  a.root.dataset.portraitGraph='residual';
  const x=39,y=448,w=742,rowH=47,height=4*rowH;
@@ -342,6 +346,7 @@ function errorLayout(o, moveRowsAsGroups=false) {
  rect(outline,x,y,w,height);
  const body=g(p),window=el('g',{'clip-path':'url(#'+id+')'},body);
  const t=grid(window,x,y,w,rowH,fractions,heads,totals,options);
+ centerTableCells(t);
  rect(body,x,y,w,height,'none',C.border,12,2);
  const highlight=t.highlight;
  t.highlight=(i,j,col)=>{
