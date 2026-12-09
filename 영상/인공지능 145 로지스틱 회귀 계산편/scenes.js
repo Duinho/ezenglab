@@ -35,9 +35,9 @@ function timing(c,phrase,fallback){
  }
  return c.dur*fallback;
 }
-function frame(title, draw, concept=0, shortRaised=false){
+function frame(title, draw, concept=0, shortRaised=false, shortHeight=668){
  return {init(c){
-  const w=c.long?1520:820,h=c.long?750:shortRaised?668:650;
+  const w=c.long?1520:820,h=c.long?750:shortRaised?shortHeight:650;
   const p=svg('svg',{class:'abs',width:w,height:h,viewBox:'0 0 '+w+' '+h,
    style:{left:c.long?'200px':'20px',top:c.long?'86px':shortRaised?'2px':'12px'}},c.stage);
   rect(p,8,8,w-16,h-16,WHITE,'#c9dfd0',26);
@@ -317,13 +317,13 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
  const geo=o.long?[873,270,470,266]:[175,138,509,290];
  const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:8,axisTitleGap:4,measurePlot:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
- const x=o.long?94:93,y=o.long?265:480,w=o.long?650:632;
+ const x=o.long?94:93,y=o.long?265:478,w=o.long?650:632;
  label(o.p,o.long?446:440,o.long?218:128,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:28},
   {content:'② 점수 = ln 9 ≈ 2.2',cue:'이 점 이',at:.52,size:o.long?36:28},
   {content:'③ 기온 = 27 + 2.2 ≈ 29.2°C',cue:'이십구 점 이',at:.68,size:o.long?35:28,color:GREEN}
- ],o.long?69:35,o.long?22:9);
+ ],o.long?69:41,o.long?22:8);
  const odds=group(o.p);
  if(!o.long)odds.setAttribute('data-layout-role','shape');
  const width=o.long?35:13,start=o.long?272:208,barY=o.long?519:221;
@@ -334,12 +334,12 @@ SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
   o.show(textCard(o.p,288,617,898,64,'로짓 = ln(오즈) · 1944년 버크슨 · 점수의 이름',GRAY,'#f1f1f1',33),'로짓이라고',.82);
  }else{
   o.show(textCard(o.p,376,204,63,45,'ln',BLUE,PALE_BLUE,35),'엘엔 버튼이에요',.42);
-  o.show(textCard(o.p,93,601,632,52,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
+  o.show(textCard(o.p,93,615,632,50,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
  }
  const result=reference(g,27+Math.log(9),90,'',RED);
  label(result,g.X(27+Math.log(9))+18,g.Y(90)+63,'29.2°C',25,RED,'start');
  o.show(result,'이십구 점 이',.68);
-},2,true);
+},2,true,680);
 SCENES.L11=frame('정답에 준 확률로 벌점을 계산해요',o=>{
  const g=axes(o.p,169,223,565,344,{lo:0,hi:1,max:4,xt:[.2,.4,.6,.8,1],yt:[0,1,2,3,4],
  xtitle:'정답에 준 확률',ytitle:'벌점',percent:false});
