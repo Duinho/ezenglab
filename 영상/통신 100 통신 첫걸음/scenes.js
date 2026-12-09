@@ -436,8 +436,9 @@ const SCENES = (() => {
     hide(tele,'직렬이에요');
     const lanes=GROUP(p);
     show(lanes,'직렬이에요');
-    const single=panel(lanes,778,217,652,451,DATA);
-    const many=panel(lanes,90,217,652,451,O);
+    const laneHeight=465;
+    const single=panel(lanes,778,217,652,laneHeight,DATA);
+    const many=panel(lanes,90,217,652,laneHeight,O);
     tag(single,32,26,186,56,'직렬',DATA,41,true);
     txt(single,390,70,'선 1개 · 한 비트씩',41);
     line(single,60,285,588,285,DATA,7);
