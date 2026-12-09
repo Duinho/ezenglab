@@ -263,7 +263,7 @@ const SCENES = (() => {
     tag(old,(w-(long?1000:638))/2,long?632:536,long?1000:638,61,'12시간이면 목멱산까지',O,long?45:38);
     hide(old,'불을 하나씩');
     const one=at('불을 하나씩'), out=at('불이 안 보이면'), rainAt=at('비와 바람에'), run=at('달려가 알렸어요');
-    const center=w/2, x=center+(long?68:38), y=network.y;
+    const center=w/2, y=network.y;
     animate(t=>network.mountains.forEach((item,i)=>setIcon(item.beacon,'fire'+(i===2&&t>=out?0:t>=one?1:2))));
     show(tag(p,center-(long?368:292),long?158:111,long?736:584,61,'불이 안 보이면?',R,long?50:42),'불이 안 보이면');
     const rain=GROUP(p);
@@ -276,11 +276,19 @@ const SCENES = (() => {
       rain.setAttribute('transform','translate(0 '+(10*Math.sin((t-rainAt)*14))+')');
       rain.setAttribute('opacity',.76*visible);
     });
-    const route=GROUP(p);line(route,x,y+23,x+network.gap*.64,y+23,R,4,'9 9');
-    const runArt=runner(route,x,y+22);
+    const route=GROUP(p);
+    const startX=center+network.gap*.14, endX=center+network.gap*.69;
+    const routeY=y+(long?213:184), runnerScale=long?1:.74;
+    line(route,startX,routeY+17,endX,routeY+17,R,4,'9 9');
+    const runArt=runner(route,startX,routeY);
     txt(route,center,long?307:263,'봉수군이 달려가 알림',long?43:34,R);
     show(route,'달려가 알렸어요');
-    animate(t=>runArt.setAttribute('transform','translate('+(x+network.gap*.64*E.ease(E.prog(t,run,1.35)))+' '+(y+22-9*Math.sin(Math.PI*E.prog(t,run,1.35)))+')'));
+    animate(t=>{
+      const progress=E.prog(t,run,1.35);
+      const runnerX=startX+(endX-startX)*E.ease(progress);
+      const runnerY=routeY-8*Math.sin(Math.PI*progress);
+      runArt.setAttribute('transform','translate('+runnerX+' '+runnerY+') scale('+runnerScale+')');
+    });
     show(tag(p,(w-(long?1050:710))/2,long?641:541,long?507:348,66,'뜻을 미리 약속',G,long?42:35),'뜻을 미리 정하고');
     show(tag(p,w/2+8,long?641:541,long?507:348,66,'끊기면 알아채기',G,long?42:35),'알아채는 것');
   });
@@ -440,18 +448,19 @@ const SCENES = (() => {
     show(many,'한꺼번에 보내면');
     txt(many,400,70,'선 8개 · 한꺼번에',41);
     const together=GROUP(many);
+    const bitSize=32, bitGap=8, bitX=92;
     const parallel=[...A].map((b,i)=>{
-      const y=137+i*36;
-      const left=line(together,83,y+16,90,y+16,O,3.2);
-      const right=line(together,130,y+16,551,y+16,O,3.2);
-      return {mark:bit(together,92,y,b,34,O),left,right,y};
+      const y=143+i*(bitSize+bitGap), wireY=y+bitSize/2;
+      const left=line(together,83,wireY,bitX-5,wireY,O,3.2);
+      const right=line(together,bitX+bitSize+5,wireY,551,wireY,O,3.2);
+      return {mark:bit(together,bitX,y,b,bitSize,O),left,right,y};
     });
     show(together,'한꺼번에 보내면');
     step('병렬은 한 번',u=>parallel.forEach(({mark,left,right,y})=>{
-      const x=92+374*u;
+      const x=bitX+374*u;
       mark.setAttribute('transform','translate('+x+' '+y+')');
-      left.setAttribute('x2',x-4);
-      right.setAttribute('x1',x+38);
+      left.setAttribute('x2',x-5);
+      right.setAttribute('x1',x+bitSize+5);
     }),1);
     show(txt(many,421,122,'1번의 박자',40,O),'병렬은 한 번');
     show(tag(lanes,w/2-231,695,462,61,'같은 박자라면 8배?',O,43),'여덟 배');
