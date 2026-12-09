@@ -83,7 +83,7 @@ function weighted(p,x,y){
  ['2',10,21],['x',-10,32],['2',10,21],[' + … + b',-10,32]];
  for(const [value,dy,size] of parts)svg('tspan',{text:value,dy,'font-size':size},text);
 }
-function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true,axisBelow=false,axisLift=0,measurePlot=false}={}){
+function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true,axisBelow=false,axisLift=0,axisTitleGap=13,measurePlot=false}={}){
  const g=group(p), X=v=>x+w*(v-lo)/(hi-lo), Y=v=>y+h*(1-v/max);
  const plot=rect(g,x,y,w,h,'#f8fcf9','none',12);
  if(measurePlot)plot.setAttribute('data-review-role','main-plot');
@@ -92,13 +92,14 @@ function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtit
   line(guides,x,Y(v),x+w,Y(v),GRID);
   label(g,x-19,Y(v)+4,v+(percent?'%':''),22,GRAY,'end');
  }
+ const tickY=y+h+46-axisLift;
  for(const v of xt){
   line(guides,X(v),y,X(v),y+h,GRID);
-  label(g,X(v),y+h+46-axisLift,String(v),23,GRAY);
+  label(g,X(v),tickY,String(v),23,GRAY);
  }
  line(g,x,y,x,y+h,INK);line(g,x,y+h,x+w,y+h,INK);
  label(g,x,y-15,ytitle,24,TEAL,'start');
- if(xtitle)label(g,x+w+(axisBelow?109:0),axisBelow?y+h+59-axisLift:y-15,xtitle,22,GRAY,'end');
+ if(xtitle)label(g,x+w+(axisBelow?109:0),axisBelow?tickY+axisTitleGap:y-15,xtitle,22,GRAY,'end');
  const layer=group(g);layer.setAttribute('data-review-role','main-graphic');
  return {g,layer,x,y,w,h,lo,hi,max,X,Y};
 }
@@ -314,10 +315,10 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  o.show(invalid,'백이십 퍼센트',.83);
 },2,true);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
- const geo=o.long?[873,270,470,266]:[175,145,509,290];
- const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:24,measurePlot:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
+ const geo=o.long?[873,270,470,266]:[175,138,509,290];
+ const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:8,axisTitleGap:4,measurePlot:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
  const x=o.long?94:93,y=o.long?265:480,w=o.long?650:632;
- label(o.p,o.long?446:455,o.long?218:137,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
+ label(o.p,o.long?446:440,o.long?218:128,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:28},
   {content:'② 점수 = ln 9 ≈ 2.2',cue:'이 점 이',at:.52,size:o.long?36:28},
