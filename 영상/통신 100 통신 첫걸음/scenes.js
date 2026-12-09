@@ -454,7 +454,12 @@ const SCENES = (() => {
       const y=143+i*(bitSize+bitGap), wireY=y+bitSize/2;
       const left=line(together,83,wireY,bitX-5,wireY,O,3.2);
       const right=line(together,bitX+bitSize+5,wireY,551,wireY,O,3.2);
-      return {mark:bit(together,bitX,y,b,bitSize,O),left,right,y};
+      const mark=bit(together,bitX,y,b,bitSize,O);
+      const digit=mark.querySelector('text');
+      digit.setAttribute('font-size','22');
+      const bounds=digit.getBBox(), baseline=Number(digit.getAttribute('y'));
+      digit.setAttribute('y',baseline+bitSize/2-(bounds.y+bounds.height/2));
+      return {mark,left,right,y};
     });
     show(together,'한꺼번에 보내면');
     step('병렬은 한 번',u=>parallel.forEach(({mark,left,right,y})=>{
