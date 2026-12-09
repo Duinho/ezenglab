@@ -361,8 +361,8 @@ def main():
         col = "#ff0033" if a.cta == "구독" else "#0095f6"
         cta_html = (f'<div id="ctanext"><span>{a.next_label}</span>{a.next}</div>'
                     f'<div id="ctapill" style="background:{col}">{a.cta}</div>'
-                    '<svg id="ctaarrow" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="ctapath" d="M 400 1090 C 210 1150 120 1360 150 1560 C 160 1650 220 1700 300 1730" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>'
-                    '<path id="ctahead" d="M 262 1690 L 312 1736 L 250 1758" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+                    '<svg id="ctaarrow" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="ctapath" d="M 400 1090 C 210 1150 120 1360 150 1560 C 160 1608 228 1642 350 1660" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>'
+                    '<path id="ctahead" d="M 307 1629 L 362 1664 L 301 1688" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     hook = f'<div id="hook">{a.hook}</div>' if a.layout == "short" else ""   # 아래 채널 문구는 댓글 칸에 가려 뺌(2판)
     endcard = ""
     if a.layout == "short":
