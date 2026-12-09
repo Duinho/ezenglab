@@ -249,13 +249,23 @@ SCENES.L07=frame('기온을 점수로 바꿔요',o=>{
   const v=t-27;
   label(ruler,x(t),258,v>0?'+'+v:String(v),33,color);
  }
+ const contentMidY=(88+o.h-8)/2;
+ const centeredOffset=()=>{
+  const {y,height}=ruler.getBBox();
+  return contentMidY-(y+height/2);
+ };
+ const moveRuler=(from,to,u)=>ruler.setAttribute('transform','translate(0 '+(from+(to-from)*u)+')');
+ const rulerOnlyY=centeredOffset();
  const arrows=group(ruler);
  arrowLine(arrows,x(27)+15,307,x(29)-15,307,BLUE);
+ const rightArrowY=centeredOffset();
  o.show(arrows,'두 칸 오른쪽이라',.26);
+ o.step('두 칸 오른쪽이라',u=>moveRuler(rulerOnlyY,rightArrowY,u),.26);
  const back=group(ruler);arrowLine(back,x(27)-15,344,x(26)+15,344,BLUE);
+ const bothArrowsY=centeredOffset();
  o.show(back,'한 칸 왼쪽이라',.38);
- o.step('한 칸 왼쪽이라',u=>ruler.setAttribute('transform','translate(0 '+(166-67*u)+')'),.38);
- o.step('두 손잡이를',u=>{if(u>0)ruler.setAttribute('transform','translate(0 '+(99-65*u)+')');},.50);
+ o.step('한 칸 왼쪽이라',u=>{if(u>0)moveRuler(rightArrowY,bothArrowsY,u);},.38);
+ o.step('두 손잡이를',u=>{if(u>0)moveRuler(bothArrowsY,34,u);},.50);
  o.show(dial(o.p,273,466,'반반 기온',BLUE,21),'두 손잡이를',.50);
  o.show(dial(o.p,508,466,'가파름',TEAL,-35),'두 손잡이를',.50);
  o.show(panelRows(o,667,402,725,[
