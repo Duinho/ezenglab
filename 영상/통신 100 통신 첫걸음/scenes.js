@@ -436,7 +436,7 @@ const SCENES = (() => {
     hide(tele,'직렬이에요');
     const lanes=GROUP(p);
     show(lanes,'직렬이에요');
-    const laneHeight=500;
+    const laneHeight=478;
     const single=panel(lanes,778,217,652,laneHeight,DATA);
     const many=panel(lanes,90,217,652,laneHeight,O);
     tag(single,32,26,186,56,'직렬',DATA,41,true);
@@ -449,7 +449,7 @@ const SCENES = (() => {
     show(many,'한꺼번에 보내면');
     txt(many,400,70,'선 8개 · 한꺼번에',41);
     const together=GROUP(many);
-    const bitSize=36, bitGap=8, bitX=92;
+    const bitSize=34, bitGap=7, bitX=92;
     const parallel=[...A].map((b,i)=>{
       const y=143+i*(bitSize+bitGap), wireY=y+bitSize/2;
       const left=line(together,83,wireY,bitX-5,wireY,O,3.2);
@@ -469,7 +469,7 @@ const SCENES = (() => {
       right.setAttribute('x1',x+bitSize+5);
     }),1);
     show(txt(many,421,122,'1번의 박자',40,O),'병렬은 한 번');
-    show(tag(lanes,w/2-231,730,462,61,'같은 박자라면 8배?',O,43),'여덟 배');
+    show(tag(lanes,w/2-231,704,462,61,'같은 박자라면 8배?',O,43),'여덟 배');
   },2);
 
   function lineInterference(p,pitch,withTag=true){
