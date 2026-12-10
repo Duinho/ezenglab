@@ -770,15 +770,16 @@ SCENES.L21=scene('한쪽으로만 열리는 문',o=>{
  show(blog,'블로그 글에');
 });
 SCENES.S1E=scene('다이오드 속에도 판이 있을까요?',o=>{
- const {p,show,step}=o;
+ const {p,show}=o;
  stamp(p,'valveOpen','0 0 240 240',62,215,308,308);
  text(p,216,576,'밸브',41,C.g,800);
  line(p,477,373,759,373,C.k,7);symbol(p,618,373,87,C.g);
  text(p,618,576,'다이오드',41,C.g,800);
- const q=group(p);circle(q,652,250,76,'#f5fdf7',C.t,8);
- line(q,610,311,580,349,C.t,11);text(q,652,281,'?',80,C.t,800);
+ const q=group(p);
+ circle(q,618,226,49,'#f5fdf7',C.t,6);
+ text(q,618,247,'?',61,C.t,800);
+ arrowTo(q,618,285,618,328,C.t,5);
  show(q,'판이 들어 있을까요');
- step('판이 들어 있을까요',u=>q.setAttribute('transform','translate('+(55*(1-u))+' '+(-42*(1-u))+')'),.7);
 });
 SCENES.S2A=scene('빈자리도 움직일까요?',o=>{
  const {p,show,hide,step,animate,at}=o;
@@ -793,7 +794,10 @@ SCENES.S2A=scene('빈자리도 움직일까요?',o=>{
  const t1=at('빈자리가');
  animate(t=>a.forEach((n,i)=>n.setAttribute('stroke-width',t>=t1?4+3*Math.sin((t-t1)*9-i*.62)**2:4)));
  show(holes,s+.45,.5);
- show(text(p,690,502,'?',65,C.g,800),'어떻게 움직일');
+ const q=group(p);
+ circle(q,410,539,34,'#f5fdf7',C.g,5);
+ text(q,410,558,'?',54,C.g,800);
+ show(q,'어떻게 움직일');
 });
 SCENES.S2E=scene('맞붙이면 무슨 일이 생길까요?',o=>{
  const {p,show,step}=o;

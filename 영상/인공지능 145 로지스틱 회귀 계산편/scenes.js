@@ -83,14 +83,15 @@ function weighted(p,x,y){
  ['2',10,21],['x',-10,32],['2',10,21],[' + … + b',-10,32]];
  for(const [value,dy,size] of parts)svg('tspan',{text:value,dy,'font-size':size},text);
 }
-function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true,axisBelow=false,axisLift=0,axisTitleGap=13,insideYTitle=false,measurePlot=false}={}){
+function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtitle='기온(°C)',ytitle='확률',percent=true,axisBelow=false,axisLift=0,axisTitleGap=13,axisTitleX,axisHeaderGap=15,centerYTicks=false,insideYTitle=false,measurePlot=false}={}){
  const g=group(p), X=v=>x+w*(v-lo)/(hi-lo), Y=v=>y+h*(1-v/max);
  const plot=rect(g,x,y,w,h,'#f8fcf9','none',12);
  if(measurePlot)plot.setAttribute('data-review-role','main-plot');
  const guides=group(g);guides.setAttribute('class','grid');
  for(const v of yt){
   line(guides,x,Y(v),x+w,Y(v),GRID);
-  label(g,x-19,Y(v)+4,v+(percent?'%':''),22,GRAY,'end');
+  const tick=label(g,x-19,Y(v)+(centerYTicks?0:4),v+(percent?'%':''),22,GRAY,'end');
+  if(centerYTicks)tick.setAttribute('dominant-baseline','central');
  }
  const tickY=y+h+46-axisLift;
  for(const v of xt){
@@ -98,8 +99,8 @@ function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtit
   label(g,X(v),tickY,String(v),23,GRAY);
  }
  line(g,x,y,x,y+h,INK);line(g,x,y+h,x+w,y+h,INK);
- label(g,insideYTitle?x+80:x,insideYTitle?y+67:y-15,ytitle,24,TEAL,'start');
- if(xtitle)label(g,x+w+(axisBelow?109:0),axisBelow?tickY+axisTitleGap:y-15,xtitle,22,GRAY,'end');
+ label(g,insideYTitle?x+80:x,insideYTitle?y+67:y-axisHeaderGap,ytitle,24,TEAL,'start');
+ if(xtitle)label(g,axisTitleX??(x+w+(axisBelow?109:0)),axisBelow?tickY+axisTitleGap:y-axisHeaderGap,xtitle,22,GRAY,'end');
  const layer=group(g);layer.setAttribute('data-review-role','main-graphic');
  return {g,layer,x,y,w,h,lo,hi,max,X,Y};
 }
@@ -136,10 +137,10 @@ function panelRows(o,x,y,w,rows,height=69,padding=22){
  });
  return box;
 }
-function probabilityGraph(o,isTemperature=false,shortBounds=[174,145,507,290],axisTitleGap=13){
+function probabilityGraph(o,isTemperature=false,shortBounds=[174,145,507,290],axisTitleGap=13,shortAxis={}){
  const cfg=isTemperature?{axisLift:o.long?0:14}:{lo:-6,hi:6,xt:[-6,-4,-2,0,2,4,6],xtitle:'점수 z',axisBelow:!o.long};
  cfg.measurePlot=!o.long;
- if(!o.long)cfg.axisTitleGap=axisTitleGap;
+ if(!o.long)Object.assign(cfg,{axisTitleGap},shortAxis);
  const dims=o.long?[165,215,550,324]:shortBounds;
  const g=axes(o.p,...dims,cfg);
  curve(g,t=>sig(t,isTemperature?27:0));
@@ -280,9 +281,13 @@ SCENES.L07=frame('기온을 점수로 바꿔요',o=>{
 
 function probFormula(p,x,y,size=36){return power(p,x,y,'확률 = 1 ÷ (1 + e','-점수',')',size,GREEN);}
 SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
- const g=probabilityGraph(o,false,[174,154,507,290],0);
+ const graphHeading=134;
+ const plotTop=154;
+ const g=probabilityGraph(o,false,[174,plotTop,477,290],0,{
+  axisHeaderGap:plotTop-graphHeading, axisTitleX:784, axisLift:4, centerYTicks:true
+ });
  const x=o.long?826:85,y=o.long?245:503,w=o.long?574:650,h=o.long?78:43;
- o.show(probFormula(o.p,o.long?x+w/2:420,o.long?y-37:148,o.long?36:27),'식은 이래요',.12);
+ o.show(probFormula(o.p,o.long?x+w/2:420,o.long?y-37:graphHeading,o.long?36:27),'식은 이래요',.12);
  if(o.long)o.show(textCard(o.p,978,608,268,45,'e ≈ 2.718',GRAY,'#f1f1f1',24),'인 자연상수',.25);
  else o.show(label(o.p,225,234,'e ≈ 2.718',24,GRAY,'start'),'인 자연상수',.25);
  panelRows(o,x,y,w,[
@@ -453,9 +458,10 @@ SCENES.S1A=frame('29°C에서 왜 88%일까요?',o=>{
  o.show(textCard(o.p,96,488,627,80,'29°C  →  점수 2  →  88%?',BLUE,PALE_BLUE,38),'점수로 바꿔서',.54);
 });
 SCENES.S1E=frame('90%가 되는 기온은 몇 도일까요?',o=>{
- const g=probabilityGraph(o,true);days(g);
- o.show(reference(g,27+Math.log(9),90,'90%',RED,true),'구십 퍼센트가 되는',.2);
- o.show(textCard(o.p,275,499,270,74,'?°C',TEAL,'#dff1f4',44),'어떻게 구할까요',.55);
+ const g=probabilityGraph(o,true,[174,145,507,290],13,{axisLift:-10});days(g);
+ const target=27+Math.log(9), questionWidth=270;
+ o.show(reference(g,target,90,'90%',RED,true),'구십 퍼센트가 되는',.2);
+ o.show(textCard(o.p,g.X(target)-questionWidth/2,523,questionWidth,74,'?°C',TEAL,'#dff1f4',44),'어떻게 구할까요',.55);
 });
 SCENES.S2A=frame('점수가 커지면 100%를 넘을까요?',o=>{
  o.show(probFormula(o.p,410,259,47),'이 식에',.17);
