@@ -112,7 +112,7 @@ SER_HTML_RE = re.compile(r"(<!-- 시리즈 목차 -->)?<ol>(?:(?!</ol>).)*?(?:<a
 
 
 def norm(c):
-    c = re.sub(r"<style>.*?</style>", "", c, flags=re.S)
+    c = re.sub(r"<style>.*?</style>", "", c, flags=re.S).replace('<td class="nw"', "<td")  # 짧은 칸 한 줄 표시는 모양만 바뀜
     c = re.sub(r'<div class="callout ezlinks">.*?</div>(?=</div>$)', "", c, flags=re.S)
     c = re.sub(r"cdn\.jsdelivr\.net/gh/Duinho/ezenglab@[0-9a-f]+/", "CDN/", c)
     c = NAV_RE.sub("<li>NAV</li>", c)

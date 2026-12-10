@@ -34,6 +34,7 @@ STYLE = """<style>
 .ezl th,.ezl td{border:1px solid #d0d7de;padding:8px 10px;text-align:left;vertical-align:top}
 .ezl th,.ezl td{word-break:keep-all;text-wrap:balance}
 .ezl th{background:#f3f6fa;white-space:nowrap;text-wrap:nowrap}
+.ezl td.nw{white-space:nowrap;text-wrap:nowrap}
 .ezl .tw{overflow-x:auto;margin:16px 0}
 .ezl .tw table{margin:0}
 .ezl details{border:1px solid #d0d7de;border-radius:6px;padding:8px 14px;margin:14px 0;background:#fafbfc}
@@ -185,6 +186,14 @@ def to_html(folder, sha=None):
         key = m.group(2) + (m.group(3) or "")
         return f'{m.group(1)}<a href="#{secs[key]}">{m.group(2)}{m.group(3) or "장"}</a></td>' if key in secs else m.group(0)
     out = re.sub(r"(<td[^>]*>)\s*(\d+)(?:장|(-\d+))\s*</td>", seclink, out)
+    def short_row(r):  # 짧은 칸은 한 줄로: 한두 낱말만 다음 줄로 넘어가지 않게(팀장님 2026-12-10 「예시 칸을 조금만 늘리면 한 줄로」)
+        n = [0]                # 첫 칸(이름표 칸)은 18자, 나머지는 10자 이하면 줄바꿈 없음
+        def cell(m):
+            n[0] += 1; txt = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+            lim = 18 if n[0] == 1 else 10
+            return f'<td class="nw"{m.group(1)}>{m.group(2)}</td>' if 0 < len(txt) <= lim and "<br" not in m.group(2) else m.group(0)
+        return re.sub(r"<td([^>]*)>(.*?)</td>", cell, r.group(0), flags=re.S)
+    out = re.sub(r"<tr>.*?</tr>", short_row, out, flags=re.S)
     out = out.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")  # 좁은 화면에선 표만 가로 스크롤
     toc_html = ""
     if has_toc:
@@ -279,7 +288,7 @@ def refresh_links(folder):
     if not info or info.get("status") != "LIVE":
         print(folder, "게시된 글 없음"); return False
     def norm(c):
-        c = re.sub(r"<style>.*?</style>", "", c, flags=re.S)
+        c = re.sub(r"<style>.*?</style>", "", c, flags=re.S).replace('<td class="nw"', "<td")
         c = re.sub(r'<div class="callout ezlinks">.*?</div>(?=</div>$)', "", c, flags=re.S)
         return re.sub(r"cdn\.jsdelivr\.net/gh/Duinho/ezenglab@[0-9a-f]+/", "CDN/", c)
     live = api("GET", f"/posts/{info['id']}", params={"fields": "content"})["content"]
