@@ -310,13 +310,16 @@ function umbrellaPanels(o,previous=false){
  cloud(weather,cx-(long?230:202),cy-2,long?.77:.66);
  text(weather,cx+54,cy+17,'강수확률 70%',long?53:45,B);
  const y=long?272:238, cw=long?654:370, ch=long?342:296;
+ const dimensions=long
+  ? {personHeight:155,barOffset:246,resultOffset:previous?34:40,resultHeight:previous?52:48}
+  : {personHeight:previous?116:106,barOffset:previous?187:174,resultOffset:previous?89:90,resultHeight:previous?38:40};
  const boxes=[0,1].map(i=>{
   const x=(long?76:32)+i*(long?712:388),col=i?R:TEAL,thr=i?80:30;
   const a=group(base);
   const panel=card(a,x,y,cw,ch,i?soft.r:soft.t,col);
   text(a,x+cw/2,y+(long?53:46),(i?'B':'A')+'의 기준 '+thr+'%',long?44:34,col);
   const artY=y+(long?75:62),personW=long?154:122;
-  icon(a,i?'personB':'personA','8 9 104 175',x+cw*.27-personW/2,artY,personW,long?155:116);
+  icon(a,i?'personB':'personA','8 9 104 175',x+cw*.27-personW/2,artY,personW,dimensions.personHeight);
   const handX=x+cw*.70,handY=y+(long?141:110);
   const question=group(a);circle(question,handX,handY,long?42:34,'#fff',col,4);
   text(question,handX,handY+(long?21:16),'?',long?62:49,col);
@@ -327,7 +330,7 @@ function umbrellaPanels(o,previous=false){
    const size=long?135:117;
    icon(chosen,'umbrella','7 12 168 158',handX-size/2,handY-size*.52,size,size);
   }
-  const bx=x+(long?71:32),bw=cw-(long?142:64),by=y+(long?246:187);
+  const bx=x+(long?71:32),bw=cw-(long?142:64),by=y+dimensions.barOffset;
   rect(a,bx,by,bw,24,'#fff','#bacbd6',10,2);
   rect(a,bx+2,by+2,(bw-4)*.7,20,B,'none',8);
   const tx=bx+bw*thr/100,fx=bx+bw*.7;
@@ -335,7 +338,8 @@ function umbrellaPanels(o,previous=false){
   line(a,fx,by-5,fx,by+22,K,4);
   text(a,bx,by+70,'0%',long?35:34,GR,800,'start').setAttribute('data-umbrella-scale','');
   text(a,bx+bw,by+70,'100%',long?35:34,GR,800,'end').setAttribute('data-umbrella-scale','');
-  const result=box(a,x+cw*.24,by+(long?34:89),cw*.44,long?52:38,i?'안 챙겨요':'챙겨요',col,'#fff',long?39:34);
+  const result=box(a,x+cw*.24,by+dimensions.resultOffset,cw*.44,dimensions.resultHeight,
+   i?'안 챙겨요':'챙겨요',col,'#fff',long?39:34);
   result.setAttribute('data-umbrella-result','');
   return {a,question,chosen,result,panel,baseHeight:ch};
  });
@@ -360,7 +364,7 @@ SCENES.L05=scene('우산을 챙길까요?',o=>{
   const when=i?closing:opening;
   hide(item.question,when,.30);
   show(item.chosen,when,.47);
-  if(!long)step(when,u=>item.panel.setAttribute('height',item.baseHeight+25*u),.37);
+  step(when,u=>item.panel.setAttribute('height',item.baseHeight+(long?10:26)*u),.37);
   show(item.result,when+(long?.12:.30),long?.30:.25);
  }
  const [a]=boxes;
@@ -370,11 +374,11 @@ SCENES.L05=scene('우산을 챙길까요?',o=>{
  const h2=text(p,w/2,long?70:63,'확률은 같아도 기준이 달라요',long?46:38,K);
  hide(heading,'확률은 칠십 퍼센트로',.2);
  show(h2,at('확률은 칠십 퍼센트로')+.2);
- const strip=group(p),y=long?651:568,ww=long?530:321,left=long?174:48, right=w-left-ww;
+ const strip=group(p),y=long?651:584,ww=long?530:321,left=long?174:48, right=w-left-ww;
  card(strip,left,y,ww,long?70:66,soft.t,TEAL);
  card(strip,right,y,ww,long?70:66,soft.r,R);
- const aicon=cloud(strip,left+64,y+36,long?.36:.30);
- text(strip,left+ww*.56,y+49,'① 확률 알기',long?40:34,TEAL);
+ const aicon=cloud(strip,left+(long?70:72),y+36,long?.36:.24);
+ text(strip,left+ww*(long?.56:.60),y+49,'① 확률 알기',long?40:34,TEAL);
  arrowTo(strip,w/2-42,y+34,w/2+40,y+34,K,long?6:4);
  text(strip,right+ww/2,y+49,'② 기준과 비교',long?40:34,R);
  show(strip,'두 단계를');
@@ -384,7 +388,7 @@ SCENES.L05=scene('우산을 챙길까요?',o=>{
  const label=strip.querySelector('text');
  hide(label,'직접 구한다는',.2);
  show(text(strip,left+ww*.60,y+49,'기록에서 직접',long?39:34,TEAL),at('직접 구한다는')+.22);
-});
+},0,678);
 SCENES.L06=scene('열이틀 동안의 기록',o=>{
  const {p,show,hide,at,animate}=o;
  const gr=graph(p,longPlot,{outcome:true,yt:[0,100],yLabels:{0:'아니오',100:'예'},yTitle:'80개 넘음'});
