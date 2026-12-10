@@ -183,7 +183,16 @@ M["comm"] = """<rect x="40" y="120" width="120" height="90" rx="12" fill="#1f8a9
 <g font-family="P" font-weight="800" font-size="30" fill="#3a6db5" text-anchor="middle"><text x="80" y="246">0</text><text x="120" y="246">1</text><text x="160" y="246">0</text><text x="200" y="246">0</text><text x="240" y="246">0</text><text x="280" y="246">0</text><text x="320" y="246">0</text><text x="360" y="246">1</text></g>
 <text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">0과 1로 주고받기</text>"""
 
+M["uart"] = """<rect x="30" y="90" width="120" height="130" rx="12" fill="#1f8a9a" stroke="#126470" stroke-width="5"/>
+<rect x="290" y="90" width="120" height="130" rx="12" fill="#1f8a9a" stroke="#126470" stroke-width="5"/>
+<g font-family="P" font-weight="800" font-size="22" fill="#fff"><text x="138" y="128" text-anchor="end">TX</text><text x="138" y="178" text-anchor="end">RX</text><text x="302" y="128">TX</text><text x="302" y="178">RX</text></g>
+<line x1="150" y1="120" x2="290" y2="170" stroke="#3a6db5" stroke-width="7"/><line x1="150" y1="170" x2="290" y2="120" stroke="#e07b1f" stroke-width="7"/>
+<rect x="95" y="262" width="34" height="66" fill="#e3f4ec"/><rect x="323" y="262" width="34" height="66" fill="#e3f4ec"/>
+<path d="M50 272 L95 272 L95 318 L129 318 L129 272 L163 272 L163 318 L289 318 L289 272 L323 272 L323 272 L390 272" fill="none" stroke="#3a6db5" stroke-width="7" stroke-linejoin="round"/>
+<text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="36" fill="{c}">시작 · 데이터 · 정지</text>"""
+
 COVERS = {
+    "통신 110 UART": ("uart", "TX는 상대 RX로,\n빠르기만 약속해요"),
     "통신 100 통신 첫걸음": ("comm", "0과 1을 약속한 규칙대로\n주고받는 일이에요"),
     "전자 부품 150 LED": ("led", "다이오드처럼 한쪽으로만 흐르고\n저항과 함께 달아서 써요"),
     "전자 부품 140 다이오드": ("diode", "띠 쪽으로만 전류를 내보내고\n반대쪽은 거의 막아요"),
@@ -206,6 +215,7 @@ COVERS = {
 }
 
 TITLE_LINES = {  # 왼쪽 정사각형에 크게 넣을 제목 줄(없으면 띄어쓰기 기준으로 나눔)
+    "통신 110 UART": ["UART"],
     "통신 100 통신 첫걸음": ["통신", "첫걸음"],
     "생활 기기 100 생활 기기 들여다보기": ["생활 기기", "들여다보기"],
     "생활 기기 110 냉장고와 에어컨": ["냉장고와", "에어컨"],
