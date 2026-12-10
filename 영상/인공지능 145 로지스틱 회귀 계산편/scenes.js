@@ -35,7 +35,7 @@ function timing(c,phrase,fallback){
  }
  return c.dur*fallback;
 }
-function frame(title, draw, concept=0, shortRaised=false, shortHeight=668){
+function frame(title, draw, concept=0, shortRaised=false, shortHeight=668, shortBadgeY=96){
  return {init(c){
   const w=c.long?1520:820,h=c.long?750:shortRaised?shortHeight:650;
   const p=svg('svg',{class:'abs',width:w,height:h,viewBox:'0 0 '+w+' '+h,
@@ -43,7 +43,7 @@ function frame(title, draw, concept=0, shortRaised=false, shortHeight=668){
   rect(p,8,8,w-16,h-16,WHITE,'#c9dfd0',26);
   rect(p,16,16,w-32,72,'#ecf6f0','none',20);
   label(p,w/2,66,title,c.long?44:38);
-  if(concept)badge(p,c.long?43:w-152,c.long?29:96,concept);
+  if(concept)badge(p,c.long?43:w-152,c.long?29:shortBadgeY,concept);
   this.actions=[];
   const step=(phrase,f,fraction=.4,d=.45)=>{
    const start=timing(c,phrase,fraction);
@@ -136,10 +136,10 @@ function panelRows(o,x,y,w,rows,height=69,padding=22){
  });
  return box;
 }
-function probabilityGraph(o,isTemperature=false){
+function probabilityGraph(o,isTemperature=false,shortBounds=[174,145,507,290]){
  const cfg=isTemperature?{axisLift:o.long?0:14}:{lo:-6,hi:6,xt:[-6,-4,-2,0,2,4,6],xtitle:'점수 z',axisBelow:!o.long};
  cfg.measurePlot=!o.long;
- const dims=o.long?[165,215,550,324]:[174,145,507,290];
+ const dims=o.long?[165,215,550,324]:shortBounds;
  const g=axes(o.p,...dims,cfg);
  curve(g,t=>sig(t,isTemperature?27:0));
  return g;
@@ -279,27 +279,27 @@ SCENES.L07=frame('기온을 점수로 바꿔요',o=>{
 
 function probFormula(p,x,y,size=36){return power(p,x,y,'확률 = 1 ÷ (1 + e','-점수',')',size,GREEN);}
 SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
- const g=probabilityGraph(o);
- const x=o.long?826:85,y=o.long?245:508,w=o.long?574:650,h=o.long?78:41;
- o.show(probFormula(o.p,o.long?x+w/2:455,o.long?y-37:133,o.long?36:30),'식은 이래요',.12);
+ const g=probabilityGraph(o,false,[174,164,507,253]);
+ const x=o.long?826:85,y=o.long?245:486,w=o.long?574:650,h=o.long?78:43;
+ o.show(probFormula(o.p,o.long?x+w/2:420,o.long?y-37:148,o.long?36:27),'식은 이래요',.12);
  if(o.long)o.show(textCard(o.p,978,608,268,45,'e ≈ 2.718',GRAY,'#f1f1f1',24),'인 자연상수',.25);
  else o.show(label(o.p,225,234,'e ≈ 2.718',24,GRAY,'start'),'인 자연상수',.25);
  panelRows(o,x,y,w,[
   {content:(p,xx,yy,sz)=>power(p,xx,yy,'① e','-2',' ≈ 0.135',sz),cue:'영 점 일삼오',at:.50,size:o.long?35:30},
   {content:'② 1 + 0.135 = 1.135',cue:'일 점 일삼오',at:.64,size:o.long?35:30},
   {content:'③ 1 ÷ 1.135 ≈ 0.88 = 88%',cue:'영 점 팔팔',at:.79,size:o.long?36:30,color:GREEN}
- ],h);
+ ],h,o.long?22:26);
  o.show(reference(g,2,sig(2),'88%',TEAL,true),'영 점 팔팔',.79);
-},2,true);
+},2,true,668,106);
 SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
- const g=probabilityGraph(o);
- const x=o.long?826:84,y=o.long?245:508,w=o.long?580:652;
- probFormula(o.p,o.long?x+w/2:430,o.long?y-37:133,o.long?36:29);
+ const g=probabilityGraph(o,false,[174,164,507,253]);
+ const x=o.long?826:84,y=o.long?245:486,w=o.long?580:652;
+ probFormula(o.p,o.long?x+w/2:420,o.long?y-37:148,o.long?36:27);
  panelRows(o,x,y,w,[
   {content:'아주 크면   1 ÷ (1 + 0) → 100%',cue:'아주 크면',at:.21,size:o.long?34:26},
   {content:'아주 작으면   1 ÷ (아주 큰 수) → 0%',cue:'아주 작으면',at:.38,size:o.long?34:26},
   {content:'점수가 0이면   1 ÷ (1 + 1) → 50%',cue:'영이면',at:.57,size:o.long?34:26}
- ],o.long?76:41);
+ ],o.long?76:43,o.long?22:26);
  const tip=dot(g.layer,g.X(0),g.Y(50),11,TEAL);
  o.step('아주 크면',u=>{tip.setAttribute('cx',g.X(5.8*u));tip.setAttribute('cy',g.Y(sig(5.8*u)));},.24,.76);
  const small=dot(g.layer,g.X(0),g.Y(50),11,TEAL);
@@ -313,17 +313,17 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  const comparison=line(invalid,g.X(o.long?-4.8:-5.4),g.Y(-12),g.X(end),g.Y(extension),BLUE,'',4);
  if(!o.long)comparison.setAttribute('data-layout-role','line');
  o.show(invalid,'백이십 퍼센트',.83);
-},2,true);
+},2,true,668,106);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
- const geo=o.long?[873,270,470,266]:[175,138,509,290];
+ const geo=o.long?[873,270,470,266]:[175,162,509,263];
  const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:8,axisTitleGap:4,measurePlot:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
- const x=o.long?94:93,y=o.long?265:478,w=o.long?650:632;
- label(o.p,o.long?446:440,o.long?218:128,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:29,GRAY);
+ const x=o.long?94:93,y=o.long?265:468,w=o.long?650:632;
+ label(o.p,o.long?446:416,o.long?218:142,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:26,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:28},
   {content:'② 점수 = ln 9 ≈ 2.2',cue:'이 점 이',at:.52,size:o.long?36:28},
   {content:'③ 기온 = 27 + 2.2 ≈ 29.2°C',cue:'이십구 점 이',at:.68,size:o.long?35:28,color:GREEN}
- ],o.long?69:41,o.long?22:8);
+ ],o.long?69:41,o.long?22:14);
  const odds=group(o.p);
  if(!o.long)odds.setAttribute('data-layout-role','shape');
  const width=o.long?35:13,start=o.long?272:208,barY=o.long?519:221;
@@ -334,12 +334,12 @@ SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
   o.show(textCard(o.p,288,617,898,64,'로짓 = ln(오즈) · 1944년 버크슨 · 점수의 이름',GRAY,'#f1f1f1',33),'로짓이라고',.82);
  }else{
   o.show(textCard(o.p,376,204,63,45,'ln',BLUE,PALE_BLUE,35),'엘엔 버튼이에요',.42);
-  o.show(textCard(o.p,93,615,632,50,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
+  o.show(textCard(o.p,93,622,632,38,'로짓 = ln(오즈) · 1944년 버크슨',GRAY,'#f1f1f1',35),'로짓이라고',.82);
  }
  const result=reference(g,27+Math.log(9),90,'',RED);
  label(result,g.X(27+Math.log(9))+18,g.Y(90)+63,'29.2°C',25,RED,'start');
  o.show(result,'이십구 점 이',.68);
-},2,true,680);
+},2,true,680,106);
 SCENES.L11=frame('정답에 준 확률로 벌점을 계산해요',o=>{
  const g=axes(o.p,169,223,565,344,{lo:0,hi:1,max:4,xt:[.2,.4,.6,.8,1],yt:[0,1,2,3,4],
  xtitle:'정답에 준 확률',ytitle:'벌점',percent:false});

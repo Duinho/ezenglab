@@ -277,8 +277,8 @@ const SCENES = (() => {
       rain.setAttribute('opacity',.76*visible);
     });
     const route=GROUP(p);
-    const startX=center+network.gap*.14, endX=center+network.gap*.69;
-    const routeY=y+(long?213:184), runnerScale=long?1:.74;
+    const startX=center+network.gap*(long?.14:-.20), endX=center+network.gap*(long?.69:.28);
+    const routeY=y+(long?213:204), runnerScale=long?1:.74;
     line(route,startX,routeY+17,endX,routeY+17,R,4,'9 9');
     const runArt=runner(route,startX,routeY);
     txt(route,center,long?307:263,'봉수군이 달려가 알림',long?43:34,R);
@@ -848,13 +848,13 @@ const SCENES = (() => {
     show(crossing.group,'어긋나고');
     show(tag(p,left.x+21,115,cw-42,54,'늦게 도착한 비트',R,long?37:35),at('어긋나고')+.22,.14);
     show(tag(p,left.x+23,y+h-63,cw-46,47,'박자를 못 올려요',R,long?38:35),'번져 들어와요');
-    const cells=long?58:36, stride=long?13:5;
+    const cells=long?58:32, stride=long?13:9;
     const bx=right.x+(cw-8*(cells+stride)+stride)/2, by=y+(long?243:220);
     const packet=bits(p,bx,by,A,cells,stride);
     const start=at('훨씬 빠르게');
     packet.forEach((b,i)=>show(b,start+.15*i));
     animate(t=>packet.forEach((b,i)=>{
-      const x=bx+i*(cells+stride)-13*(1-E.ease(E.prog(t,start+.15*i,.26)));
+      const x=bx+i*(cells+stride)-(long?13:7)*(1-E.ease(E.prog(t,start+.15*i,.26)));
       b.setAttribute('transform','translate('+x+' '+by+')');
     }));
     show(tag(p,right.x+23,y+h-63,cw-46,47,'박자를 빠르게',DATA,long?38:35),'훨씬 빠르게');
@@ -922,7 +922,7 @@ const SCENES = (() => {
     path(hands,'M-35 15L-21 -4Q-13 -10 -7 -4L3 4M40 17L20 -4Q14 -9 8 -3L-4 7',O,8);
     path(hands,'M-7 -12L-14 -25M0 -14V-31M8 -12L15 -25',O,4);
     show(boardLine(p,166,362,492,1.08),'진짜 부품들은');
-    const [g,pulse]=clock(p,147,546,4,131,48);
+    const [g,pulse]=clock(p,147,510,4,131,48);
     show(g,'박자를');
     inks(o,pulse,'박자를',.66);
     show(tag(p,w/2-232,573,464,62,'어떻게 박자를 약속할까요?',CLK,38),'약속할까요');

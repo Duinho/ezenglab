@@ -406,7 +406,7 @@ SCENES.L10=scene('N형은 전자가 하나 남아요',o=>{
 function bus(o){
  const {c,p,w,show,step,animate,at}=o,isLong=c.long;
  const a=group(p);a.setAttribute('data-hole-bus','');const bw=isLong?890:698,x=(w-bw)/2;
- const by=isLong?484:392, y=by+72, sp=(bw-198)/6,sx=x+76,vacancy=5;
+ const by=isLong?484:380, y=by+72, sp=(bw-198)/6,sx=x+76,vacancy=5;
  rect(a,x+5,by+22,bw-13,127,'#f2f6fa','#718698',27,5);
  path(a,'M'+(x+bw-151)+' '+(by+22)+'L'+(x+bw-53)+' '+(by+22)+'L'+(x+bw-8)+' '+(by+79)+'V'+(by+122), '#718698',6);
  for(let i=0;i<7;i++)rect(a,sx+sp*i-24,y-23,48,46,'#edf2f6','#b7c4cf',8,3);
@@ -422,7 +422,7 @@ function bus(o){
   free.setAttribute('cx',sx+(vacancy-one-two)*sp);
  });
  show(a,'버스를');
- const direction=group(p);const mid=w/2,base=isLong?698:606;
+ const direction=group(p);const mid=w/2,base=isLong?698:582;
  arrowTo(direction,mid+104,base-29,mid+257,base-29,C.o,6);arrowTo(direction,mid-101,base-29,mid-254,base-29,C.g,6);
  text(direction,mid+175,base+24,'승객(전자)',c.long?41:35,C.o,800);
  text(direction,mid-175,base+24,'빈자리(정공)',c.long?41:35,C.g,800);
