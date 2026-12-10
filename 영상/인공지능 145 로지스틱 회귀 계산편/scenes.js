@@ -277,6 +277,7 @@ SCENES.L07=frame('기온을 점수로 바꿔요',o=>{
  o.show(textCard(o.p,128,605,1270,72,'컴퓨터 a ≈ 0.992, b ≈ -27.145    ·    이 강좌 a = 1, b = -27',BLUE,PALE_BLUE,35),'계수 에이는',.76);
 },1);
 
+const SHORT_PROBABILITY_CARD_HEIGHT=698;
 function probFormula(p,x,y,size=36){return power(p,x,y,'확률 = 1 ÷ (1 + e','-점수',')',size,GREEN);}
 SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
  const g=probabilityGraph(o,false,[174,154,507,290]);
@@ -290,7 +291,7 @@ SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
   {content:'③ 1 ÷ 1.135 ≈ 0.88 = 88%',cue:'영 점 팔팔',at:.79,size:o.long?36:30,color:GREEN}
  ],h,o.long?22:26);
  o.show(reference(g,2,sig(2),'88%',TEAL,true),'영 점 팔팔',.79);
-},2,true,680,106);
+},2,true,SHORT_PROBABILITY_CARD_HEIGHT,106);
 SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  const g=probabilityGraph(o,false,[174,154,507,290]);
  const x=o.long?826:84,y=o.long?245:511,w=o.long?580:652;
@@ -313,7 +314,7 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  const comparison=line(invalid,g.X(o.long?-4.8:-5.4),g.Y(-12),g.X(end),g.Y(extension),BLUE,'',4);
  if(!o.long)comparison.setAttribute('data-layout-role','line');
  o.show(invalid,'백이십 퍼센트',.83);
-},2,true,680,106);
+},2,true,SHORT_PROBABILITY_CARD_HEIGHT,106);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
  const geo=o.long?[873,270,470,266]:[160,120,474,290];
  const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:8,axisTitleGap:4,insideYTitle:!o.long,measurePlot:!o.long});curve(g,t=>sig(t,27));if(o.long)days(g);
