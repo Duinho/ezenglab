@@ -808,7 +808,7 @@ SCENES.S2E=scene('맞붙이면 무슨 일이 생길까요?',o=>{
   return a;
  });
  step('맞붙이면',u=>pieces.forEach((n,i)=>n.setAttribute('transform','translate('+((i===0?-1:1)*(36-23*u))+' 0)')),1.05);
- const q=group(p);circle(q,410,347,38,'#fff',C.t,5);text(q,410,370,'?',61,C.t,800);
+ const q=group(p);circle(q,410,150,38,'#fff',C.t,5);text(q,410,173,'?',61,C.t,800);
  show(q,'생길까요');
 });
 SCENES.S3A=scene('정방향이면 전류가 흘러요',o=>{
