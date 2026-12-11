@@ -95,7 +95,7 @@ window.resetScene = () => { cur = null; };   // 다음 render에서 장면을 �
 window.render = function (t) {
   // Scene segments start on frame boundaries, but the timeline stores four
   // decimal places. Prefer the upcoming scene within that rounding allowance.
-  const sc = TL.scenes.find(s => s.start > t && s.start - t <= 0.0001)
+  const sc = TL.scenes.find(s => Math.abs(t - s.start) <= 0.0001)
     ?? TL.scenes.find(s => t >= s.start && t < s.start + s.dur);
   const end = document.getElementById('endcard');
   const pill = document.getElementById('ctapill');
