@@ -574,7 +574,7 @@ SCENES.L15=scene('거꾸로 꽂으면',o=>{
  const emphasis=zero.querySelector('rect');
  step(zeroCue,u=>emphasis.setAttribute('stroke-width',3+4*Math.sin(Math.PI*u)),.65);
  const title=banner(p,c.long?270:191,c.long?141:126,c.long?380:424,64,'거꾸로 꽂으면',C.r,L.r,40);show(title,blocked);
- const note=banner(p,c.long?900:207,c.long?513:153,c.long?497:416,69,'띠 방향 확인!',C.r,L.r,42);
+ const note=banner(p,c.long?900:207,c.long?513:118,c.long?497:416,69,'띠 방향 확인!',C.r,L.r,42);
  show(note,'방향부터 확인하는');
  if(!c.long){
   o.hide(title,'방향부터 확인하는',.16);
