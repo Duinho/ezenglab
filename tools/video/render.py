@@ -93,10 +93,10 @@ const stage = document.getElementById('stage'), sub = document.getElementById('s
 const SUB_LEAD = 0.25;   // 자막이 말보다 먼저 뜨는 시간(초)
 window.resetScene = () => { cur = null; };   // 다음 render에서 장면을 처음부터 다시 그림(지문을 앞 상태와 무관하게)
 window.render = function (t) {
-  const sc = TL.scenes.find(s => t >= s.start && t < s.start + s.dur)
-    // The timeline stores four decimal places. A frame inside that rounding
-    // gap belongs to the upcoming scene instead of the full-screen end card.
-    ?? TL.scenes.find(s => s.start > t && s.start - t <= 0.0001);
+  // Scene segments start on frame boundaries, but the timeline stores four
+  // decimal places. Prefer the upcoming scene within that rounding allowance.
+  const sc = TL.scenes.find(s => s.start > t && s.start - t <= 0.0001)
+    ?? TL.scenes.find(s => t >= s.start && t < s.start + s.dur);
   const end = document.getElementById('endcard');
   const pill = document.getElementById('ctapill');
   if (pill && TL.ctaAt != null) {
