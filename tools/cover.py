@@ -191,7 +191,16 @@ M["uart"] = """<rect x="30" y="90" width="120" height="130" rx="12" fill="#1f8a9
 <path d="M50 272 L95 272 L95 318 L129 318 L129 272 L163 272 L163 318 L289 318 L289 272 L323 272 L323 272 L390 272" fill="none" stroke="#3a6db5" stroke-width="7" stroke-linejoin="round"/>
 <text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="36" fill="{c}">시작 · 데이터 · 정지</text>"""
 
+M["i2c"] = """<rect x="30" y="40" width="110" height="120" rx="12" fill="#1f8a9a" stroke="#126470" stroke-width="5"/>
+<line x1="140" y1="80" x2="410" y2="80" stroke="#3a6db5" stroke-width="7"/><line x1="140" y1="125" x2="410" y2="125" stroke="#7b4fb5" stroke-width="7"/>
+<g font-family="P" font-weight="800" font-size="22" fill="#fff"><text x="128" y="88" text-anchor="end">SDA</text><text x="128" y="133" text-anchor="end">SCL</text></g>
+<g stroke-width="5"><line x1="190" y1="80" x2="190" y2="210" stroke="#3a6db5"/><line x1="220" y1="125" x2="220" y2="210" stroke="#7b4fb5"/><line x1="270" y1="80" x2="270" y2="210" stroke="#3a6db5"/><line x1="300" y1="125" x2="300" y2="210" stroke="#7b4fb5"/><line x1="350" y1="80" x2="350" y2="210" stroke="#3a6db5"/><line x1="380" y1="125" x2="380" y2="210" stroke="#7b4fb5"/></g>
+<g fill="#2b2e32"><rect x="170" y="210" width="70" height="60" rx="6"/><rect x="250" y="210" width="70" height="60" rx="6"/><rect x="330" y="210" width="70" height="60" rx="6"/></g>
+<g font-family="P" font-weight="800" font-size="24" fill="#3a6db5" text-anchor="middle"><text x="205" y="306">0x3C</text><text x="285" y="306">0x68</text><text x="365" y="306">0x77</text></g>
+<text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="36" fill="{c}">두 선 · 여럿 · 주소</text>"""
+
 COVERS = {
+    "통신 120 I2C": ("i2c", "두 가닥에 여럿을 매달고\n주소로 한 부품씩 불러요"),
     "통신 110 UART": ("uart", "TX는 상대 RX로,\n빠르기만 약속해요"),
     "통신 100 통신 첫걸음": ("comm", "0과 1을 약속한 규칙대로\n주고받는 일이에요"),
     "전자 부품 150 LED": ("led", "다이오드처럼 한쪽으로만 흐르고\n저항과 함께 달아서 써요"),
@@ -215,6 +224,7 @@ COVERS = {
 }
 
 TITLE_LINES = {  # 왼쪽 정사각형에 크게 넣을 제목 줄(없으면 띄어쓰기 기준으로 나눔)
+    "통신 120 I2C": ["I2C"],
     "통신 110 UART": ["UART"],
     "통신 100 통신 첫걸음": ["통신", "첫걸음"],
     "생활 기기 100 생활 기기 들여다보기": ["생활 기기", "들여다보기"],
