@@ -76,10 +76,10 @@ function cue(c,phrase,occurrence=1){
  }
  throw Error('다이오드 동작 표지 없음: '+phrase);
 }
-function scene(title,fn,badge=0){
+function scene(title,fn,badge=0,shortHeight=650){
  return {init(c){
   this.steps=[];
-  const w=c.long?1520:820,h=c.long?750:650;
+  const w=c.long?1520:820,h=c.long?750:shortHeight;
   const p=el('svg',{class:'abs',width:w,height:h,viewBox:'0 0 '+w+' '+h,
                    style:{left:c.long?'200px':'20px',top:c.long?'86px':'12px'}},c.stage);
   p.setAttribute('data-diode-scene',title);
@@ -447,7 +447,7 @@ SCENES.L11=scene('P형은 빈자리가 움직여요',o=>{
    ?banner(p,970,206,454,94,'P형 = 빈자리가 돌아다녀요',C.g,L.g,35)
    :banner(p,561,129,211,99,'P형',C.g,L.g,39);
  show(badge,'피형이라고');
-},1);
+},1,684);
 SCENES.L12=scene('맞붙이면 경계에 벽이 생겨요',o=>{
  const {p,w,show,step,animate,at}=o;
  const x=170,y=259,wide=1180,h=232,mid=w/2,wall=180;
