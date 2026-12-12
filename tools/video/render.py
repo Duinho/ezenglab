@@ -98,6 +98,9 @@ window.render = function (t) {
   const sc = TL.scenes.find(s => Math.abs(t - s.start) <= 0.0001)
     ?? TL.scenes.find(s => t >= s.start && t < s.start + s.dur);
   const end = document.getElementById('endcard');
+  const hook = document.getElementById('hook');
+  // Hide the outgoing title before any of the incoming text becomes visible.
+  if (hook) hook.style.visibility = !sc || (TL.endAt != null && t >= TL.endAt) ? 'hidden' : '';
   const pill = document.getElementById('ctapill');
   if (pill && TL.ctaAt != null) {
     const k = Math.min(1, Math.max(0, (t - TL.ctaAt) / .3)), pop = k < 1 ? 1 + .25 * Math.sin(Math.PI * k) : 1;
@@ -462,10 +465,14 @@ def main():
         브라우저가 그릴 때마다 글자 가장자리가 1~2픽셀 미세하게 달라지므로 정확한 해시 대신 작은 그림끼리 비교한다"""
         import io, numpy as np
         from PIL import Image
-        idx = list(range(f0, f1, 15)) + [f1 - 1]
+        idx = set(range(f0, f1, 15)) | {f1 - 1}
+        if end_at is not None:
+            transition_frame = round((end_at + 0.175) * FPS)
+            if f0 <= transition_frame < f1:
+                idx.add(transition_frame)  # 0.5초 표본 사이에 끝 안내 전환이 모두 지나갈 수 있음
         out = []
         pg.evaluate("resetScene()")
-        for i in idx:
+        for i in sorted(idx):
             pg.evaluate(f"render({i / FPS})")
             im = Image.open(io.BytesIO(pg.screenshot(type="png"))).convert("L").resize((W // 12, H // 12), Image.BILINEAR)
             out.append(np.asarray(im, dtype=np.uint8))
