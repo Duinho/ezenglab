@@ -422,10 +422,10 @@ function bus(o){
   free.setAttribute('cx',sx+(vacancy-one-two)*sp);
  });
  show(a,'버스를');
- const direction=group(p);const mid=w/2,base=isLong?698:582;
+ const direction=group(p);const mid=w/2,base=isLong?698:610,labelY=base+(isLong?24:36);
  arrowTo(direction,mid+104,base-29,mid+257,base-29,C.o,6);arrowTo(direction,mid-101,base-29,mid-254,base-29,C.g,6);
- text(direction,mid+175,base+24,'승객(전자)',c.long?41:35,C.o,800);
- text(direction,mid-175,base+24,'빈자리(정공)',c.long?41:35,C.g,800);
+ text(direction,mid+175,labelY,'승객(전자)',c.long?41:35,C.o,800);
+ text(direction,mid-175,labelY,'빈자리(정공)',c.long?41:35,C.g,800);
  show(direction,'반대쪽으로 달려요');return a;
 }
 SCENES.L11=scene('P형은 빈자리가 움직여요',o=>{
