@@ -489,4 +489,12 @@ for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D'])SCENES[id]={init(){},frame
 const probabilitySubtitleBreaks = {'확률은 1 ÷ (1 + e의 -점수 제곱)이에요': 3};
 SCENES.L08.shortSubtitleBreaks = probabilitySubtitleBreaks;
 SCENES.S2A.shortSubtitleBreaks = probabilitySubtitleBreaks;
+// 롱폼 L08과 L09는 같은 위치의 확률 곡선을 이어 그립니다.
+if (typeof TL !== 'undefined' && TL.layout === 'long') {
+ const index=TL.scenes.findIndex(scene=>scene.id==='L08');
+ if (index>=0 && TL.scenes[index+1]?.id==='L09') {
+  TL.scenes[index].joinNext=true;
+  TL.scenes[index+1].joinPrev=true;
+ }
+}
 })();
