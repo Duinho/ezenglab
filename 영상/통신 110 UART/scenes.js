@@ -429,7 +429,7 @@ const SCENES = (() => {
 
   scenes.L14=scene('통신 시리즈 비교표',0,o=>{
     const {p,show,action}=o;
-    const widths=[116,215,188,294,249,134,310], start=47, y=171;
+    const widths=[130,250,182,309,286,126,267], start=25, y=171;
     const headings=['통신','쓰는 선','동기·비동기','흔한 속도','거리','연결 수','잘 받았는지 확인'];
     const values=[
       [['UART'],'유아트 줄을'],
@@ -450,10 +450,20 @@ const SCENES = (() => {
       const heading = text(p,center,y+59,headings[i],i===2?30:32,teal);
       heading.dataset.layoutRole = 'table-header';
       heading.dataset.layoutTarget = cellId;
-      for(let j=0;j<4;j++) rect(p,x,y+92+j*111,w,111,j===0?'#eaf5f1':white,border,0);
+      const uartCellId = 'uart-compare-value-' + i;
+      for(let j=0;j<4;j++){
+        const tableCell = rect(p,x,y+92+j*111,w,111,j===0?'#eaf5f1':white,border,0);
+        if(j===0){
+          tableCell.dataset.layoutRole = 'cell';
+          tableCell.dataset.layoutId = uartCellId;
+        }
+      }
       const [labels,cue]=values[i];
+      const size = [33,31,33,29,30,33,33][i];
       for(let j=0;j<labels.length;j++){
-        show(text(p,center,y+160+(j-(labels.length-1)/2)*46,labels[j],i===3||i===4?30:33,i===0?teal:ink),j>0?'알에스 이삼이면':cue);
+        const value = text(p,center,y+160+(j-(labels.length-1)/2)*46,labels[j],size,i===0?teal:ink);
+        value.dataset.layoutTarget = uartCellId;
+        show(value,j>0?'알에스 이삼이면':cue);
       }
       if(i===0){
         ['I2C','SPI','CAN'].forEach((name,j)=>text(p,center,y+268+j*111,name,35,gray));
