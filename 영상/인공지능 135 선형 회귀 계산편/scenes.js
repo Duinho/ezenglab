@@ -126,7 +126,7 @@ function scene(title,fn,concept=0,stable='',shortCard={}) {
  },frame(c,t){this.steps.forEach(fn=>fn(t));}};
 }
 let serial=0;
-function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['기온(°C)','판매량(개)'],xt=[20,25,30],yt=[55,72,95],portrait=false,namesInset=0,namesY=y-14}={}) {
+function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['기온(°C)','판매량(개)'],xt=[20,25,30],yt=[55,72,95],portrait=false,axisLabels=!compact && names[0]==='기온(°C)' && names[1]==='판매량(개)'}={}) {
  const root=g(p), X=v=>x+(v-xrange[0])*w/(xrange[1]-xrange[0]),Y=v=>y+h-(v-yrange[0])*h/(yrange[1]-yrange[0]);
  const size=compact?32:34;
  const background=rect(root,x,y,w,h,'#dce9e3','#c4d8cd',7,1);
@@ -134,27 +134,35 @@ function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['�
   root.setAttribute('data-portrait-graph','primary');
   background.setAttribute('data-layout-role','main-plot');
  }
- const ticks=portrait?g(root):root;
+ const insetTicks=portrait||axisLabels;
+ const ticks=insetTicks?g(root):root;
  if(!compact){
   yt.forEach(v=>{line(root,x,Y(v),x+w,Y(v),'#e5eae7',2);label(root,x-13,Y(v)+10,v,size,C.pt,'end');});
   xt.forEach(v=>{
    line(root,X(v),y,X(v),y+h,'#e5eae7',2);
-   const tick=label(ticks,X(v),y+h+(portrait?-9:34),v,size,C.pt);
-   if(portrait){
+   const tick=label(ticks,X(v),y+h+(insetTicks?-9:34),v,size,C.pt);
+   if(insetTicks){
     tick.setAttribute('paint-order','stroke');
     tick.setAttribute('stroke','#dce9e3');
     tick.setAttribute('stroke-width','6');
     tick.setAttribute('stroke-linejoin','round');
    }
   });
-  label(root,x+namesInset,namesY,names[1],size,C.pt,'start');
-  label(root,x+w-namesInset,namesY,names[0],size,C.pt,'end');
+  if(axisLabels){
+   const axisX=x-80,axisY=y+h/2;
+   const yName=label(root,axisX,axisY,names[1],size,C.pt,'middle',700);
+   yName.setAttribute('transform','rotate(-90 '+axisX+' '+axisY+')');
+   label(root,x+w/2,y+h+37,names[0],size,C.pt,'middle',700);
+  }else{
+   label(root,x,y-14,names[1],size,C.pt,'start');
+   label(root,x+w,y-14,names[0],size,C.pt,'end');
+  }
  }
  line(root,x,y,x,y+h,C.gray,3);line(root,x,y+h,x+w,y+h,C.gray,3);
  const id='calc-plot-'+(++serial),defs=el('defs',{},root),clip=el('clipPath',{id},defs);
  rect(clip,x,y,w,h,'#fff','none',0);
  const plot=el('g',{'clip-path':'url(#'+id+')'},root);
- if(portrait)root.appendChild(ticks);
+ if(insetTicks)root.appendChild(ticks);
  return {root,plot,X,Y,x,y,w,h,xrange};
 }
 function plottedDots(a,opacity=1){return data.map(([x,y])=>{let n=dot(a.plot,a.X(x),a.Y(y),9);n.setAttribute('opacity',opacity);return n;});}
@@ -213,7 +221,7 @@ function deltaTable(p,x,y,w,h=73,full=true){
 }
 function fitMain(o,opts={}) {
  const {c,p,w}=o;
- return c.long?graph(p,140,185,w-285,420,opts):graph(p,124,166,w-168,342,opts);
+ return c.long?graph(p,140,185,w-285,420,opts):graph(p,132,159,w-176,342,{...opts,axisLabels:true});
 }
 function trace(n,a,t,st,duration=.8){
  const x0=a.X(a.xrange[0]),x2=a.X(a.xrange[1]),y0=+n.getAttribute('y1'),y2=+n.getAttribute('y2');
@@ -328,7 +336,7 @@ SCENES.L07=scene('직선은 두 숫자',o=>{
 },1);
 function errorLayout(o, moveRowsAsGroups=false) {
  const {c,p}=o;
- const a=c.long?graph(p,134,198,670,399):graph(p,104,116,639,292);
+ const a=c.long?graph(p,134,198,670,399):graph(p,132,108,611,292,{axisLabels:true});
  const rows=data.map(([x,y],i)=>[x,y,4*x-28,signed(residual[i]),(residual[i]<0?'(-5)':Math.abs(residual[i]))+'² = '+residual[i]**2]);
  const options={font:34,headerFont:32,accents:[C.k,C.k,C.g,C.r,C.r]};
  const fractions=[.14,.15,.15,.19,.37],heads=['기온','실제','예측','오차','오차²'];
@@ -427,7 +435,7 @@ SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
  });
 });
 SCENES.L11=scene('평균점 찍기',o=>{
- const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268):graph(p,120,286,620,286,{portrait:true,namesInset:16,namesY:313});
+ const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268):graph(p,132,270,608,286,{portrait:true,axisLabels:true});
  plottedDots(a);
  const xText=c.long?770:410;
  show(label(p,xText,c.long?142:110,'(20 + 22 + 25 + 28 + 30) ÷ 5',c.long?43:37,C.b),'기온 다섯 개를');
@@ -435,9 +443,9 @@ SCENES.L11=scene('평균점 찍기',o=>{
  show(label(p,xText,c.long?247:198,'(55 + 55 + 76 + 79 + 95) ÷ 5',c.long?43:37,C.o),'판매량을');
  show(label(p,xText,c.long?301:242,'= 360 ÷ 5 = 72   ·   ȳ',40,C.o),'칠십이예요');
  show(means(a,true,false),'이십오예요');show(means(a,false,true),'칠십이예요');
- show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?563:204,c.long?678:585,c.long?424:412,c.long?55:44,'평균점 (25, 72)',C.p,light.p,38),'평균점 이십오');
+ show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?563:204,c.long?678:608,c.long?424:412,c.long?55:44,'평균점 (25, 72)',C.p,light.p,38),'평균점 이십오');
  const ln=fit(a,3.1);const st=at('반드시 이 점을');animate(t=>{trace(ln,a,t,st);if(t>st+1)ln.setAttribute('opacity',1-.65*E.prog(t,st+1,.65));});
-},3);
+},3,'',{height:668});
 function sharedDelta(o){
  const {p}=o,a=graph(p,130,192,625,310),t=deltaTable(p,818,157,666,73);
  centerTableCells(t);
@@ -603,10 +611,10 @@ SCENES.L17=scene('절편을 구하고 직선 긋기',o=>{
  meanNote.setAttribute('data-fit-note','mean');
  line(p,1080,336,a.X(25)-12,a.Y(72)-27,C.p,2,'5 6');
  show(dot(a.plot,a.X(20),a.Y(52),12,C.o),'이십 오십이');
- const twentyNote=label(p,1140,575,'② (20, 52)',34,C.o);
+ const twentyNote=label(p,1140,528,'② (20, 52)',34,C.o);
  twentyNote.setAttribute('data-fit-note','twenty');
  show(twentyNote,'이십 오십이');
- show(line(p,a.X(20)+14,a.Y(52)+3,1050,565,C.o,2,'5 6'),'이십 오십이');
+ show(line(p,a.X(20)+14,a.Y(52)+3,1050,521,C.o,2,'5 6'),'이십 오십이');
  const ruler=g(a.plot),x0=a.X(19),x1=a.X(31),y0=a.Y(48)+17,y1=a.Y(96)+17;
  line(ruler,x0,y0,x1,y1,'#e4cda4',26).setAttribute('data-ruler-line','');
  for(let i=1;i<14;i++){const u=i/14,x=E.lerp(x0,x1,u),y=E.lerp(y0,y1,u);line(ruler,x,y,x-7,y-7,'#896b45',2);}
@@ -619,7 +627,7 @@ SCENES.L17=scene('절편을 구하고 직선 긋기',o=>{
  show(message(p,132,533,643,91,'오차 제곱합 84',C.r,light.r,54),'똑같아요');
 },1);
 SCENES.L18=scene('얼마나 잘 맞나 · RMSE',o=>{
- const {p,show,at,animate}=o,a=graph(p,840,204,567,389);
+ const {p,show,at,animate}=o,a=graph(p,875,204,532,389);
  const band=el('polygon',{fill:light.g,points:''},a.plot);fit(a);plottedDots(a);
  show(message(p,101,173,658,98,'84 ÷ 5 = 16.8',C.b,light.b,59),'다섯으로 나누면');
  show(label(p,425,310,'평균 제곱 오차',38,C.pt),'십육 점 팔');
@@ -640,7 +648,7 @@ SCENES.L19=scene('얼마나 잘 맞나 · 결정계수',o=>{
  means(a,false,true);errors(a,0,72);plottedDots(a);fit(b);errors(b);plottedDots(b);
  show(left,'일흔두 개로만');show(right,'팔십사로 줄어요');
  show(label(left,413,542,'289 + 289 + 16 + 49 + 529 = 1,172',35,C.r),'천백칠십이예요');
- show(label(right,1158,542,'84',55,C.r),'팔십사로 줄어요');
+ show(label(right,1158,554,'84',55,C.r),'팔십사로 줄어요');
  show(label(p,775,625,'R² = 1 - 84 ÷ 1,172 ≈ 0.93',59,C.t,'middle',800),'영 점 구삼');
  const meter=g(p);rect(meter,368,664,814,27,light.t,'none',13);
  const fill=rect(meter,368,664,0,27,C.t,'none',13),st=at('영 점 구삼');
@@ -676,7 +684,7 @@ SCENES.S1A=scene('점과 직선의 오차',o=>{
  o.show(message(o.p,164,554,514,71,'다 더하면?',C.r,light.r,48),'다 더하면');
 });
 SCENES.S1E=scene('오차를 제곱해서 더하면',o=>{
- const a=graph(o.p,124,205,o.w-168,283);squares(a);plottedDots(a);const n=fit(a),st=o.at('어떻게 한 번에');
+ const a=graph(o.p,132,205,o.w-176,283,{axisLabels:true});squares(a);plottedDots(a);const n=fit(a),st=o.at('어떻게 한 번에');
  o.animate(t=>{const q=E.clamp((t-st)/.95);refit(n,a,4,-28+1.5*Math.sin(Math.PI*4*q)*Math.sin(Math.PI*q));});
  message(o.p,95,88,632,67,'오차 제곱합 84',C.r,light.r,46);
  o.show(message(o.p,128,557,564,72,'더 작은 직선은?',C.t,light.t,44),'구할까요');
@@ -699,11 +707,11 @@ SCENES.S2E=scene('한 점은 이미 정해졌어요',o=>{
  o.show(message(o.p,178,551,470,75,'기울기 ?',C.t,light.t,48),'얼마나 기울여야');
 });
 SCENES.S3A=scene('표에 생긴 두 합',o=>{
- const a=graph(o.p,117,64,594,286,{portrait:true,namesInset:16,namesY:91});
+ const a=graph(o.p,132,56,579,286,{portrait:true,axisLabels:true});
  const st=o.at('가로 차와 세로 차를'),fill=o.at('표를 채웠더니');
  [0,1,3,4].forEach((i,k)=>o.show(area(a,i),st+.17*k));
  means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),18);
- const t=grid(o.p,44,366,736,42,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
+ const t=grid(o.p,44,392,736,39,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
  t.cells.forEach((row,i)=>row.forEach(n=>o.show(n,i===5?'이백칠십이와':fill+i*.13)));
  [3,4].forEach(j=>{
   const sum=t.highlight(5,j);
