@@ -362,7 +362,7 @@ SCENES.L11=frame('정답에 준 확률로 벌점을 계산해요',o=>{
   const x=g.X(percent);
   if(percent)line(g.g,x,g.y,x,g.Y(0),GRID);
   line(g.g,x,g.Y(0),x,g.Y(0)+8,INK);
-  label(g.g,x,g.Y(0)+41,percent+'%',30,GRAY);
+  label(g.g,x,g.Y(0)+56,percent+'%',30,GRAY);
  }
  label(g.g,g.x+g.w/2,g.Y(0)+95,'정답에 준 확률',32,TEAL);
  g.g.appendChild(g.layer);
