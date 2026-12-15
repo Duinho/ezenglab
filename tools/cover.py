@@ -92,6 +92,16 @@ M["divider"] = """
 <g font-family="P" font-weight="800" font-size="40" fill="{c}"><text x="245" y="152">V₁</text><text x="245" y="298">V₂</text></g>
 <text x="190" y="40" font-family="P" font-weight="800" font-size="32" fill="#14213d">V</text>"""
 
+M["power"] = """
+<rect x="70" y="60" width="270" height="140" rx="22" fill="#fff" stroke="#14213d" stroke-width="7"/>
+<rect x="340" y="104" width="22" height="52" rx="6" fill="#14213d"/>
+<rect x="86" y="76" width="170" height="108" rx="12" fill="{c}" fill-opacity=".18"/>
+<text x="205" y="150" text-anchor="middle" font-family="P" font-weight="800" font-size="48" fill="#14213d">mAh</text>
+<text x="220" y="262" text-anchor="middle" font-family="P" font-weight="800" font-size="40" fill="#14213d">× V</text>
+<line x1="220" y1="282" x2="220" y2="318" stroke="#9aa6bb" stroke-width="5"/><polygon points="220,336 208,314 232,314" fill="#9aa6bb"/>
+<rect x="100" y="345" width="240" height="78" rx="18" fill="{c}"/>
+<text x="220" y="398" text-anchor="middle" font-family="P" font-weight="800" font-size="44" fill="#fff">Wh</text>"""
+
 M["blocks"] = """
 <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#9aa6bb"/></marker></defs>
 <g font-family="P" font-weight="800" font-size="30" text-anchor="middle">
@@ -215,12 +225,17 @@ COVERS = {
     "전자공학 110 전압·전류·저항": ("circuit", "미는 힘, 흐르는 양,\n그 흐름을 막는 정도"),
     "전자공학 120 옴의 법칙": ("ohm", "전압·전류·저항을\n하나의 식으로 묶었어요"),
     "전자공학 130 키르히호프의 법칙": ("junction", "들어온 전류와 나간 전류는 같고\n한 바퀴 돌면 전압도 같아요"),
+    "전자공학 150 전력과 전력량": ("power", "세기에 시간을 곱하면 총량,\n에너지는 Wh로 비교해요"),
     "전자공학 140 전압 분배": ("divider", "저항을 한 줄로 이으면\n저항 크기의 비율대로 나눠요"),
     "전자 부품 110 전자 부품 지도": ("blocks", "앞으로 배울 부품들이\n어느 칸에 들어가는지 보는 지도"),
     "전자 부품 120 저항": ("resistor", "전류가 지나가기 어렵게 만들어\n흐름을 원하는 만큼 줄여요"),
     "생활 기기 100 생활 기기 들여다보기": ("appliances", "알아채고 판단하고 움직이는\n원리를 하나씩 들여다봐요"),
     "생활 기기 110 냉장고와 에어컨": ("heatmove", "안쪽의 열을\n바깥으로 옮기는 기계예요"),
     "생활 기기 120 인덕션": ("induction", "자기장으로 냄비 바닥에\n전류를 흘려서 데워요"),
+}
+
+SUB_LINES = {  # 오른쪽 부제의 줄바꿈을 직접 정할 때(짝을 이루는 말이 갈라지지 않게)
+    "전자공학 150 전력과 전력량": ("mA와 mAh, W와 Wh는", "무엇이 다를까"),
 }
 
 TITLE_LINES = {  # 왼쪽 정사각형에 크게 넣을 제목 줄(없으면 띄어쓰기 기준으로 나눔)
@@ -298,7 +313,7 @@ def build(folders):
             c, bg = FIELD[field]
             lines = TITLE_LINES.get(folder) or t1.strip().rsplit(" ", 1)
             page = PAGE.format(font=FONT, bg=bg, c=c, field=html.escape(field), t1="<br>".join(map(html.escape, lines)),
-                               t2=html.escape(t2.strip()).replace('/', '\u2060/\u2060'), quote="<br>".join(map(html.escape, quote.split("\n"))),
+                               t2=("<br>".join(map(html.escape, SUB_LINES[folder])) if folder in SUB_LINES else html.escape(t2.strip()).replace('/', '\u2060/\u2060')), quote="<br>".join(map(html.escape, quote.split("\n"))),
                                motif=M[motif].replace("{c}", c))
             tmp = os.path.join(ROOT, "build", f"cover_{folder}.html")
             os.makedirs(os.path.dirname(tmp), exist_ok=True)
