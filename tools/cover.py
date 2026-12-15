@@ -197,6 +197,15 @@ M["microwave"] = """
 <g fill="#fff" stroke="#b8bfc5" stroke-width="3"><rect x="322" y="180" width="50" height="22" rx="6"/><rect x="322" y="214" width="50" height="22" rx="6"/><rect x="322" y="248" width="50" height="22" rx="6"/></g>
 <text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">1초에 24억 5천만 번</text>"""
 
+M["capacitor"] = """
+<g stroke="#9a9a9a" stroke-width="7"><line x1="128" y1="240" x2="128" y2="330"/><line x1="152" y1="240" x2="152" y2="310"/><line x1="285" y1="250" x2="285" y2="320"/><line x1="315" y1="250" x2="315" y2="320"/></g>
+<rect x="100" y="80" width="80" height="165" rx="12" fill="#2f5f9e"/>
+<rect x="156" y="80" width="20" height="165" fill="#c9d6e6"/>
+<ellipse cx="140" cy="84" rx="36" ry="6" fill="#9fb4cc"/>
+<ellipse cx="300" cy="200" rx="58" ry="54" fill="#e0a33c" stroke="#b9781f" stroke-width="5"/>
+<text x="300" y="212" text-anchor="middle" font-family="P" font-weight="800" font-size="32" fill="#5a3a0a">104</text>
+<text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">담았다가 한꺼번에</text>"""
+
 M["comm"] = """<rect x="40" y="120" width="120" height="90" rx="12" fill="#1f8a9a" stroke="#126470" stroke-width="5"/>
 <rect x="72" y="150" width="56" height="28" rx="4" fill="#1d1f22"/>
 <rect x="290" y="125" width="100" height="80" rx="8" fill="#2b2e32"/>
@@ -242,6 +251,7 @@ COVERS = {
     "전자공학 140 전압 분배": ("divider", "저항을 한 줄로 이으면\n저항 크기의 비율대로 나눠요"),
     "전자 부품 110 전자 부품 지도": ("blocks", "앞으로 배울 부품들이\n어느 칸에 들어가는지 보는 지도"),
     "전자 부품 120 저항": ("resistor", "전류가 지나가기 어렵게 만들어\n흐름을 원하는 만큼 줄여요"),
+    "전자 부품 160 캐패시터": ("capacitor", "금속판 두 장 사이에\n전기를 모아 두는 부품이에요"),
     "생활 기기 100 생활 기기 들여다보기": ("appliances", "알아채고 판단하고 움직이는\n원리를 하나씩 들여다봐요"),
     "생활 기기 110 냉장고와 에어컨": ("heatmove", "안쪽의 열을\n바깥으로 옮기는 기계예요"),
     "생활 기기 120 인덕션": ("induction", "자기장으로 냄비 바닥에\n전류를 흘려서 데워요"),
