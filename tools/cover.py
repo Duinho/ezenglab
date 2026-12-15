@@ -184,6 +184,19 @@ M["induction"] = """
 <g fill="none" stroke="#d1495b" stroke-width="7" stroke-linecap="round"><path d="M180 190 q10 -16 0 -32 q-10 -16 0 -32"/><path d="M220 190 q10 -16 0 -32 q-10 -16 0 -32"/><path d="M260 190 q10 -16 0 -32 q-10 -16 0 -32"/></g>
 <text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">냄비가 스스로 뜨겁게</text>"""
 
+M["microwave"] = """
+<rect x="50" y="100" width="340" height="220" rx="18" fill="#e4e8eb" stroke="#333" stroke-width="5"/>
+<rect x="70" y="120" width="220" height="180" rx="10" fill="#4a5259"/>
+<ellipse cx="180" cy="280" rx="80" ry="10" fill="#c9ced2"/>
+<path d="M130 230 Q134 272 160 272 L200 272 Q226 272 230 230 Z" fill="#fff" stroke="#333" stroke-width="4"/>
+<ellipse cx="180" cy="230" rx="50" ry="10" fill="#f3d9a4" stroke="#333" stroke-width="3"/>
+<polyline points="86,160 101,150 116,160 131,170 146,160 161,150 176,160 191,170 206,160 221,150 236,160 251,170 266,160 274,154" fill="none" stroke="#3fd0de" stroke-width="5" stroke-linejoin="round"/>
+<g fill="none" stroke="#d1495b" stroke-width="6" stroke-linecap="round"><path d="M160 214 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M180 214 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M200 214 q8 -10 0 -20 q-8 -10 0 -20"/></g>
+<line x1="306" y1="116" x2="306" y2="304" stroke="#b8bfc5" stroke-width="3"/>
+<rect x="320" y="128" width="54" height="30" rx="6" fill="#25292e"/>
+<g fill="#fff" stroke="#b8bfc5" stroke-width="3"><rect x="322" y="180" width="50" height="22" rx="6"/><rect x="322" y="214" width="50" height="22" rx="6"/><rect x="322" y="248" width="50" height="22" rx="6"/></g>
+<text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">1초에 24억 5천만 번</text>"""
+
 M["comm"] = """<rect x="40" y="120" width="120" height="90" rx="12" fill="#1f8a9a" stroke="#126470" stroke-width="5"/>
 <rect x="72" y="150" width="56" height="28" rx="4" fill="#1d1f22"/>
 <rect x="290" y="125" width="100" height="80" rx="8" fill="#2b2e32"/>
@@ -232,6 +245,7 @@ COVERS = {
     "생활 기기 100 생활 기기 들여다보기": ("appliances", "알아채고 판단하고 움직이는\n원리를 하나씩 들여다봐요"),
     "생활 기기 110 냉장고와 에어컨": ("heatmove", "안쪽의 열을\n바깥으로 옮기는 기계예요"),
     "생활 기기 120 인덕션": ("induction", "자기장으로 냄비 바닥에\n전류를 흘려서 데워요"),
+    "생활 기기 130 전자레인지": ("microwave", "금속 상자에 가둔 전자파로\n음식이 스스로 뜨거워져요"),
 }
 
 SUB_LINES = {  # 오른쪽 부제의 줄바꿈을 직접 정할 때(짝을 이루는 말이 갈라지지 않게)
@@ -244,6 +258,7 @@ TITLE_LINES = {  # 왼쪽 정사각형에 크게 넣을 제목 줄(없으면 띄
     "통신 100 통신 첫걸음": ["통신", "첫걸음"],
     "생활 기기 100 생활 기기 들여다보기": ["생활 기기", "들여다보기"],
     "생활 기기 110 냉장고와 에어컨": ["냉장고와", "에어컨"],
+    "생활 기기 130 전자레인지": ["전자", "레인지"],
     "전자공학 110 전압·전류·저항": ["전압", "전류", "저항"],
     "전자 부품 110 전자 부품 지도": ["전자 부품", "지도"],
     "전자 부품 130 가변저항": ["가변", "저항"],
