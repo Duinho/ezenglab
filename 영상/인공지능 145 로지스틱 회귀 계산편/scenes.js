@@ -354,25 +354,52 @@ SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
  o.show(result,'이십구 점 이',.68);
 },2,true,680,106,true);
 SCENES.L11=frame('정답에 준 확률로 벌점을 계산해요',o=>{
- const g=axes(o.p,169,223,565,344,{lo:0,hi:1,max:4,xt:[.2,.4,.6,.8,1],yt:[0,1,2,3,4],
- xtitle:'정답에 준 확률',ytitle:'벌점',percent:false});
- curve(g,t=>-Math.log(t),RED,.02,1);
- const vals=[[.9,'90% → 0.11','영 점 일일'],[.5,'50% → 0.69','영 점 육구'],[.1,'10% → 2.30','이 점 삼공']];
- for(const [i,[rate,text,cue]] of vals.entries()){
-  const p=group(g.g);dot(p,g.X(rate),g.Y(-Math.log(rate)),11,INK);
-  const yy=g.Y(-Math.log(rate))-30, xx=g.X(rate)+(i===2?53:0);
-  rect(p,xx-82,yy-25,164,32,WHITE,'none',6);
-  label(p,xx,yy,text,24,INK);
-  o.show(p,cue,.48+i*.14);
+ const g=axes(o.p,169,223,565,344,{
+  lo:0,hi:100,max:4,xt:[],yt:[0,1,2,3,4],xtitle:'',ytitle:'벌점',
+  percent:false,centerYTicks:true
+ });
+ for(const percent of [0,20,40,60,80,100]){
+  const x=g.X(percent);
+  if(percent)line(g.g,x,g.y,x,g.Y(0),GRID);
+  line(g.g,x,g.Y(0),x,g.Y(0)+8,INK);
+  label(g.g,x,g.Y(0)+41,percent+'%',30,GRAY);
+ }
+ label(g.g,g.x+g.w/2,g.Y(0)+95,'정답에 준 확률',32,TEAL);
+ g.g.appendChild(g.layer);
+ curve(g,percent=>-Math.log(percent/100),RED,100*Math.exp(-4),100);
+
+ const table=card(o.p,826,519,566,116);
+ const dividerX=1038, columnWidth=118;
+ line(table,826,577,1392,577,GRID);
+ for(const x of [dividerX,dividerX+columnWidth,dividerX+2*columnWidth]){
+  line(table,x,519,x,635,GRID);
+ }
+ const labels=[label(table,932,560,'정답에 준 확률',30,TEAL),label(table,932,618,'벌점',30,RED)];
+ for(const [row,heading] of labels.entries()){
+  const id='penalty-example-heading-'+row;
+  const cell=rect(table,826,519+row*58,dividerX-826,58,'none');
+  cell.setAttribute('data-layout-role','cell');
+  cell.setAttribute('data-layout-id',id);
+  heading.setAttribute('data-layout-role','table-header');
+  heading.setAttribute('data-layout-target',id);
+ }
+ const examples=[[90,'0.11','영 점 일일'],[50,'0.69','영 점 육구'],[10,'2.30','이 점 삼']];
+ for(const [index,[percent,penalty,cue]] of examples.entries()){
+  const x=dividerX+columnWidth*(index+.5);
+  const column=group(table);
+  label(column,x,560,percent+'%',30,TEAL);
+  label(column,x,618,penalty,30,RED);
+  o.show(column,cue,.48+index*.14);
+  o.show(dot(g.g,g.X(percent),g.Y(-Math.log(percent/100)),11,INK),cue,.48+index*.14);
  }
  panelRows(o,826,246,566,[
   {content:'벌점 = -ln(정답에 준 확률)',cue:'마이너스를 붙인',at:.4,color:RED},
   {content:'넘은 날  →  넘을 확률',cue:'정답에 준 확률이에요',at:.28,color:ORANGE},
   {content:'못 넘은 날  →  1 - 넘을 확률',cue:'정답에 준 확률이에요',at:.28,color:BLUE}
  ],76);
- const square=group(o.p);rect(square,1039,531,69,69,PALE_BLUE,BLUE,8);label(square,1073,575,'오차',23,BLUE);
+ const square=group(o.p);rect(square,1074,145,69,69,PALE_BLUE,BLUE,8);label(square,1108,189,'오차',23,BLUE);
  o.show(square,'오차 제곱합으로',.14);
- o.show(textCard(o.p,797,620,624,63,'자신 있게 틀릴수록 벌점이 빠르게 커져요',RED,PALE_RED,31),'빠르게 커져요',.84);
+ o.show(textCard(o.p,797,652,624,63,'자신 있게 틀릴수록 벌점이 빠르게 커져요',RED,PALE_RED,31),'빠르게 커져요',.84);
 },3);
 SCENES.L12=frame('26°C 하루의 벌점 비교',o=>{
  const g=axes(o.p,165,198,624,269);days(g);
@@ -383,14 +410,48 @@ SCENES.L12=frame('26°C 하루의 벌점 비교',o=>{
  const lowReference=reference(g,26,y2,'',TEAL);
  textCard(lowReference,642,400,126,45,'0.007',TEAL);
  o.show(lowReference,'영 점 영영칠',.64);
- panelRows(o,841,202,568,[
+ panelRows(o,841,163,568,[
   {content:'A: -ln 0.269 ≈ 1.31',cue:'영 점 이육구',at:.46,color:GREEN,size:36},
   {content:'B: -ln 0.007 ≈ 5.01',cue:'영 점 영영칠',at:.64,color:RED,size:36}
  ],77);
- const g2=axes(o.p,939,484,346,128,{lo:0,hi:1,max:5.2,xt:[],yt:[0,5],xtitle:'정답 확률',ytitle:'벌점',percent:false});
+ const g2=axes(o.p,939,395,346,108,{
+  lo:0,hi:1,max:5.2,xt:[],yt:[0,5],xtitle:'',ytitle:'벌점',
+  percent:false,centerYTicks:true
+ });
+ label(g2.g,g2.x+g2.w/2,537,'정답에 준 확률',30,TEAL);
  curve(g2,t=>-Math.log(t),RED,.006,1);
  o.show(dot(g2.layer,g2.X(.269),g2.Y(1.31),11,GREEN),'일 점 삼일',.52);
  o.show(dot(g2.layer,g2.X(.007),g2.Y(5.01),11,RED),'크게 깎인',.79);
+ const left=113, top=565, rowHeight=39;
+ const widths=[143,138,291,192,291,246];
+ const headers=['기온','실제','A가 정답에 준 확률','A 벌점','B가 정답에 준 확률','B 벌점'];
+ const rows=[
+  ['26°C','예','0.269','1.31','0.007','5.01'],
+  ['27°C','아니오','0.500','0.69','0.982','0.02'],
+  ['30°C','예','0.953','0.05','0.269','1.31']
+ ];
+ const table=card(o.p,left,top,widths.reduce((a,b)=>a+b,0),4*rowHeight);
+ let edge=left;
+ for(const [column,width] of widths.entries()){
+  const x=edge+width/2;
+  const header=label(table,x,top+30,headers[column],30,TEAL);
+  const id='daily-penalty-heading-'+column;
+  const cell=rect(table,edge,top,width,rowHeight,'none');
+  cell.setAttribute('data-layout-role','cell');
+  cell.setAttribute('data-layout-id',id);
+  header.setAttribute('data-layout-role','table-header');
+  header.setAttribute('data-layout-target',id);
+  for(const [row,cells] of rows.entries()){
+   label(table,x,top+(row+1)*rowHeight+30,cells[column],30,row===0?INK:GRAY);
+  }
+  edge+=width;
+  if(column<widths.length-1)line(table,edge,top,edge,top+4*rowHeight,GRID);
+ }
+ for(let row=1;row<=3;row++){
+  const y=top+row*rowHeight;
+  line(table,left,y,edge,y,GRID);
+ }
+ o.show(table,'크게 깎인',.86);
 },3);
 SCENES.L13=frame('열이틀의 벌점 합으로 곡선을 골라요',o=>{
  const items=[['곡선 A',4.31,'더하면'],['곡선 B',11.89,'십일 점 팔구'],['컴퓨터가 찾은 곡선',4.22,'사 점 이이']];
