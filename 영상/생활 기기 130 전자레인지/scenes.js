@@ -112,7 +112,7 @@ function fork(p,x,y){
 }
 function network(p,x,y,warning=false){
     const a=group(p,`translate(${x} ${y})`);
-    art(a,'oven',-114,14,.4);
+    art(a,'oven',-114,14,.4).querySelector('text').remove();
     rect(a,18,40,94,39,'#e2ebf4',blue,9);
     line(a,32,42,32,3,blue,5);line(a,97,42,97,3,blue,5);
     rect(a,147,-33,43,100,'#f5f8fa',gray,8);
@@ -156,7 +156,7 @@ SCENES.L03=scene('열이 생기는 곳이 달라요',o=>{
         [2,['전자레인지','음식 속'],'전자레인지는 둘 다']]){
         const x=70+i*468,a=panel(p,x,224,444,407,labels[0]),mid=x+222;
         if(i===2){
-            art(a,'oven',mid,389,.74);
+            art(a,'oven',mid,389,.74).querySelector('text').remove();
             art(a,'bowl',mid-41,446,.55);
         }
         else{
@@ -457,7 +457,7 @@ SCENES.L14=scene('튕긴 전자파가 겹쳐 센 곳이 생겨요',o=>{
     const ruler=group(standing);
     line(ruler,325,432,541,432,gray,4);
     line(ruler,325,418,325,446,gray,4);line(ruler,541,418,541,446,gray,4);
-    text(ruler,432,488,'약 6.1cm',38,gray);
+    text(ruler,432,488,'약 6.1cm',56,gray);
     fade(ruler,'육 점 일 센티미터마다');
     motion('얼룩덜룩',.65,u=>standing.setAttribute('transform',`translate(${380*u} ${45*u}) scale(${1-.5*u})`));
     const table=rotatePlate(p,760,512);
