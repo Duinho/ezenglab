@@ -126,7 +126,7 @@ function scene(title,fn,concept=0,stable='',shortCard={}) {
  },frame(c,t){this.steps.forEach(fn=>fn(t));}};
 }
 let serial=0;
-function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['기온(°C)','판매량(개)'],xt=[20,25,30],yt=[55,72,95],portrait=false,outsideTicks=false,axisLabels=!compact && names[0]==='기온(°C)' && names[1]==='판매량(개)'}={}) {
+function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['기온(°C)','판매량(개)'],xt=[20,25,30],yt=[55,72,95],portrait=false,outsideTicks=false,outsideTickOffset=40,outsideTickSize=34,axisNameOffset=80,xTitleOffset=86,xTitleSize=34,axisLabels=!compact && names[0]==='기온(°C)' && names[1]==='판매량(개)'}={}) {
  const root=g(p), X=v=>x+(v-xrange[0])*w/(xrange[1]-xrange[0]),Y=v=>y+h-(v-yrange[0])*h/(yrange[1]-yrange[0]);
  const size=compact?32:34;
  const background=rect(root,x,y,w,h,'#dce9e3','#c4d8cd',7,1);
@@ -140,7 +140,7 @@ function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['�
   yt.forEach(v=>{line(root,x,Y(v),x+w,Y(v),'#e5eae7',2);label(root,x-13,Y(v)+10,v,size,C.pt,'end');});
   xt.forEach(v=>{
    line(root,X(v),y,X(v),y+h,'#e5eae7',2);
-   const tick=label(ticks,X(v),y+h+(insetTicks?-9:outsideTicks?40:34),v,size,C.pt);
+   const tick=label(ticks,X(v),y+h+(insetTicks?-9:outsideTicks?outsideTickOffset:34),v,outsideTicks?outsideTickSize:size,C.pt);
    if(insetTicks){
     tick.setAttribute('paint-order','stroke');
     tick.setAttribute('stroke','#dce9e3');
@@ -149,10 +149,10 @@ function graph(p,x,y,w,h,{compact=false,xrange=[18,32],yrange=[45,105],names=['�
    }
   });
   if(axisLabels){
-   const axisX=x-80,axisY=y+h/2;
+   const axisX=x-axisNameOffset,axisY=y+h/2;
    const yName=label(root,axisX,axisY,names[1],size,C.pt,'middle',700);
    yName.setAttribute('transform','rotate(-90 '+axisX+' '+axisY+')');
-   label(root,x+w/2,y+h+(outsideTicks?86:37),names[0],size,C.pt,'middle',700);
+   label(root,x+w/2,y+h+(outsideTicks?xTitleOffset:37),names[0],outsideTicks?xTitleSize:size,C.pt,'middle',700);
   }else{
    label(root,x,y-14,names[1],size,C.pt,'start');
    label(root,x+w,y-14,names[0],size,C.pt,'end');
@@ -260,7 +260,7 @@ SCENES.L03=scene('먼저 한 줄로',o=>{
  for(const j of [3,4])o.show(label(t.n,(t.edges[j]+t.edges[j+1])/2,665,'?',35,C.t),'공식이');
 });
 SCENES.L04=scene('오늘 쓸 기록 다섯 개',o=>{
- const {p,show,at,pulse}=o,a=graph(p,866,191,570,418);
+ const {p,show,at,pulse}=o,a=graph(p,866,191,570,418,{outsideTicks:o.c.long});
  const t=grid(p,105,174,604,71,[.25,.35,.40],['날','기온(°C)','판매량(개)'],data.map(([x,y],i)=>[signs[i],x,y]),{emphasizeLast:false});
  centerTableCells(t);
  const cues=['이십 도','이십이 도','이십오 도','이십팔 도','삼십 도'];
@@ -415,15 +415,16 @@ SCENES.L09=scene('그래서 제곱해서 더해요',o=>{
   o.animate(q=>placeRow(q<st?3:shifts.filter(t=>q>=t).length));
   o.hide(t.n,'최소제곱법이라고',.20);
  }
- o.show(message(o.p,o.c.long?236:90,o.c.long?675:511,o.c.long?560:620,68,'최소제곱법 · 1805년 르장드르',C.r,light.r,o.c.long?38:34),o.at('최소제곱법이라고')+(o.c.long?0:.24));
+ o.show(message(o.p,o.c.long?236:90,o.c.long?679:511,o.c.long?560:620,o.c.long?45:68,'최소제곱법 · 1805년 르장드르',C.r,light.r,o.c.long?33:34),o.at('최소제곱법이라고')+(o.c.long?0:.24));
 },2,'오차 = 실제값 - 예측값');
 SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
- const a=graph(o.p,126,193,625,378),b=graph(o.p,920,193,510,378,{xrange:[3,5],yrange:[70,175],xt:[3,4,5],yt:[84,152],names:['기울기','오차 제곱합']});
+ const a=graph(o.p,126,193,625,378,{outsideTicks:o.c.long,axisNameOffset:o.c.long?68:80});
+ const b=graph(o.p,920,193,510,378,{xrange:[3,5],yrange:[70,175],xt:[3,4,5],yt:[84,152],names:['기울기','오차 제곱합'],axisLabels:o.c.long,outsideTicks:o.c.long});
  const errs=errors(a),ln=fit(a);plottedDots(a);o.show(star(a.plot,a.X(25),a.Y(72)),'핀으로 꽂고');
  const vals=Array.from({length:51},(_,i)=>3+i/25);
  el('polyline',{points:vals.map(m=>b.X(m)+','+b.Y(84+68*(m-4)**2)).join(' '),fill:'none',stroke:C.gray,'stroke-width':6},b.plot);
  const marker=dot(b.plot,b.X(4),b.Y(84),13,C.r);
- const v1=label(o.p,420,665,'기울기 4.00',44,C.g),v2=label(o.p,1175,665,'오차 제곱합 84',44,C.r);
+ const v1=label(o.p,420,o.c.long?717:665,'기울기 4.00',o.c.long?38:44,C.g),v2=label(o.p,1175,o.c.long?717:665,'오차 제곱합 84',o.c.long?38:44,C.r);
  const t3=o.at('기울기 삼이면'),t5=o.at('기울기 오여도'),t4=o.at('기울기 사일 때'),shift=o.at('위아래로 옮기면'),back=o.at('그래서 위아래');
  o.animate(t=>{
   const m=4-E.ease(E.prog(t,t3,.85))+2*E.ease(E.prog(t,t5,1.05))-E.ease(E.prog(t,t4,.86));
@@ -435,7 +436,7 @@ SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
  });
 });
 SCENES.L11=scene('평균점 찍기',o=>{
- const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268):graph(p,132,270,608,286,{portrait:true,axisLabels:true});
+ const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268,{outsideTicks:true,outsideTickOffset:36,outsideTickSize:30,xTitleOffset:74,xTitleSize:30}):graph(p,132,270,608,286,{portrait:true,axisLabels:true});
  plottedDots(a);
  const xText=c.long?770:410;
  show(label(p,xText,c.long?142:110,'(20 + 22 + 25 + 28 + 30) ÷ 5',c.long?43:37,C.b),'기온 다섯 개를');
@@ -443,11 +444,11 @@ SCENES.L11=scene('평균점 찍기',o=>{
  show(label(p,xText,c.long?247:198,'(55 + 55 + 76 + 79 + 95) ÷ 5',c.long?43:37,C.o),'판매량을');
  show(label(p,xText,c.long?301:242,'= 360 ÷ 5 = 72   ·   ȳ',40,C.o),'칠십이예요');
  show(means(a,true,false),'이십오예요');show(means(a,false,true),'칠십이예요');
- show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?563:204,c.long?678:608,c.long?424:412,c.long?55:44,'평균점 (25, 72)',C.p,light.p,38),'평균점 이십오');
+ show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?563:204,c.long?707:608,c.long?424:412,c.long?30:44,'평균점 (25, 72)',C.p,light.p,c.long?26:38),'평균점 이십오');
  const ln=fit(a,3.1);const st=at('반드시 이 점을');animate(t=>{trace(ln,a,t,st);if(t>st+1)ln.setAttribute('opacity',1-.65*E.prog(t,st+1,.65));});
 },3,'',{height:668});
 function sharedDelta(o){
- const {p}=o,a=graph(p,130,192,625,310),t=deltaTable(p,818,157,666,73);
+ const {p}=o,a=graph(p,130,192,625,310,{outsideTicks:o.c.long,axisNameOffset:o.c.long?70:80}),t=deltaTable(p,818,157,666,73);
  centerTableCells(t);
  const areas=data.map((_,i)=>i===2?null:area(a,i));
  means(a);star(a.plot,a.X(25),a.Y(72));
@@ -500,7 +501,7 @@ function runDelta(o,part){
  if(part===14){
   const st=at('퍼져 있는지를');
   diffs.forEach(([dx],i)=>{
-   const y=a.y+a.h+74+31*i,x0=a.X(25),x=a.X(25+dx),n=line(a.root,x0,y,x0,y,C.b,6);
+   const y=a.y+a.h+(o.c.long?121+23*i:74+31*i),x0=a.X(25),x=a.X(25+dx),n=line(a.root,x0,y,x0,y,C.b,6);
    const scale=label(a.root,x+(dx<0?-30:30),y+10,signed(dx),29,C.b);
    animate(q=>{const u=E.ease(E.prog(q,st+.14*i,.5));n.setAttribute('x2',E.lerp(x0,x,u));n.setAttribute('opacity',u);scale.setAttribute('opacity',u);});
   });
@@ -601,7 +602,7 @@ SCENES.L17=scene('절편을 구하고 직선 긋기',o=>{
  const {p,show,at,animate}=o,a=graph(p,899,232,509,355,{outsideTicks:true});
  label(p,462,156,'b = ȳ - a × x̄',54,C.k);
  label(p,462,225,'절편 = 판매량 평균 - 기울기 × 기온 평균',38,C.k);
- show(message(p,112,261,700,71,'72 - 4 × 25 = -28',C.t,light.t,53),'칠십이 빼기');
+ show(message(p,112,261,636,71,'72 - 4 × 25 = -28',C.t,light.t,53),'칠십이 빼기');
  label(p,323,446,'판매량 = 4 × 기온',48,C.g);
  const answer=equationChip(p,590,401,170,'- 28',C.g),cover=equationChip(p,590,401,170,'?',C.t);
  const st=at('마이너스 이십팔이에요');animate(q=>{const u=E.ease(E.prog(q,st,.45));answer.setAttribute('opacity',u>=.5?2*u-1:0);cover.setAttribute('opacity',u<.5?1-2*u:0);});
@@ -622,12 +623,12 @@ SCENES.L17=scene('절편을 구하고 직선 긋기',o=>{
  const ln=fit(a),lnStart=at('이으면 돼요');ln.setAttribute('data-fitted-line','');animate(t=>trace(ln,a,t,lnStart,.9));
  show(dot(a.plot,a.X(30),a.Y(92),13,C.b),'이으면 돼요');
  show(label(p,1319,258,'확인 (30, 92)',33,C.b),'이으면 돼요');
- const hint=g(p);arrowTo(hint,894,564,858,578,C.o,4);label(hint,1153,727,'절편 -28은 0°C일 때라 그래프 밖',34,C.o);
+ const hint=g(p);arrowTo(hint,894,564,858,578,C.o,4);label(hint,1153,715,'절편 -28은 0°C일 때라 그래프 밖',30,C.o);
  show(hint,'그래프 밖에');
  show(message(p,132,533,643,91,'오차 제곱합 84',C.r,light.r,54),'똑같아요');
 },1);
 SCENES.L18=scene('얼마나 잘 맞나 · RMSE',o=>{
- const {p,show,at,animate}=o,a=graph(p,923,204,484,389,{outsideTicks:true});
+ const {p,show,at,animate}=o,a=graph(p,923,189,484,389,{outsideTicks:true});
  const band=el('polygon',{fill:light.g,points:''},a.plot);fit(a);plottedDots(a);
  show(message(p,101,173,658,98,'84 ÷ 5 = 16.8',C.b,light.b,59),'다섯으로 나누면');
  show(label(p,425,310,'평균 제곱 오차',38,C.pt),'십육 점 팔');
@@ -638,7 +639,7 @@ SCENES.L18=scene('얼마나 잘 맞나 · RMSE',o=>{
   const d=4*E.ease(E.prog(t,start,.9));
   band.setAttribute('points',[[18,44+d],[32,100+d],[32,100-d],[18,44-d]].map(([x,y])=>a.X(x)+','+a.Y(y)).join(' '));
  });
- show(label(p,1165,733,'보통 4개 정도 차이',41,C.g,'middle',800),'네 개 정도');
+ show(label(p,1165,710,'보통 4개 정도 차이',40,C.g,'middle',800),'네 개 정도');
 });
 SCENES.L19=scene('얼마나 잘 맞나 · 결정계수',o=>{
  const {p,show,at,animate}=o,left=g(p),right=g(p);
