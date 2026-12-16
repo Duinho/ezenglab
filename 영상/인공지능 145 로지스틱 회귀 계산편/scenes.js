@@ -96,14 +96,25 @@ function axes(p,x,y,w,h,{lo=18,hi=34,max=100,xt=[20,24,28,32],yt=[0,50,100],xtit
   const tick=label(g,x-19,Y(v)+(centerYTicks?0:4),v+(percent?'%':''),22,GRAY,'end');
   if(centerYTicks)tick.setAttribute('dominant-baseline','central');
  }
+ const temperatureAxis=xtitle==='기온(°C)' && ['확률','강수확률'].includes(ytitle);
  const tickY=y+h+46-axisLift;
  for(const v of xt){
   line(guides,X(v),y,X(v),y+h,GRID);
   label(g,X(v),tickY,String(v),23,GRAY);
  }
  line(g,x,y,x,y+h,INK);line(g,x,y+h,x+w,y+h,INK);
- label(g,insideYTitle?x+80:x,insideYTitle?y+67:y-axisHeaderGap,ytitle,24,TEAL,'start');
- if(xtitle)label(g,axisTitleX??(x+w+(axisBelow?109:0)),axisBelow?tickY+axisTitleGap:y-axisHeaderGap,xtitle,22,GRAY,'end');
+ if(temperatureAxis){
+  const yy=y+h/2;
+  const short=Number(g.closest('svg').getAttribute('width'))===820;
+  const xx=x-(short?135:120);
+  const title=label(g,xx,yy,ytitle,32,TEAL);
+  title.setAttribute('dominant-baseline','central');
+  title.setAttribute('transform','rotate(-90 '+xx+' '+yy+')');
+  label(g,short?Math.min(790,x+w+125):x+w,short?tickY+4:y+h+82,xtitle,32,GRAY,'end');
+ }else{
+  label(g,insideYTitle?x+80:x,insideYTitle?y+67:y-axisHeaderGap,ytitle,24,TEAL,'start');
+  if(xtitle)label(g,axisTitleX??(x+w+(axisBelow?109:0)),axisBelow?tickY+axisTitleGap:y-axisHeaderGap,xtitle,22,GRAY,'end');
+ }
  const layer=group(g);layer.setAttribute('data-review-role','main-graphic');
  return {g,layer,x,y,w,h,lo,hi,max,X,Y};
 }
@@ -179,7 +190,7 @@ SCENES.L03=frame('기온을 확률로, 확률을 다시 기온으로',o=>{
 SCENES.L04=frame('오늘 쓸 열이틀 기록',o=>{
  const data=[['20 · 22 · 24 · 25°C','아니오'],['26°C','예 1일 · 아니오 1일'],['27°C','아니오'],['28°C','예 1일 · 아니오 1일'],['29 · 30 · 32°C','예']];
  const temps=[[20,22,24,25],[26],[27],[28],[29,30,32]];
- const g=axes(o.p,843,225,503,278);
+ const g=axes(o.p,867,225,479,278);
  const points=days(g);
  const panel=card(o.p,100,182,612,411);
  label(panel,287,233,'기온',32);label(panel,536,233,'80개 넘게 팔렸나?',30);
@@ -195,7 +206,7 @@ SCENES.L04=frame('오늘 쓸 열이틀 기록',o=>{
    for(const d of highlights)d.setAttribute('opacity',opacity);
   },.18+i*.14,1.1);
  }
- textCard(o.p,1130,583,205,50,'예시 숫자',GRAY,'#f1f1f1',24);
+ textCard(o.p,1130,616,205,50,'예시 숫자',GRAY,'#f1f1f1',24);
 });
 SCENES.L05=frame('계산에 쓰는 세 가지 개념',o=>{
  const titles=['점수(로짓)','점수 → 확률','벌점으로 채점'];
@@ -324,11 +335,11 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  o.show(invalid,'백이십 퍼센트',.83);
 },2,true,680,106);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
- const geo=o.long?[873,270,470,266]:[160,126,474,290];
+ const geo=o.long?[873,270,470,266]:[167,126,467,290];
  const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:8,axisTitleGap:4,
   axisHeaderGap:o.long?25:15,measurePlot:!o.long});
  curve(g,t=>sig(t,27));if(o.long)days(g);
- const x=o.long?94:93,y=o.long?265:465,w=o.long?650:632;
+ const x=o.long?94:93,y=o.long?265:465,w=o.long?610:632;
  label(o.p,o.long?446:460,o.long?218:113,'점수 = ln(확률 ÷ (1 - 확률))',o.long?35:26,GRAY);
  panelRows(o,x,y,w,[
   {content:'① 오즈 = 0.9 ÷ 0.1 = 9',cue:'오즈를 구해요',at:.22,size:o.long?36:25},
@@ -481,7 +492,7 @@ SCENES.L13=frame('열이틀의 벌점 합으로 곡선을 골라요',o=>{
   });
   active.setAttribute('d','M'+parts.join('L'));
  },.56,3);
- o.show(textCard(o.p,823,597,559,42,'반반 기온 약 27.4°C · 가파름 약 0.99',GREEN,PALE_GREEN,30),'사 점 이이',.72);
+ o.show(textCard(o.p,823,614,559,42,'반반 기온 약 27.4°C · 가파름 약 0.99',GREEN,PALE_GREEN,30),'사 점 이이',.72);
  o.show(textCard(o.p,252,667,1023,55,'공식 없음 → 조금씩 고쳐 가며(경사하강법)',GRAY,'#f1f1f1',31),'공식이 없어서',.84);
 },3);
 SCENES.L14=frame('입력이 두 개일 때',o=>{
@@ -490,7 +501,7 @@ SCENES.L14=frame('입력이 두 개일 때',o=>{
   {content:'30°C · 강수확률 0%  →  점수 3  →  95%',cue:'구십오 퍼센트보다',at:.54,color:GREEN,size:31},
   {content:'30°C · 강수확률 40%  →  3 - 4 = -1  →  27%',cue:'사십 퍼센트면',at:.34,color:BLUE,size:30}
  ],86);
- const g=axes(o.p,906,188,430,365,{lo:20,hi:36,xt:[20,24,28,32,36],yt:[0,25,50,75,100],ytitle:'강수확률'});
+ const g=axes(o.p,940,188,396,365,{lo:20,hi:36,xt:[20,24,28,32,36],yt:[0,25,50,75,100],ytitle:'강수확률'});
  const zones=group(g.layer);
  path(zones,'M'+g.X(27)+','+g.Y(0)+'L'+g.X(36)+','+g.Y(0)+'L'+g.X(36)+','+g.Y(90)+'Z','none',PALE_ORANGE,0);
  path(zones,'M'+g.X(20)+','+g.Y(0)+'L'+g.X(27)+','+g.Y(0)+'L'+g.X(36)+','+g.Y(90)+'L'+g.X(36)+','+g.Y(100)+'L'+g.X(20)+','+g.Y(100)+'Z','none',PALE_BLUE,0);
@@ -502,8 +513,8 @@ SCENES.L14=frame('입력이 두 개일 때',o=>{
  o.show(dot(g.layer,g.X(30),g.Y(0),13,ORANGE),'구십오 퍼센트보다',.54);
  o.show(textCard(o.p,144,461,625,74,'검은 선 = 점수 0(확률 50%)',GRAY,'#f1f1f1',34),'검은 선은',.64);
  o.show(textCard(o.p,144,549,625,58,'기온 = 27 + 강수확률 ÷ 10',GRAY,'#f1f1f1',29),'검은 선은',.66);
- const foot=card(o.p,265,641,982,57,PALE_BLUE,BLUE);
- weighted(foot,756,678);
+ const foot=card(o.p,265,663,982,57,PALE_BLUE,BLUE);
+ weighted(foot,756,700);
  o.show(foot,'가중치를 곱해',.85);
 },1);
 SCENES.L15=frame('계산의 세 가지를 한 장으로',o=>{
