@@ -1,0 +1,559 @@
+// HA-130. 그림 부품은 블로그그림_전자레인지.py의 확정 함수에서 옮겼습니다.
+const MICROWAVE_ART = {
+  "oven": "<rect x='-210' y='-125' width='420' height='250' rx='18' fill='#e4e8eb' stroke='#333' stroke-width='4'/><rect x='-192' y='-107' width='283.2' height='214' rx='10' fill='#4a5259'/><ellipse cx='-50.400000000000006' cy='85' rx='101.952' ry='12' fill='#c9ced2'/><circle cx='-180' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-180' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-158' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-136' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-114' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-92' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-70' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-48' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-26' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='-4' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='18' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='40' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='-95' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='-73' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='-51' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='-29' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='-7' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='15' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='37' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='59' r='2.2' fill='#7d868d' opacity='.55'/><circle cx='62' cy='81' r='2.2' fill='#7d868d' opacity='.55'/><line x1='105.2' y1='-111.0' x2='105.2' y2='111.0' stroke='#b8bfc5' stroke-width='3' stroke-linecap='round' /><rect x='121.2' y='-101' width='70.8' height='36' rx='6' fill='#25292e'/><text x='156.6' y='-75.0' font-size='22' fill='#7fe0b8' text-anchor='middle' font-weight='800'>3:00</text><rect x='125.2' y='-51.0' width='62.8' height='32.7' rx='6' fill='#fff' stroke='#b8bfc5' stroke-width='3'/><rect x='125.2' y='1.7' width='62.8' height='32.7' rx='6' fill='#fff' stroke='#b8bfc5' stroke-width='3'/><rect x='125.2' y='54.3' width='62.8' height='32.7' rx='6' fill='#fff' stroke='#b8bfc5' stroke-width='3'/>",
+  "bowl": "<path d='M-85.0,-11 Q-79.0,34 -37.4,34 L37.4,34 Q79.0,34 85.0,-11 Z' fill='#fff' stroke='#333' stroke-width='4'/><ellipse cx='0' cy='-11' rx='79.0' ry='14' fill='#f3d9a4' stroke='#333' stroke-width='3'/>",
+  "warmBowl": "<path d='M-85.0,-11 Q-79.0,34 -37.4,34 L37.4,34 Q79.0,34 85.0,-11 Z' fill='#fff' stroke='#333' stroke-width='4'/><ellipse cx='0' cy='-11' rx='79.0' ry='14' fill='#f6b26b' stroke='#333' stroke-width='3'/>",
+  "magnetron": "<circle cx='0' cy='0' r='120' fill='#c47a3d'/><circle cx='0' cy='0' r='66.0' fill='#fff'/><circle cx='86.4' cy='0.0' r='16.8' fill='#fff'/><line x1='66.0' y1='0.0' x2='86.4' y2='0.0' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='61.1' cy='61.1' r='16.8' fill='#fff'/><line x1='46.7' y1='46.7' x2='61.1' y2='61.1' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='0.0' cy='86.4' r='16.8' fill='#fff'/><line x1='0.0' y1='66.0' x2='0.0' y2='86.4' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='-61.1' cy='61.1' r='16.8' fill='#fff'/><line x1='-46.7' y1='46.7' x2='-61.1' y2='61.1' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='-86.4' cy='0.0' r='16.8' fill='#fff'/><line x1='-66.0' y1='0.0' x2='-86.4' y2='0.0' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='-61.1' cy='-61.1' r='16.8' fill='#fff'/><line x1='-46.7' y1='-46.7' x2='-61.1' y2='-61.1' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='-0.0' cy='-86.4' r='16.8' fill='#fff'/><line x1='-0.0' y1='-66.0' x2='-0.0' y2='-86.4' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='61.1' cy='-61.1' r='16.8' fill='#fff'/><line x1='46.7' y1='-46.7' x2='61.1' y2='-61.1' stroke='#fff' stroke-width='9.6' stroke-linecap='round' /><circle cx='0' cy='0' r='16.8' fill='#d1495b'/>",
+  "molecule": "<line x1='0.0' y1='0.0' x2='-24.6' y2='-28.5' stroke='#b9c0c6' stroke-width='4' stroke-linecap='round' /><circle cx='-24.6' cy='-28.5' r='16.5' fill='#fff' stroke='#8a8a8a' stroke-width='3'/><line x1='-32.4' y1='-28.5' x2='-16.8' y2='-28.5' stroke='#333' stroke-width='3' stroke-linecap='round' /><line x1='-24.6' y1='-36.3' x2='-24.6' y2='-20.7' stroke='#333' stroke-width='3' stroke-linecap='round' /><line x1='0.0' y1='0.0' x2='24.6' y2='-28.5' stroke='#b9c0c6' stroke-width='4' stroke-linecap='round' /><circle cx='24.6' cy='-28.5' r='16.5' fill='#fff' stroke='#8a8a8a' stroke-width='3'/><line x1='16.8' y1='-28.5' x2='32.4' y2='-28.5' stroke='#333' stroke-width='3' stroke-linecap='round' /><line x1='24.6' y1='-36.3' x2='24.6' y2='-20.7' stroke='#333' stroke-width='3' stroke-linecap='round' /><circle cx='0' cy='0' r='30' fill='#d1495b'/><line x1='-11.4' y1='0.0' x2='11.4' y2='0.0' stroke='#fff' stroke-width='4' stroke-linecap='round' />",
+  "moleculeDown": "<line x1='0.0' y1='0.0' x2='24.6' y2='28.5' stroke='#b9c0c6' stroke-width='4' stroke-linecap='round' /><circle cx='24.6' cy='28.5' r='16.5' fill='#fff' stroke='#8a8a8a' stroke-width='3'/><line x1='16.8' y1='28.5' x2='32.4' y2='28.5' stroke='#333' stroke-width='3' stroke-linecap='round' /><line x1='24.6' y1='20.7' x2='24.6' y2='36.3' stroke='#333' stroke-width='3' stroke-linecap='round' /><line x1='0.0' y1='0.0' x2='-24.6' y2='28.5' stroke='#b9c0c6' stroke-width='4' stroke-linecap='round' /><circle cx='-24.6' cy='28.5' r='16.5' fill='#fff' stroke='#8a8a8a' stroke-width='3'/><line x1='-32.4' y1='28.5' x2='-16.8' y2='28.5' stroke='#333' stroke-width='3' stroke-linecap='round' /><line x1='-24.6' y1='20.7' x2='-24.6' y2='36.3' stroke='#333' stroke-width='3' stroke-linecap='round' /><circle cx='0' cy='0' r='30' fill='#d1495b'/><line x1='-11.4' y1='0.0' x2='11.4' y2='0.0' stroke='#fff' stroke-width='4' stroke-linecap='round' />",
+  "spark": "<polygon points='0.0,-32.0 5.1,-12.4 22.6,-22.6 12.4,-5.1 32.0,0.0 12.4,5.1 22.6,22.6 5.1,12.4 0.0,32.0 -5.1,12.4 -22.6,22.6 -12.4,5.1 -32.0,0.0 -12.4,-5.1 -22.6,-22.6 -5.1,-12.4' fill='#f2b705' stroke='#e07b1f' stroke-width='2'/>",
+  "heat": "<path d='M-26.0,0 q10,-15.0 0,-30.0 q-10,-15.0 0,-30.0' stroke='#d1495b' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M0.0,0 q10,-15.0 0,-30.0 q-10,-15.0 0,-30.0' stroke='#d1495b' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M26.0,0 q10,-15.0 0,-30.0 q-10,-15.0 0,-30.0' stroke='#d1495b' stroke-width='6' fill='none' stroke-linecap='round'/>",
+  "steam": "<path d='M-26.0,0 q10,-15.0 0,-30.0 q-10,-15.0 0,-30.0' stroke='#a9b4bd' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M0.0,0 q10,-15.0 0,-30.0 q-10,-15.0 0,-30.0' stroke='#a9b4bd' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M26.0,0 q10,-15.0 0,-30.0 q-10,-15.0 0,-30.0' stroke='#a9b4bd' stroke-width='5' fill='none' stroke-linecap='round'/>",
+  "cross": "<line x1='-22.0' y1='-22.0' x2='22.0' y2='22.0' stroke='#d1495b' stroke-width='7' stroke-linecap='round' /><line x1='-22.0' y1='22.0' x2='22.0' y2='-22.0' stroke='#d1495b' stroke-width='7' stroke-linecap='round' />",
+  "check": "<circle cx='0' cy='0' r='26' fill='#14936a'/><path d='M-11.700000000000001,0 L-2.6,9.1 L13.0,-9.1' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/>"
+};
+
+const SCENES = {L02: INTRO, L19: {
+    init(c){
+        OUTRO.init.call(this,c);
+        if(c.long){
+            this.prev[0].textContent='◀ 이전 강의 · 인덕션';
+            this.next[0].textContent='생활 기기 재생목록 ▶';
+        }
+    },
+    frame:OUTRO.frame
+}};
+(() => {
+const ink='#273239', gray='#66737d', outline='#cbd8d7', pale='#f5f9f8';
+const teal='#00798c', purple='#7b4fb5', orange='#e07b1f', red='#d1495b', green='#14936a', blue='#3a6db5';
+const ice='#cfe6f7', colors=[teal,purple,orange];
+const group=(p, transform)=>el('g',transform?{transform}:{},p);
+const rect=(p,x,y,width,height,fill='#fff',stroke='none',rx=14)=>
+    el('rect',{x,y,width,height,fill,stroke,rx,'stroke-width':3},p);
+const line=(p,x1,y1,x2,y2,stroke=ink,width=5,dash='')=>
+    el('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dash},p);
+const dot=(p,cx,cy,r,fill,stroke='none')=>el('circle',{cx,cy,r,fill,stroke,'stroke-width':3},p);
+const text=(p,x,y,value,size=40,fill=ink,anchor='middle')=>
+    el('text',{x,y,text:value,fill,'font-size':size,'font-weight':800,'text-anchor':anchor},p);
+const tag=(p,x,y,w,label,color=teal,size=34)=>{
+    const a=group(p);
+    rect(a,x-w/2,y-29,w,58,'#fff',color,22);
+    text(a,x,y+12,label,size,color);
+    return a;
+};
+const badge=(p,x,y,n)=>{
+    rect(p,x-69,y-25,138,50,colors[n-1]);
+    text(p,x,y+10,'원리 '+n,31,'#fff');
+};
+const art=(p,key,x,y,s=1)=>{
+    const node=group(p,`translate(${x} ${y}) scale(${s})`);
+    node.innerHTML=MICROWAVE_ART[key];
+    return node;
+};
+const path=(p,d,stroke=ink,width=5,fill='none')=>
+    el('path',{d,stroke,fill,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'},p);
+const arrowTo=(p,x,y,xx,yy,col=teal,w=6)=>arrow(p,x,y,xx,yy,col,w)(1);
+function wave(p,x,y,xx,yy,{amp=12,color=teal,cycles=4}={}){
+    const dx=xx-x,dy=yy-y,len=Math.hypot(dx,dy);
+    const points=Array.from({length:81},(_,i)=>{
+        const u=i/80,q=Math.sin(u*cycles*2*Math.PI)*amp;
+        return [x+dx*u-dy/len*q,y+dy*u+dx/len*q].map(v=>v.toFixed(1)).join(',');
+    });
+    return el('polyline',{points:points.join(' '),fill:'none',stroke:color,'stroke-width':6,
+        'stroke-linecap':'round','stroke-linejoin':'round'},p);
+}
+const normalize=s=>s.replace(/[^가-힣A-Za-z0-9]/g,'').toLowerCase();
+function scene(title, draw, principle=0){
+    return {init(c){
+        const p=el('svg',{class:'abs',width:1520,height:740,viewBox:'0 0 1520 740',
+            style:{left:'200px',top:'88px'}},c.stage);
+        rect(p,9,9,1502,722,'#fff','#c6d9d7',28);
+        rect(p,18,18,1484,76,'#e9f5ef','none',19);
+        text(p,760,69,title,45);
+        if(principle)badge(p,112,56,principle);
+        this.moves=[];
+        const at=phrase=>{
+            if(typeof phrase==='number')return phrase;
+            const wanted=normalize(phrase),words=c.words.map(w=>normalize(w.text));
+            for(let i=0;i<words.length;i++){
+                if(!words[i])continue;
+                let word='';
+                for(let j=i;j<words.length&&word.length<wanted.length;j++)word+=words[j];
+                if(word.startsWith(wanted))return Math.max(0,c.words[i].start-.04);
+            }
+            throw new Error('HA-130 읽기 시점 없음: '+phrase);
+        };
+        const motion=(when,span,update)=>{
+            const start=at(when);
+            this.moves.push(t=>update(E.ease(E.prog(t,start,span)),t,start));
+        };
+        const fade=(node,when,span=.28)=>{
+            motion(when,span,u=>node.setAttribute('opacity',u));
+            return node;
+        };
+        const exit=(node,when,span=.28)=>motion(when,span,u=>node.setAttribute('opacity',1-u));
+        const flash=(node,when)=>motion(when,.62,u=>node.setAttribute('opacity',Math.sin(Math.PI*u)));
+        draw({p,at,motion,fade,exit,flash});
+    },frame(c,t){for(const move of this.moves)move(t);}};
+}
+function panel(p,x,y,w,h,label){
+    rect(p,x,y,w,h,pale,outline,21);
+    const a=group(p);
+    if(label)text(a,x+w/2,y+54,label,39);
+    return a;
+}
+function fork(p,x,y){
+    const node=group(p,`translate(${x} ${y})`);
+    el('ellipse',{cx:0,cy:0,rx:102,ry:52,fill:'#fff',stroke:outline,'stroke-width':4},node);
+    for(let i=-1;i<=1;i++)line(node,-52,i*12,2,i*12,'#839099',8);
+    line(node,0,-15,0,15,'#839099',8);
+    line(node,2,0,66,0,'#839099',11);
+    return node;
+}
+function network(p,x,y,warning=false){
+    const a=group(p,`translate(${x} ${y})`);
+    art(a,'oven',-114,14,.4);
+    rect(a,18,40,94,39,'#e2ebf4',blue,9);
+    line(a,32,42,32,3,blue,5);line(a,97,42,97,3,blue,5);
+    rect(a,147,-33,43,100,'#f5f8fa',gray,8);
+    line(a,72,-9,145,-9,warning?red:blue,5,'9 8');
+    if(warning)art(a,'cross',111,-44,.65);
+    return a;
+}
+function rice(p,x,y){
+    const a=group(p,`translate(${x} ${y})`);
+    rect(a,-147,-69,294,138,'#f7b9a5','#d77d60',45);
+    rect(a,-104,-45,208,90,ice,'#8ab7d5',32);
+    text(a,0,10,'가운데 얼음',30,blue);
+    return a;
+}
+function rotatePlate(p,x,y){
+    const a=group(p,`translate(${x} ${y})`);
+    dot(a,0,0,98,'#f7f9fa','#9aa3ab');
+    for(const [xx,yy] of [[0,0],[-53,-23],[46,-45],[44,45],[-49,53]])dot(a,xx,yy,12,red);
+    path(a,'M-97 23A102 102 0 0 0 98 23',orange,6);
+    path(a,'M91 29L101 12L111 31',orange,5);
+    return a;
+}
+SCENES.L01=scene('열은 어디서 생길까요?',o=>{
+    const {p,fade,motion,exit}=o;
+    const oven=art(p,'oven',765,384,1.58);
+    const meal=art(p,'bowl',675,440,1.04);
+    const loupe=group(p);dot(loupe,656,357,115,'none',teal);line(loupe,734,435,791,488,teal,10);
+    fade(loupe,'불꽃도 없고');exit(loupe,'김이 날 만큼');
+    motion('김이 날 만큼',.7,u=>meal.setAttribute('transform',`translate(${675+85*u} ${440+73*u}) scale(${1.04+.32*u})`));
+    fade(art(p,'steam',760,465,1.45),'김이 날 만큼');
+    fade(text(p,1138,355,'?',92,orange),'어디서 생긴');
+    motion('전자레인지를',.42,u=>oven.setAttribute('opacity',1-.64*u));
+    fade(tag(p,760,650,525,'전자레인지',teal,45),'전자레인지를');
+});
+SCENES.L03=scene('열이 생기는 곳이 달라요',o=>{
+    const {p,fade}=o;
+    fade(tag(p,760,158,1050,'전자파로 음식 속 물을 흔들어 데워요',teal,39),'한 줄로');
+    for(const [i,labels,cue] of [
+        [0,['가스레인지','불꽃'],'가스레인지는'],
+        [1,['인덕션','냄비 바닥'],'인덕션은'],
+        [2,['전자레인지','음식 속'],'전자레인지는 둘 다']]){
+        const x=70+i*468,a=panel(p,x,224,444,407,labels[0]),mid=x+222;
+        if(i===2){
+            art(a,'oven',mid,389,.74);
+            art(a,'bowl',mid-41,446,.55);
+        }
+        else{
+            rect(a,mid-130,414,260,44,'#4a5259');
+            art(a,'bowl',mid,402,1.11);
+            if(i===0)art(a,'heat',mid,461,.85);
+            else line(a,mid-68,412,mid+68,412,red,12);
+        }
+        text(a,mid,528,'열이 생기는 곳',30,gray);
+        fade(a,cue);
+        const label=tag(a,mid,581,244,labels[1],red,38);
+        if(i===2){
+            fade(label,'음식 속에서');
+            fade(art(a,'heat',mid-41,421,.45),'음식 속에서');
+        }
+    }
+});
+SCENES.L04=scene('한 번쯤 겪는 수수께끼 셋',o=>{
+    const {p,fade,flash}=o;
+    const examples=[['포크에서 불꽃','첫째'],['와이파이가 느려져요','둘째'],['얼린 밥','셋째']];
+    examples.forEach(([title,cue],i)=>{
+        const x=60+i*470,a=panel(p,x,175,450,425,''),mid=x+225;
+        text(a,mid+11,229,title,34);
+        dot(a,x+44,219,23,teal);
+        text(a,x+44,229,String(i+1),27,'#fff');
+        if(!i){
+            fork(a,mid,377);
+            flash(art(a,'spark',mid-55,360),'불꽃이 튀어요');
+            fade(tag(a,mid,517,282,'따라 하지 마세요',red,33),'따라 하지는 마세요');
+        }else if(i===1)network(a,mid-19,371,true);
+        else rice(a,mid,376);
+        fade(a,cue);
+        fade(text(p,mid,677,'?',61,gray),'원리를 알면');
+    });
+});
+SCENES.L05=scene('전자레인지를 움직이는 세 가지 원리',o=>{
+    const {p,fade}=o;
+    const lines=[['전기 → 전자파','1940년 · 랜들·부트','천구백사십 년'],
+        ['전자파 → 물 흔들림 → 열','1945년 · 스펜서','천구백사십오 년'],
+        ['금속은 전자파를 튕겨요','1887년 · 헤르츠','천팔백팔십칠 년']];
+    lines.forEach(([label,history,year],i)=>{
+        const x=62+i*470,a=panel(p,x,171,446,477,''),mid=x+223;
+        badge(a,mid,219,i+1);
+        text(a,mid,289,label,32,colors[i]);
+        if(i===0){
+            art(a,'magnetron',mid-68,425,.65);
+            wave(a,mid+30,419,mid+175,419,{cycles:3});
+        }else if(i===1){
+            for(const [dx,dy] of [[-65,-29],[65,-29],[-65,54],[65,54]])art(a,'molecule',mid+dx,426+dy,.73);
+            art(a,'heat',mid,543,.69);
+        }else{
+            rect(a,mid+80,365,24,148,'#9aa3ab');
+            wave(a,mid-162,405,mid+74,405);
+            wave(a,mid+74,472,mid-153,472,{color:orange});
+        }
+        fade(a,['원리 일','원리 이','원리 삼'][i]);
+        fade(text(a,mid,606,history,31,gray),year);
+    });
+});
+SCENES.L06=scene('세 원리를 이으면 데워지는 순서가 돼요',o=>{
+    const {p,fade,flash}=o;
+    const titles=['전자파를 만들어요','금속 상자에 가둬요','음식 속 물을 흔들어요','골고루 돌려요'];
+    const badges=[1,3,2,3];
+    titles.forEach((title,i)=>{
+        const x=62+710*(i%2),y=124+300*Math.floor(i/2),a=panel(p,x,y,684,266,'');
+        dot(a,x+40,y+39,20,ink);
+        text(a,x+40,y+49,String(i+1),26,'#fff');
+        text(a,x+80,y+51,title,37,ink,'start');
+        badge(a,x+593,y+38,badges[i]);
+        if(i===0){
+            const items=['콘센트 220V','고전압 장치','마그네트론'];
+            items.forEach((label,k)=>tag(a,x+115+k*225,y+158,192,label,teal,27));
+            arrowTo(a,x+217,y+158,x+234,y+158);
+            arrowTo(a,x+442,y+158,x+459,y+158);
+            wave(a,x+510,y+225,x+620,y+225,{cycles:3});
+        }else if(i===1){
+            rect(a,x+151,y+82,388,146,'#edf2f6','#9aa3ab');
+            wave(a,x+179,y+107,x+335,y+202,{cycles:3});
+            wave(a,x+335,y+202,x+482,y+105,{color:orange,cycles:3});
+        }else if(i===2){
+            art(a,'bowl',x+334,y+205,1.42);
+            for(const dx of [-83,-28,28,83])art(a,'molecule',x+334+dx,y+151,.67);
+            art(a,'heat',x+544,y+200,.72);
+            flash(rect(a,x+194,y+147,280,91,'none',teal),'그릇은');
+        }else{
+            const g=group(a,`translate(${x+337} ${y+163}) scale(.7) translate(${-(x+337)} ${-(y+163)})`);
+            rotatePlate(g,x+337,y+163);
+        }
+        fade(a,['첫째','둘째','셋째','넷째'][i]);
+    });
+});
+SCENES.L07=scene('마그네트론은 전자로 부는 피리',o=>{
+    const {p,fade,motion,flash}=o;
+    art(p,'magnetron',432,381,1.65);
+    flash(dot(p,432,381,30,'none',orange),'뜨거운 막대에서');
+    tag(p,286,621,220,'뜨거운 막대',red,31);
+    tag(p,558,621,190,'작은 방',teal,31);
+    const spiral=group(p),electrons=[];
+    for(let i=0;i<4;i++){
+        const origin=i*Math.PI/2;
+        const point=u=>[432+(31+66*u)*Math.cos(origin+2.4*u),381+(31+66*u)*Math.sin(origin+2.4*u)];
+        el('polyline',{points:Array.from({length:31},(_,j)=>point(j/30).join(',')).join(' '),
+            fill:'none',stroke:blue,'stroke-width':3,'stroke-dasharray':'6 5'},spiral);
+        const d=dot(spiral,432,381,8,blue);
+        electrons.push([d,point]);
+    }
+    fade(spiral,'빙글빙글');
+    motion('빙글빙글',5,(u,t,start)=>{
+        electrons.forEach(([d,point],i)=>{
+            const [x,y]=point(((t-start)*.57+i*.19+10)%1);
+            d.setAttribute('cx',x);d.setAttribute('cy',y);
+        });
+    });
+    flash(dot(p,574,381,26,'none',teal),'작은 방 입구를');
+    const flute=panel(p,764,196,626,353,'피리를 불면');
+    rect(flute,940,357,247,48,'#edcd99','#aa8753',14);
+    for(let i=0;i<4;i++)dot(flute,1000+i*47,380,7,'#735833');
+    arrowTo(flute,858,379,925,379,blue);
+    wave(flute,1216,379,1350,379,{color:gray,cycles:3});
+    text(flute,1077,487,'공기로 불면 소리, 전자로 불면 전자파',32,teal);
+    fade(flute,'피리 입구에');
+    fade(tag(p,1050, 624,675,'2.45GHz = 1초에 24억 5천만 번',teal,32),'이 점 사오 기가헤르츠');
+});
+SCENES.L08=scene('넣은 전기가 다 전자파가 되지는 않아요',o=>{
+    const {p,fade,motion}=o;
+    const bar=group(p);
+    text(bar,571,237,'1.1kW를 넣으면',50);
+    rect(bar,113,304,916,132,'#f7eeef',outline,14);
+    fade(bar,'일 점 일 킬로와트를');
+    const filled=rect(bar,114,305,0,130,'#d9f1f0','none',10);
+    motion('칠백 와트가',.7,u=>filled.setAttribute('width',585*u));
+    fade(text(bar,407,382,'전자파 약 700W',46,teal),'칠백 와트가');
+    fade(text(bar,863,383,'약 400W',41,red),'주로 열이');
+    fade(art(bar,'heat',865,509,.88),'주로 열이');
+    fade(tag(p,570,590,749,'약 64%가 전자파가 돼요',teal,40),'육십사 퍼센트예요');
+    const a=panel(p,1081,249,323,278,'냉각 팬'),rotor=group(a);
+    dot(a,1243,419,74,'none','#9aa3ab');
+    for(let i=0;i<4;i++)el('ellipse',{cx:1243,cy:383,rx:16,ry:35,fill:'#9aa3ab',transform:`rotate(${i*90} 1243 419)`},rotor);
+    dot(a,1243,419,16,gray);
+    fade(a,'냉각 팬이');
+    motion('냉각 팬이',3,(u,t,start)=>rotor.setAttribute('transform',`rotate(${(t-start)*175} 1243 419)`));
+});
+SCENES.L09=scene('물 분자는 전자파를 따라 돌아요',o=>{
+    const {p,fade,exit,motion,flash}=o;
+    const large=group(p);
+    art(large,'molecule',761,401,3.25);
+    text(large,531,327,'수소 +',42,blue);
+    text(large,986,432,'산소 −',42,red);
+    flash(dot(large,761,401,102,'none',purple),'마이너스');
+    fade(large,'산소 하나에');exit(large,'돌아서요');
+    const pairs=group(p);
+    for(const [i,x] of [130,786].entries()){
+        const a=panel(pairs,x,170,600,386,i?'다음 순간':'이 순간');
+        const field=group(a),atoms=[];
+        arrowTo(field,x+83,432,x+83,285,teal,7);
+        text(a,x+92,488,'전기 방향',29,teal);
+        for(const [dx,dy] of [[210,177],[340,177],[470,177],[210,298],[340,298],[470,298]]){
+            const g=group(a,`translate(${x+dx} ${170+dy})`);
+            art(g,'molecule',0,0,.9);
+            atoms.push([g,x+dx,170+dy]);
+        }
+        motion('뒤집혀요',2.8,(u,t,start)=>{
+            const phase=(i*180+180*Math.floor(Math.max(0,t-start)*2))%360;
+            field.setAttribute('transform',`rotate(${phase} ${x+83} 358)`);
+            atoms.forEach(([g,mx,my])=>g.setAttribute('transform',`translate(${mx} ${my}) rotate(${phase})`));
+        });
+        fade(art(a,'heat',x+554,423,.68,red),'부딪히고');
+    }
+    fade(pairs,'돌아서요');
+    fade(tag(p,760,643,420,'유전 가열',purple,41),'유전 가열');
+},2);
+SCENES.L10=scene('얼린 밥은 왜 가장자리만 뜨거울까요?',o=>{
+    const {p,fade,motion}=o;
+    const left=panel(p,60,143,688,480,'두꺼운 음식을 잘라 보면');
+    rect(left,219,264,407,134,'#f3d9a4','#bf8b53',22);
+    rect(left,219,264,74,134,'#f3a463','none',18);
+    const waves=group(left);
+    for(const y of [292,331,370])wave(waves,92,y,279,y,{cycles:3});
+    fade(waves,'일 센티미터 남짓만');
+    fade(tag(left,253,445,172,'약 1cm',orange,31),'일 센티미터 남짓만');
+    const warm=group(left);
+    arrowTo(warm,315,335,583,335,red);
+    text(warm,454,383,'열이 전해져요',31,red);
+    fade(warm,'천천히 전해져서');
+    const frozen=group(left);
+    rect(frozen,311,498,124,83,ice,'#8ab7d5');
+    art(frozen,'molecule',350,546,.52);
+    art(frozen,'moleculeDown',399,534,.5);
+    text(frozen,553,551,'얼음: 잘 못 돌아요',30,blue);
+    fade(frozen,'붙들려 있어서');
+    const right=panel(p,775,143,685,480,'얼린 밥이 데워질 때');
+    const illustration=rice(right,1117,359);
+    const rim=illustration.querySelector('rect');
+    rim.setAttribute('fill',ice);
+    motion('먼저 조금 녹으면',1.2,u=>{
+        rim.setAttribute('fill',u>.15?'#f6b39e':ice);
+        rim.setAttribute('stroke',u>.15?red:'#8ab7d5');
+    });
+    fade(art(right,'heat',1117,275,.9),'먼저 조금 녹으면');
+    fade(tag(p,760,675,753,'해동은 낮은 출력으로 쉬엄쉬엄',teal,38),'해동은');
+});
+SCENES.L11=scene('출력을 절반으로 낮추면 시간은 두 배',o=>{
+    const {p,fade,flash}=o;
+    const eq=group(p);
+    rect(eq,278,129,964,74,'#f6f4fc',outline);
+    text(eq,520,180,'에너지',45,purple);
+    text(eq,626,180,'=',45);
+    text(eq,748,180,'출력',45,orange);
+    text(eq,841,180,'×',45);
+    text(eq,940,180,'시간',45);
+    fade(eq,'출력 곱하기 시간');
+    const a=panel(p,100,260,634,292,'');
+    const headings=['출력','시간','에너지'];
+    headings.forEach((x,i)=>text(a,209+206*i,313,x,37,gray));
+    line(a,111,337,723,337,outline,3);
+    const examples=[['700W','2분','약 23Wh','칠백 와트로'],['350W','4분','약 23Wh','삼백오십 와트로']];
+    examples.forEach(([power,time,energy,cue],i)=>{
+        const g=group(a);
+        [power,time,energy].forEach((v,j)=>text(g,209+j*206,405+i*95,v,41,[orange,ink,purple][j]));
+        fade(g,cue);
+        const x=i?1092:831, w=i?264:132, h=i?113:226, y=549-h;
+        fade(rect(p,x,y,w,h,'#f5dfc9',orange,5),cue);
+        fade(text(p,x+w/2,y-21,power+' × '+time,29,orange),cue);
+        if(i)flash(line(p,x,567,x+w,567,orange,8),'두 배 걸려요');
+    });
+    fade(tag(p,760,645,700,'낮은 출력 = 열이 퍼질 시간',gray,37),'고루 퍼져요');
+});
+SCENES.L12=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
+    const {p,fade,flash}=o;
+    const boxes=[
+        ['유리·도자기·종이','지나가요','유리와 도자기',green],
+        ['전자레인지용 플라스틱','표시가 있으면 돼요','플라스틱은',green],
+        ['금속 그릇·호일','튕겨요','튕겨 나가요',red],
+        ['금테 그릇·포크','불꽃이 튀어요','불꽃이 튀어요',red]
+    ];
+    boxes.forEach(([title,label,cue,color],i)=>{
+        const x=70+700*(i%2),y=129+242*Math.floor(i/2),a=panel(p,x,y,680,216,'');
+        text(a,x+43,y+51,title,35,ink,'start');
+        const check=i<2?'check':'cross';
+        art(a,check,x+623,y+46,.8);
+        if(i===3){
+            fork(a,x+152,y+127);
+            flash(art(a,'spark',x+101,y+114,.88),'불꽃이 튀어요');
+            rect(a,x+244,y+106,36,49,'#f6d286');
+        }else if(i===2){
+            rect(a,x+223,y+89,22,98,'#9aa3ab');
+            wave(a,x+45,y+111,x+205,y+111,{cycles:3});
+            wave(a,x+205,y+153,x+45,y+153,{cycles:3,color:orange});
+        }else{
+            art(a,'bowl',x+158,y+130,.8);
+            wave(a,x+59,y+124,x+248,y+124,{cycles:3,amp:8});
+        }
+        text(a,x+455,y+148,label,36,color);
+        fade(a,cue);
+    });
+    fade(tag(p,760,675,1060,'금속이 들어간 그릇은 넣지 마세요',red,38),'넣지 마세요');
+    fade(text(p,1125,625,'따라 하지 마세요',31,red),'불꽃이 튀어요');
+},3);
+SCENES.L13=scene('전자레인지와 와이파이',o=>{
+    const {p,fade,exit}=o;
+    const mesh=panel(p,80,155,1360,464,'문 창의 금속 그물');
+    rect(mesh,697,247,116,314,'#9aa3ab','#6f777e',9);
+    for(let i=0;i<3;i++)for(let j=0;j<13;j++)dot(mesh,719+i*34,264+j*22,5,'#fff');
+    const primary=group(mesh);
+    wave(primary,193,346,682,346,{amp:23,cycles:4});
+    text(primary,437,301,'전자파 12.2cm',45,teal);
+    fade(primary,'십이 점 이 센티미터예요');
+    fade(wave(mesh,684,423,192,423,{amp:20,color:orange,cycles:4}),'튕겨요');
+    const light=group(mesh);
+    arrowTo(light,541,487,1183,487,'#e3ac2e',6);
+    text(light,1056,545,'빛: 1mm의 천분의 1보다 짧아요',33,orange);
+    fade(light,'빛은');
+    fade(mesh,'창 안쪽에는');exit(mesh,'막지는 못해요');
+    const devices=panel(p,81,155,1358,464,'와이파이 신호에 끼어들 수 있어요');
+    const big=group(devices,'translate(760 337) scale(2.55) translate(-760 -337)');
+    network(big,722,329,false);
+    fade(tag(devices,421,560,253,'2.45GHz',teal,37),'이 점 사 기가헤르츠');
+    fade(tag(devices,1110,560,253,'2.4GHz',blue,37),'이 점 사 기가헤르츠');
+    const interference=group(devices);
+    wave(interference,620,352,1034,299,{amp:7,cycles:9});
+    line(interference,1031,279,1174,279,red,6,'11 9');
+    art(interference,'cross',1144,241,.69);
+    fade(interference,'끼어들 수');
+    fade(devices,'막지는 못해요');
+});
+SCENES.L14=scene('튕긴 전자파가 겹쳐 센 곳이 생겨요',o=>{
+    const {p,fade,motion}=o;
+    const standing=group(p);
+    rect(standing,172,207,33,246,'#9aa3ab','#6f777e',8);
+    rect(standing,1316,207,33,246,'#9aa3ab','#6f777e',8);
+    const waves=group(standing);
+    wave(waves,215,322,1306,322,{amp:38,cycles:5});
+    wave(waves,1306,322,215,322,{amp:24,cycles:5,color:orange});
+    fade(waves,'서로 겹쳐요');
+    const peaks=group(standing);
+    for(let i=0;i<5;i++)dot(peaks,325+i*216,320,13,red);
+    fade(peaks,'세지고');
+    const ruler=group(standing);
+    line(ruler,325,432,541,432,gray,4);
+    line(ruler,325,418,325,446,gray,4);line(ruler,541,418,541,446,gray,4);
+    text(ruler,432,488,'약 6.1cm',38,gray);
+    fade(ruler,'육 점 일 센티미터마다');
+    motion('얼룩덜룩',.65,u=>standing.setAttribute('transform',`translate(${380*u} ${45*u}) scale(${1-.5*u})`));
+    const table=rotatePlate(p,760,512);
+    fade(table,'얼룩덜룩');
+    motion('회전판이 음식을 돌려',4,(u,t,start)=>table.setAttribute('transform',`translate(760 512) rotate(${Math.max(0,t-start)*62})`));
+    fade(tag(p,760,674,853,'빈 전자레인지는 돌리지 마세요',gray,38),'빈 전자레인지를');
+});
+SCENES.L15=scene('전자레인지 들여다보기',o=>{
+    const {p,fade,motion,flash}=o;
+    rect(p,413,181,708,387,'#e4e8eb','#7c858e',29);
+    rect(p,432,200,433,305,'#4a5259','none',15);
+    dot(p,645,353,107,'#d9e0e4','#9aa3ab');
+    art(p,'bowl',645,377,.82);
+    rect(p,856,309,95,52,'#9aa3ab');
+    const mag=art(p,'magnetron',970,333,.43);
+    rect(p,922,410,89,64,'#a9b4bd',gray,9);
+    rect(p,923,217,99,58,'#d4e4df',green,8);
+    dot(p,1064,397,37,'#c8d0d5',gray);
+    for(let i=0;i<4;i++)el('ellipse',{cx:1064,cy:382,rx:8,ry:15,fill:gray,transform:`rotate(${i*90} 1064 397)`},p);
+    rect(p,1031,235,53,33,'#f6f9fa',gray,8);
+    const door=rect(p,432,493,432,43,'#b1bbc1',gray,8);
+    dot(p,473,544,10,green);dot(p,823,544,10,green);
+    const left=[['도파관','도파관이라는',orange,876,333],['회전판 모터','회전판 모터가',orange,575,417],['문 스위치 2개','문 스위치가',green,473,544]];
+    const right=[['버튼','버튼으로',green,1059,249],['제어 기판','제어 기판이',gray,978,246],
+        ['마그네트론','마그네트론을 켜요',orange,990,333],['고전압 장치','고전압 장치와',orange,969,440],['냉각 팬','냉각 팬이',orange,1064,397]];
+    for(const [isRight,items] of [[false,left],[true,right]]){
+        items.forEach(([label,cue,color,tx,ty],i)=>{
+            const x=isRight?1300:217,y=218+i*(isRight?77:137);
+            const g=group(p),inner=isRight?1170:350,bend=isRight?1138:381;
+            path(g,`M${inner} ${y}H${bend}V${ty}H${tx}`,color,3);
+            tag(g,x,y,260,label,color,29);
+            fade(g,cue);
+        });
+    }
+    fade(wave(p,928,335,696,335,{cycles:4,amp:8}),'도파관이라는');
+    flash(dot(p,473,544,20,'none',green),'문이 열리는 순간');
+    flash(dot(p,823,544,20,'none',green),'문이 열리는 순간');
+    motion('문이 열리는 순간',.5,u=>{
+        door.setAttribute('transform',`rotate(${-8*u} 432 500)`);
+        mag.setAttribute('opacity',1-.73*u);
+    });
+    fade(tag(p,760,670,840,'문이 열렸나? → 예 → 바로 끄기',green,39),'스위치가 하나라도');
+});
+SCENES.L16=scene('출력을 낮추면 켰다 껐다 해요',o=>{
+    const {p,fade,motion}=o;
+    const pulse=panel(p,87,164,1346,208,'');
+    text(pulse,309,235,'트랜스 방식 50%',39);
+    text(pulse,309,312,'켰다 껐다',34,orange);
+    line(pulse,549,314,1340,314,outline,4);
+    fade(pulse,'트랜스 방식 전자레인지는');
+    const blocks=[];
+    for(let i=0;i<4;i++)blocks.push(rect(pulse,550+i*200,240,94,73,'#f3ccaa',orange,6));
+    motion('켰다 껐다를',2.4,u=>blocks.forEach((n,i)=>n.setAttribute('opacity',Math.min(1,Math.max(0,u*6-i*1.5)))));
+    const low=panel(p,87,397,1346,208,'');
+    text(low,309,469,'인버터 방식 50%',39);
+    text(low,309,546,'세기 줄이기',34,orange);
+    line(low,549,546,1340,546,outline,4);
+    const bar=rect(low,550,513,0,33,'#f3ccaa',orange,4);
+    motion('인버터 방식은',1.2,u=>bar.setAttribute('width',785*u));
+    fade(low,'인버터 방식은');
+    text(p,946,663,'시간 →',38,gray);
+});
+SCENES.L17=scene('인덕션과 그릇 규칙이 거꾸로예요',o=>{
+    const {p,fade,flash}=o;
+    const headings=['비교','인덕션','전자레인지'];
+    const cols=[235,686,1216];
+    const rows=[
+        ['열이 생기는 곳','냄비 바닥','음식 속 겉 1cm 남짓'],
+        ['무엇으로','자기장 → 소용돌이 전류','전자파 → 물 분자 흔들기'],
+        ['금속 그릇','바닥에 자석이 붙어야 해요','안 돼요'],
+        ['유리·도자기 그릇','안 돼요','돼요']];
+    rect(p,70,139,1380,480,'#f8fbfa',outline,19);
+    headings.forEach((name,i)=>text(p,cols[i],203,name,40,i?teal:gray));
+    const content=[group(p),group(p),group(p)];
+    rows.forEach(([cat,a,b],i)=>{
+        const y=282+i*100;
+        line(p,90,y-48,1427,y-48,outline,3);
+        text(p,cols[0],y,cat,34,gray);
+        text(i===3?content[2]:content[0],cols[1],y,a,35,i===3?red:ink);
+        text(i===3?content[2]:content[1],cols[2],y,b,35,i===2?red:i===3?green:ink);
+    });
+    fade(content[0],'인덕션은');fade(content[1],'전자레인지는');fade(content[2],'유리 그릇은');
+    flash(rect(p,82,431,1358,178,'none',teal,16),'거꾸로예요');
+    fade(tag(p,760,672,590,'그릇 규칙은 거꾸로',teal,38),'거꾸로예요');
+});
+SCENES.L18=scene('전자레인지를 움직이는 세 원리',o=>{
+    const {p,fade}=o;
+    ['마그네트론 → 2.45GHz 전자파','물 분자를 흔들어 열','금속이 튕겨 가둬요'].forEach((label,i)=>{
+        const y=160+i*115,a=panel(p,165,y-23,1190,91,'');
+        badge(a,286,y+22,i+1);
+        text(a,405,y+37,label,43,colors[i],'start');
+        fade(a,['원리 일','원리 이','원리 삼'][i]);
+    });
+    text(p,760,515,'그릇은 유리·도자기·종이, 금속은 안 돼요',34,gray);
+    fade(tag(p,521,601,386,'초콜릿 실험',teal,36),'초콜릿으로');
+    fade(tag(p,1003,601,386,'셀프 퀴즈',green,36),'셀프 퀴즈는');
+    fade(text(p,760,682,'설명란 블로그 글',38,teal),'설명란의 블로그');
+});
+})();
