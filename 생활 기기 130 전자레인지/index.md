@@ -31,75 +31,55 @@ summary: "전자레인지는 1초에 24억 5천만 번 방향이 바뀌는 전�
 
 ## 2. 예시로 먼저 감 잡기
 
-전자레인지에는 처음 만들어질 때부터 신기한 이야기가 따라다녀요.
+전자레인지를 쓰다 보면 한 번쯤 겪는 일 세 가지를 먼저 풀어 볼게요.
 
-세 가지만 먼저 풀어 볼게요.
+![전자레인지에서 한 번쯤 겪는 일 세 가지](m2_puzzles.png)
 
-![전자레인지의 수수께끼 세 가지](m2_puzzles.png)
+### 2-1. 포크를 넣고 돌렸더니 불꽃이 튀어요
 
-### 2-1. 주머니 속 초콜릿이 녹았어요
+남은 반찬을 데우려고 접시에 포크를 꽂아 둔 채 전자레인지를 돌렸어요.
 
-1945년, 미국 회사 레이시언에서 레이더 부품을 만들던 퍼시 스펜서가 켜져 있는 레이더 장치 앞에 서 있었어요.
+보통이라면 포크도 반찬과 함께 따뜻해지고 끝날 것 같아요.
 
-그러다 주머니에 넣어 둔 초콜릿 바가 녹아 있는 걸 알아챘어요([APS News: First Patent for the Microwave](https://www.aps.org/apsnews/2015/10/first-patent-for-microwave)).
+그런데 몇 초 만에 포크 끝에서 「탁탁」 소리와 함께 파란 불꽃이 튀어요. 은박 테두리가 있는 도시락 용기나 금테 두른 그릇도 마찬가지예요([LG전자: 데우기 중에 스파크가 튀어요](https://www.lge.co.kr/support/solutions-1410826670193), [삼성전자서비스: 작동 중 내부에서 스파크가 발생합니다](https://www.samsungsvc.co.kr/solution/41149)).
 
-난로 곁도 아니었고 장치가 뜨겁게 달아오른 것도 아니었어요.
-
-보통이라면 그냥 덥다고 넘겼을 일이에요.
-
-스펜서는 장치 옆에 팝콘 옥수수를 놓아 봤고 옥수수가 톡톡 튀었어요(같은 출처).
-
-다음에는 달걀을 놓았더니 달걀이 터져 버렸어요([Wikipedia: Microwave oven](https://en.wikipedia.org/wiki/Microwave_oven)).
-
-무엇이 초콜릿을 녹였을까요?
+유리 그릇이나 도자기는 괜찮은데 금속만 왜 그럴까요?
 
 <details>
 <summary>정답 보기</summary>
 
-레이더 장치 안의 마그네트론이 내보낸 전자파예요.
+금속은 전자파를 튕겨 내요.
 
-전자파가 초콜릿과 옥수수, 달걀 속 분자를 흔들어 열을 냈어요.
+포크 끝처럼 뾰족하고 얇은 금속에는 전자파의 힘이 한곳에 몰려서 공기 사이로 불꽃이 튀어요([식품의약품안전청: 전자레인지용 용기·포장(정책브리핑)](https://www.korea.kr/news/healthView.do?newsId=148752702)).
 
-레이시언은 1945년 10월 8일 전자파로 음식을 익히는 방법을 특허로 냈고 1947년 첫 전자레인지 「레이더레인지」를 팔았어요.
+유리와 도자기는 전자파가 그대로 지나가서 아무 일도 없어요.
 
-높이가 약 1.8m, 무게가 약 340kg이었어요(같은 출처).
-
-마그네트론은 5-1, 분자를 흔드는 원리는 5-2에서 풀어요.
+전자레인지 벽이 금속인 이유도 같아요. 5-3과 6장에서 자세히 풀어요.
 
 </details>
 
-### 2-2. 초콜릿으로 빛의 빠르기를 재요
+### 2-2. 전자레인지를 돌리면 와이파이가 느려져요
 
-집에서 해 볼 수 있는 실험이 있어요.
+거실에서 휴대폰으로 영상을 보는데 누가 부엌 전자레인지로 밥을 데우기 시작해요.
 
-전자레인지 회전판을 빼고 판판한 접시 위에 큰 판 초콜릿을 올려 몇 초만 돌려요.
+보통이라면 부엌 기계가 휴대폰 인터넷과 무슨 상관이 있나 싶어요.
 
-보통이라면 초콜릿이 전체적으로 조금씩 말랑해질 것 같아요.
+그런데 전자레인지가 도는 동안만 영상이 자꾸 멈추고 다 데워지면 다시 잘 나오는 집이 있어요.
 
-그런데 꺼내 보면 몇 군데만 콕콕 녹아 있고 녹은 자리 사이가 대략 6cm예요([Open University: Measure the speed of light with your microwave](https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave)).
-
-이 6cm와 전자레인지 뒷면에 적힌 숫자 하나로 빛의 빠르기를 셈할 수 있어요.
-
-어떻게 가능할까요?
+전자레인지 근처에 공유기가 있으면 더 그래요([Wikipedia: Microwave oven](https://en.wikipedia.org/wiki/Microwave_oven)).
 
 <details>
 <summary>정답 보기</summary>
 
-전자레인지 안에는 전자파가 벽에 튕겨 겹치면서 센 곳과 약한 곳이 줄지어 생겨요.
+전자레인지가 음식을 데우는 전자파와 와이파이 전파가 같은 무리예요.
 
-녹은 자리 사이는 전자파 한 물결의 절반이에요.
+전자레인지는 1초에 24억 5천만 번(2.45GHz) 출렁이는 전자파를 쓰고 와이파이와 블루투스도 같은 2.4GHz 대역을 써요.
 
-전자레인지 뒷면의 「2450MHz」는 1초에 24억 5천만 번 출렁인다는 뜻이에요.
+전자레인지의 금속 벽과 문 그물이 전자파를 거의 다 가두지만, 아주 조금 새어 나온 전자파가 와이파이 신호에 끼어들 수 있어요(같은 출처).
 
-물결 하나 길이 × 1초에 출렁이는 횟수 = 빠르기라서, 0.12m × 2,450,000,000 ≈ 약 3억 m/s가 나와요.
+LG전자는 켰다 껐다 하며 출력을 맞추는 트랜스 방식이 인버터 방식보다 무선 신호 간섭이 적다고 안내해요([LG전자: 전자레인지 MW23ED](https://www.lge.co.kr/microwaves-and-ovens/mw23ed)).
 
-빛의 빠르기와 같아요. 전자파도 빛의 한 종류이기 때문이에요.
-
-자세한 셈은 5-3에서 해요.
-
-초콜릿 대신 마시멜로로도 해요([University of Arizona Optics: Measure the Speed of Light with a Microwave](https://wp.optics.arizona.edu/oscoutreach/measure-the-speed-of-light-with-a-microwave)).
-
-초콜릿 하나만 넣고 짧게 돌리세요. 아무것도 넣지 않고 돌리면 전자레인지가 상할 수 있어요(5-3).
+2.45GHz 전자파를 만드는 법은 5-1, 가두는 법은 5-3에서 풀어요.
 
 </details>
 
@@ -128,11 +108,11 @@ summary: "전자레인지는 1초에 24억 5천만 번 방향이 바뀌는 전�
 
 ### 2-4. 세 가지에서 찾은 규칙
 
-| 수수께끼 | 일어나는 일 | 알 수 있는 것 |
+| 겪는 일 | 일어나는 일 | 알 수 있는 것 |
 | --- | --- | --- |
-| 녹은 초콜릿 | 뜨겁지 않은 장치 앞에서 녹아요 | 보이지 않는 전자파가 음식에 열을 만들어요 |
-| 초콜릿 녹은 자리 | 6cm쯤마다 콕콕 녹아요 | 전자파는 벽에 튕겨 센 곳과 약한 곳을 만들어요 |
-| 얼린 밥 | 가장자리만 뜨거워요 | 물이 있어야 잘 데워지고 겉부터 데워져요 |
+| 포크에서 불꽃 | 금속 끝에서만 불꽃이 튀어요 | 금속은 전자파를 튕기고 뾰족한 끝에 힘이 몰려요 |
+| 와이파이가 느려짐 | 전자레인지가 도는 동안만 끊겨요 | 전자레인지는 와이파이와 같은 2.4GHz대 전자파를 써요 |
+| 얼린 밥 | 가장자리만 뜨거워요 | 물이 있어야 잘 데워지고, 겉부터 데워져요 |
 
 세 가지를 합치면 이렇게 돼요.
 
@@ -266,6 +246,8 @@ summary: "전자레인지는 1초에 24억 5천만 번 방향이 바뀌는 전�
 
 그래서 빛은 구멍을 지나가 안이 보이고 전자파는 갇혀요.
 
+다만 하나도 빠짐없이 막지는 못해요. 아주 조금 새어 나온 전자파가 2-2처럼 같은 대역의 와이파이에 끼어들 수 있어요([Wikipedia: Microwave oven](https://en.wikipedia.org/wiki/Microwave_oven)).
+
 ![튕긴 전자파가 겹쳐 센 곳이 6.1cm마다](s5_standing.png)
 
 갇힌 전자파는 벽에 튕겨 오가며 서로 겹쳐요.
@@ -274,7 +256,9 @@ summary: "전자레인지는 1초에 24억 5천만 번 방향이 바뀌는 전�
 
 1887년 헤르츠도 전자파를 아연판에 튕겨 이렇게 센 곳과 약한 곳이 줄지어 생기는 것을 봤어요([Wikipedia: Heinrich Hertz](https://en.wikipedia.org/wiki/Heinrich_Hertz)).
 
-이걸로 2-2의 초콜릿 실험을 셈해 볼게요.
+집에서 확인해 볼 수도 있어요. 회전판을 빼고 판판한 접시에 큰 판 초콜릿을 올려 몇 초만 돌리면, 전체가 고루 말랑해지지 않고 센 곳만 콕콕 녹아요. 녹은 자리 사이는 대략 6cm예요([Open University: Measure the speed of light with your microwave](https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave)). 초콜릿 하나만 넣고 짧게 돌려요.
+
+이 6cm로 빛의 빠르기를 셈해 볼게요.
 
 $$
 \text{빠르기} = \text{한 물결 길이} \times \text{1초에 출렁이는 횟수}
@@ -310,7 +294,7 @@ $$
 
 금속은 전자파를 튕겨 내서 그 안의 음식이 잘 데워지지 않아요.
 
-게다가 포크 끝이나 금테처럼 뾰족하고 얇은 금속에는 전자파의 힘이 몰려 불꽃이 튀어요.
+게다가 포크 끝이나 금테처럼 뾰족하고 얇은 금속에는 전자파의 힘이 몰려 불꽃이 튀어요. 2-1의 불꽃이 이거예요.
 
 | 그릇 재질 | 전자레인지 | 이유 |
 | --- | --- | --- |
@@ -410,19 +394,6 @@ $$
 
 </details>
 
-### 9-4. 전자레인지를 돌리면 와이파이가 느려지는 집이 있어요
-
-<details>
-<summary>정답 보기</summary>
-
-전자레인지는 아주 적은 양의 전자파가 새어 나올 수 있어요.
-
-이 전자파가 같은 2.4GHz 대역을 쓰는 와이파이와 블루투스에 끼어들 수 있어요. 가까울수록 더 그래요([Wikipedia: Microwave oven](https://en.wikipedia.org/wiki/Microwave_oven)).
-
-LG전자는 켰다 껐다 하는 트랜스 방식이 인버터 방식보다 무선 신호 간섭이 적다고 안내해요([LG전자: 전자레인지 MW23ED](https://www.lge.co.kr/microwaves-and-ovens/mw23ed)).
-
-</details>
-
 ## 10. 한 장 요약
 
 > 전자레인지: 음식 속 물을 흔들어 데우는 기계
@@ -477,7 +448,6 @@ LG전자는 켰다 껐다 하는 트랜스 방식이 인버터 방식보다 무�
 - [APS News: First Patent for the Microwave](https://www.aps.org/apsnews/2015/10/first-patent-for-microwave)
 - [FDA: Microwave Oven Radiation](https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation)
 - [Open University: Measure the speed of light with your microwave](https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave)
-- [University of Arizona Optics: Measure the Speed of Light with a Microwave](https://wp.optics.arizona.edu/oscoutreach/measure-the-speed-of-light-with-a-microwave)
 - [Chem 13 News: Letter to the editor (chocolate bar experiment)](https://uwaterloo.ca/centre-advanced-science-education/news/letter-editor-evaluate-and-validate-procedures-described)
 - [Whirlpool: What are the parts of a microwave?](https://www.whirlpool.com/blog/kitchen/what-are-the-parts-of-a-microwave.html)
 - [정책브리핑: 식약청 「전자레인지용 용기·포장에 대하여 알아봅시다」](https://www.korea.kr/news/healthView.do?newsId=148752702)
