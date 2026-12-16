@@ -516,17 +516,17 @@ SCENES.L09=scene('곡선의 높이는 확률',o=>{
   important.push([value,at(spoken),next]);
  }
  graphTimes.forEach((t,i)=>{
-  const x=103+i*222,y=646,w=203,cell=group(p);
-  card(cell,x,y,w,85,'#f5fbf8','#c4ded0',14);
-  const active=card(cell,x,y,w,85,soft.t,TEAL,14);
+  const x=103+i*222,y=665,w=203,cell=group(p);
+  card(cell,x,y,w,71,'#f5fbf8','#c4ded0',14);
+  const active=card(cell,x,y,w,71,soft.t,TEAL,14);
   const check=important.find(([value])=>value===t);
   if(check){
    const [,start,end]=check;
    show(active,start,.23);
    if(end!==null)hide(active,end,.17);
   }else active.setAttribute('opacity',0);
-  text(cell,x+w/2,y+35,t+'°C',34,GR);
-  text(cell,x+w/2,y+75,shownProbability[i]+'%',36,TEAL);
+  text(cell,x+w/2,y+33,t+'°C',30,GR);
+  text(cell,x+w/2,y+63,shownProbability[i]+'%',32,TEAL);
  });
  const highlight=rect(gr.verticalTitle,-45,-24,90,48,'none',TEAL,12,3);
  flash(o,highlight,'판매 개수가 아니에요',1.4);
@@ -556,7 +556,7 @@ SCENES.L10=scene('바닥·오르막·천장',o=>{
  show(raw,'그 사이에 있어요');
  const cg=curve(gr,{key:true}).node;
  drawIn(o,cg,'부드럽게 이으면',1.58);
- show(box(p,317,644,602,71,'세 구간을 부드럽게 이어요',G,soft.g,41),'부드럽게 이으면');
+ show(box(p,317,666,602,59,'세 구간을 부드럽게 이어요',G,soft.g,41),'부드럽게 이으면');
 },2);
 SCENES.L11=scene('스위치와 밝기 조절 다이얼',o=>{
  const {p,show,step,at}=o;
@@ -598,8 +598,8 @@ SCENES.L11=scene('스위치와 밝기 조절 다이얼',o=>{
 });
 SCENES.L12=scene('직선으로 그으면 안 될까요?',o=>{
  const {p,long,show,at}=o;
- const geometry=long?longPlot:{x:129,y:232,w:615,h:230};
- const gr=graph(p,geometry,{yt:[0,50,100],yLabels:{0:'0',50:'0.5',100:'1'},yTitle:false,font:34,xTitlePosition:.72});
+ const geometry=long?longPlot:{x:156,y:232,w:588,h:230};
+ const gr=graph(p,geometry,{yt:[0,50,100],yLabels:{0:'0',50:'0.5',100:'1'},yTitle:'출력값',yTitleGap:long?139:118,font:34,xTitlePosition:long?.72:.82});
  if(long){
   rect(gr.base,gr.x,154,gr.w,gr.y-154,soft.r);
   rect(gr.base,gr.x,gr.Y(0),gr.w,146,soft.r);
@@ -667,15 +667,15 @@ SCENES.L13=scene('곡선의 두 손잡이',o=>{
   if(i===0){
    curve(gr,{center:26,color:'#8daada',width:4,dash:'8 7'});
    curve(gr,{center:28,color:O,width:4,dash:'8 7'});
-   text(a,x+541,354,'26°C',35,B);
-   text(a,x+541,405,'27°C',35,G);
-   text(a,x+541,456,'28°C',35,O);
+   text(a,x+568,335,'26°C',35,B);
+   text(a,x+568,379,'27°C',35,G);
+   text(a,x+568,423,'28°C',35,O);
   }else{
    curve(gr,{steep:.35,color:'#94afd7',width:4,dash:'8 7'});
    curve(gr,{steep:3,color:O,width:4,dash:'8 7'});
-   text(a,x+550,354,'완만',34,B);
-   text(a,x+550,405,'보통',34,G);
-   text(a,x+550,456,'가파름',34,O);
+   text(a,x+569,335,'완만',34,B);
+   text(a,x+569,379,'보통',34,G);
+   text(a,x+569,423,'가파름',34,O);
   }
   text(a,x+334,548,i===0?'곡선이 왼쪽 · 오른쪽으로 움직여요':'오르막이 짧아지거나 길어져요',37,G);
  });
@@ -704,7 +704,8 @@ SCENES.L13=scene('곡선의 두 손잡이',o=>{
 },2);
 SCENES.L14=scene('기준을 옮기면 판단이 바뀌어요',o=>{
  const {p,long,at,show,animate}=o;
- const gr=graph(p,long?longPlot:{...shortPlot,h:225});
+ if(!long)p.querySelector('[data-concept]').setAttribute('transform','translate(625 0)');
+ const gr=graph(p,long?longPlot:{x:198,y:164,w:541,h:292},long?{}:{tickGap:47});
  const shade=rect(gr.base,gr.X(27),gr.y,gr.X(34)-gr.X(27),gr.h,soft.o);
  shade.setAttribute('data-yes-area','');
  curve(gr,{key:true});
@@ -836,7 +837,7 @@ SCENES.L17=scene('88%는 틀림없다는 뜻이 아니에요',o=>{
 SCENES.L18=scene('오르막이 한 곳뿐이에요',o=>{
  const {p,show,at}=o;
  const gr=graph(p,{x:218,y:261,w:902,h:304},{lo:-5,hi:37,xt:[0,5,10,15,20,25,30,35],yt:[0,100],
-  outcome:true,yLabels:{0:'아니오',100:'예'},yTitle:'산책하기 좋은 날'});
+  outcome:true,yLabels:{0:'아니오',100:'예'},yTitle:'산책하기 좋은 날',tickGap:79});
  const example=[[-2,0],[3,0],[8,0],[12,100],[15,100],[18,100],[21,100],[24,100],[29,0],[32,0],[35,0]];
  const samples=dots(gr,{order:example,r:13});
  samples.filter(d=>d.y===0).forEach((d,i)=>show(d.a,at('너무 추워도 너무 더워도')+.09*i));
@@ -928,15 +929,15 @@ SCENES.S2E=scene('이 곡선을 어떻게 맞춰 그릴까요?',o=>{
 });
 SCENES.S3A=scene('곡선에서 확률을 읽어요',o=>{
  const {p,at,show}=o;
- const gr=graph(p,{...shortPlot,h:234});
+ const gr=graph(p,{x:198,y:173,w:541,h:292},{tickGap:47});
  const cg=curve(gr,{key:true,width:7});
  drawIn(o,cg.node,'곡선이 있어요',.65);
  const a=at('오십 퍼센트'),b=at('팔십팔 퍼센트예요');
  pointer(o,gr,27,50,a-.12,a+.23,{small:true,label:false});
  pointer(o,gr,29,88,b-.12,b+.23,{small:true,label:false});
- show(box(p,49,566,324,64,'27°C · 50%',TEAL,soft.t,40),a);
- show(box(p,448,566,324,64,'29°C · 88%',TEAL,soft.t,40),b);
- show(box(p,282,108,260,63,'기준 ?%',R,soft.r,41),'판단해야');
+ show(box(p,49,576,324,53,'27°C · 50%',TEAL,soft.t,40),a);
+ show(box(p,448,576,324,53,'29°C · 88%',TEAL,soft.t,40),b);
+ show(box(p,282,106,260,47,'기준 ?%',R,soft.r,41),'판단해야');
 });
 SCENES.S3E=scene('확률 곡선은 어떻게 그릴까요?',o=>{
  const {p,show,hide}=o;
