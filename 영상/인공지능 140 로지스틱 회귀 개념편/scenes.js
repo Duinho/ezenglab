@@ -516,17 +516,17 @@ SCENES.L09=scene('곡선의 높이는 확률',o=>{
   important.push([value,at(spoken),next]);
  }
  graphTimes.forEach((t,i)=>{
-  const x=103+i*222,y=665,w=203,cell=group(p);
-  card(cell,x,y,w,71,'#f5fbf8','#c4ded0',14);
-  const active=card(cell,x,y,w,71,soft.t,TEAL,14);
+  const x=103+i*222,y=657,w=203,h=80,cell=group(p);
+  card(cell,x,y,w,h,'#f5fbf8','#c4ded0',14);
+  const active=card(cell,x,y,w,h,soft.t,TEAL,14);
   const check=important.find(([value])=>value===t);
   if(check){
    const [,start,end]=check;
    show(active,start,.23);
    if(end!==null)hide(active,end,.17);
   }else active.setAttribute('opacity',0);
-  text(cell,x+w/2,y+33,t+'°C',30,GR);
-  text(cell,x+w/2,y+63,shownProbability[i]+'%',32,TEAL);
+  text(cell,x+w/2,y+32,t+'°C',30,GR);
+  text(cell,x+w/2,y+72,shownProbability[i]+'%',32,TEAL);
  });
  const highlight=rect(gr.verticalTitle,-45,-24,90,48,'none',TEAL,12,3);
  flash(o,highlight,'판매 개수가 아니에요',1.4);
