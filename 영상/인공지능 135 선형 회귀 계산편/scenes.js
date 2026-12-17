@@ -444,7 +444,7 @@ SCENES.L11=scene('평균점 찍기',o=>{
  show(label(p,xText,c.long?247:198,'(55 + 55 + 76 + 79 + 95) ÷ 5',c.long?43:37,C.o),'판매량을');
  show(label(p,xText,c.long?301:242,'= 360 ÷ 5 = 72   ·   ȳ',40,C.o),'칠십이예요');
  show(means(a,true,false),'이십오예요');show(means(a,false,true),'칠십이예요');
- show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?563:204,c.long?707:608,c.long?424:412,c.long?30:44,'평균점 (25, 72)',C.p,light.p,c.long?26:38),'평균점 이십오');
+ show(star(a.plot,a.X(25),a.Y(72),22),'별을 찍어요');show(message(p,c.long?990:204,c.long?685:608,c.long?424:412,c.long?30:44,'평균점 (25, 72)',C.p,light.p,c.long?26:38),'평균점 이십오');
  const ln=fit(a,3.1);const st=at('반드시 이 점을');animate(t=>{trace(ln,a,t,st);if(t>st+1)ln.setAttribute('opacity',1-.65*E.prog(t,st+1,.65));});
 },3,'',{height:668});
 function sharedDelta(o){
