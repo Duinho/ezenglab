@@ -427,9 +427,13 @@ SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
  const marker=dot(b.plot,b.X(4),b.Y(84),13,C.r);
  const v1=label(o.p,420,o.c.long?717:665,'기울기 4.00',o.c.long?38:44,C.g),v2=label(o.p,1175,o.c.long?717:665,'오차 제곱합 84',o.c.long?38:44,C.r);
  const t3=o.at('기울기 삼이면'),t5=o.at('기울기 오여도'),t4=o.at('기울기 사일 때'),shift=o.at('위아래로 옮기면'),back=o.at('그래서 위아래');
+ const shiftDuration=.65;
  o.animate(t=>{
   const m=4-E.ease(E.prog(t,t3,.85))+2*E.ease(E.prog(t,t5,1.05))-E.ease(E.prog(t,t4,.86));
-  const d=8*(E.ease(E.prog(t,shift,.65))-E.ease(E.prog(t,back,.65)));
+  const d=8*(E.ease(E.prog(t,shift,shiftDuration))-E.ease(E.prog(t,back,shiftDuration)));
+  const scoreVisibility=o.c.long&&t>=shift&&t<back+shiftDuration?'hidden':'visible';
+  marker.setAttribute('visibility',scoreVisibility);
+  v2.setAttribute('visibility',scoreVisibility);
   refit(ln,a,m,72-25*m+d);
   errs.forEach((n,i)=>n.setAttribute('y2',a.Y(72+m*(data[i][0]-25)+d)));
   const ss=84+68*(m-4)**2;marker.setAttribute('cx',b.X(m));marker.setAttribute('cy',b.Y(ss));
