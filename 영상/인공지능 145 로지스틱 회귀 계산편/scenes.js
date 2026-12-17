@@ -312,7 +312,7 @@ SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
  o.show(reference(g,2,sig(2),'88%',TEAL,true),'영 점 팔팔',.79);
 },2,true,680,106,true);
 SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
- const g=probabilityGraph(o,false,[174,154,507,290],0);
+ const g=probabilityGraph(o,false,[174,154,507,290],0,{axisTitleX:802});
  const x=o.long?826:84,y=o.long?245:503,w=o.long?580:652;
  probFormula(o.p,o.long?x+w/2:420,o.long?y-37:148,o.long?36:27);
  panelRows(o,x,y,w,[
@@ -530,9 +530,9 @@ SCENES.L15=frame('계산의 세 가지를 한 장으로',o=>{
  o.show(textCard(o.p,782,618,510,55,'셀프 퀴즈 · 설명란 블로그 글',TEAL,'#dff1f4',31),'블로그 글에',.79);
 });
 SCENES.S1A=frame('29°C에서 왜 88%일까요?',o=>{
- const g=probabilityGraph(o,true);days(g);
+ const g=probabilityGraph(o,true,[174,145,507,290],13,{axisLift:-15});days(g);
  o.show(reference(g,29,sig(29,27),'88%',TEAL,true),'팔십팔 퍼센트예요',.28);
- o.show(textCard(o.p,96,488,627,80,'29°C  →  점수 2  →  88%?',BLUE,PALE_BLUE,38),'점수로 바꿔서',.54);
+ o.show(textCard(o.p,96,526,627,80,'29°C  →  점수 2  →  88%?',BLUE,PALE_BLUE,38),'점수로 바꿔서',.54);
 });
 SCENES.S1E=frame('90%가 되는 기온은 몇 도일까요?',o=>{
  const g=probabilityGraph(o,true,[174,145,507,290],13,{axisLift:-10});days(g);
@@ -546,15 +546,15 @@ SCENES.S2A=frame('점수가 커지면 100%를 넘을까요?',o=>{
  o.show(textCard(o.p,131,471,558,89,'100% 넘을 수 있을까?',GREEN,PALE_GREEN,40),'백 퍼센트를',.68);
 });
 function scoreQuestion(o,cue){
- const g=axes(o.p,166,155,506,290,{axisLift:15,measurePlot:true});days(g);curve(g,t=>sig(t,27));
+ const g=axes(o.p,166,155,506,290,{axisLift:-15,measurePlot:true});days(g);curve(g,t=>sig(t,27));
  o.show(curve(g,t=>sig(t,31),GRAY),cue,.49);
- o.show(textCard(o.p,261,493,301,81,'채점표  ?',RED,PALE_RED,38),cue,.49);
+ o.show(textCard(o.p,261,528,301,81,'채점표  ?',RED,PALE_RED,38),cue,.49);
 }
 SCENES.S2E=frame('곡선은 어떻게 고를까요?',o=>scoreQuestion(o,'무엇으로 채점해서'));
 SCENES.S3A=frame('확률에서 기온을 거꾸로 구해요',o=>{
- const g=probabilityGraph(o,true);days(g);
- o.show(textCard(o.p,134,474,550,60,'점수 = 기온 - 27',BLUE,PALE_BLUE,35),'기온 빼기',.43);
- o.show(textCard(o.p,134,553,550,57,'확률 → 기온',TEAL,'#dff1f4',33),'확률에서 기온을',.66);
+ const g=probabilityGraph(o,true,[174,145,507,290],13,{axisLift:-15});days(g);
+ o.show(textCard(o.p,134,525,550,60,'점수 = 기온 - 27',BLUE,PALE_BLUE,35),'기온 빼기',.43);
+ o.show(textCard(o.p,134,604,550,57,'확률 → 기온',TEAL,'#dff1f4',33),'확률에서 기온을',.66);
 });
 SCENES.S3E=frame('곡선은 무엇으로 채점할까요?',o=>scoreQuestion(o,'어떻게 채점할까요'));
 for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D'])SCENES[id]={init(){},frame(){}};
