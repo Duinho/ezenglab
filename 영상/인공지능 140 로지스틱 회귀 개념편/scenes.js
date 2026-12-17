@@ -397,7 +397,7 @@ SCENES.L05=scene('우산을 챙길까요?',o=>{
 },0,678);
 SCENES.L06=scene('열이틀 동안의 기록',o=>{
  const {p,show,hide,at,animate}=o;
- const gr=graph(p,longPlot,{outcome:true,yt:[0,100],yLabels:{0:'아니오',100:'예'},yTitle:'80개 넘음'});
+ const gr=graph(p,{...longPlot,y:longPlot.y-14},{outcome:true,yt:[0,100],yLabels:{0:'아니오',100:'예'},yTitle:'80개 넘음'});
  const pts=dots(gr);
  pts.forEach(({a},i)=>show(a,at('적었어요')+.20*i,.19));
  const band=rect(gr.base,gr.X(26)-11,gr.y,gr.X(28)-gr.X(26)+22,gr.h,'#f0e9db','none',0);
@@ -460,7 +460,7 @@ SCENES.L08=scene('세 개념으로 예/아니오를 정하는 네 컷',o=>{
   text(a,x+45,y+51,String(i+1),34,'#fff');
   text(a,x+88,y+52,title,38,col,800,'start');
   if(number)pill(a,x+w-155,y+16,number);
-  const gr=graph(a,{x:x+63,y:y+94,w:470,h:117},{labels:false});
+  const gr=graph(a,{x:x+132,y:y+92,w:420,h:108},{labels:false});
   if(i===1)drawIn(o,curve(gr,{width:6,key:true}).node,cue,1.25);
   if(i>=2)curve(gr,{width:6,key:true});
   if(i<2)dots(gr,{r:8});
@@ -469,15 +469,19 @@ SCENES.L08=scene('세 개념으로 예/아니오를 정하는 네 컷',o=>{
    if(i===3)line(gr.plot,gr.x,gr.Y(50),gr.x+gr.w,gr.Y(50),R,4,'8 6');
    pr.setAttribute('data-cut',String(i+1));
   }
-  if(i===1||i===2){
-   const axis=group(gr.marks,'translate('+(gr.x-25)+' '+(gr.y+gr.h/2)+') rotate(-90)');
-   text(axis,0,9,'확률',31,col);
+  if(i===0){
+   text(gr.marks,gr.x-26,gr.Y(100)+10,'예',32,O,800,'end');
+   text(gr.marks,gr.x-26,gr.Y(0)+10,'아니오',32,B,800,'end');
   }else{
-   text(a,x+w-75,y+137,i===0?'예':'기준',35,i===0?O:col);
+   const axis=group(gr.marks,'translate('+(gr.x-65)+' '+(gr.y+gr.h/2)+') rotate(-90)');
+   text(axis,0,9,'확률',32,col);
   }
-  if(i===0)text(a,x+w-75,y+203,'아니오',34,B);
-  if(i===3)text(a,x+w-75,y+203,'50%',36,R);
-  text(a,x+w/2,y+266,note,36,col,800);
+  text(gr.marks,x+215,y+250,'기온',32,K);
+  if(i===3){
+   text(a,x+w-75,y+137,'기준',35,col);
+   text(a,x+w-75,y+203,'50%',36,R);
+  }
+  text(a,x+306,y+250,note,36,col,800,'start');
   show(a,cue,.35);
  });
 });
@@ -485,7 +489,8 @@ SCENES.L08=scene('세 개념으로 예/아니오를 정하는 네 컷',o=>{
 
 SCENES.L09=scene('곡선의 높이는 확률',o=>{
  const {p,at,show,hide,step}=o;
- const gr=graph(p,longPlot);
+ const rise=51;
+ const gr=graph(p,{...longPlot,y:longPlot.y-rise});
  dots(gr);
  curve(gr,{key:true});
  const up=at('위로 올라가다'),across=at('높이를 읽으면');
@@ -497,11 +502,11 @@ SCENES.L09=scene('곡선의 높이는 확률',o=>{
  const focus=group(gr.marks);circle(focus,gr.X(29),gr.Y(0),24,'none',TEAL,5);
  flash(o,focus,'가로축에서');
  const summary=group(p);
- card(summary,1166,256,288,252,soft.t,TEAL);
- text(summary,1310,312,'확률 읽는 순서',39,TEAL);
- text(summary,1310,373,'기온 찾기',38,K);
- text(summary,1310,425,'곡선까지 위로',38,K);
- text(summary,1310,477,'세로축에서 읽기',38,K);
+ card(summary,1166,256-rise,288,252,soft.t,TEAL);
+ text(summary,1310,312-rise,'확률 읽는 순서',39,TEAL);
+ text(summary,1310,373-rise,'기온 찾기',38,K);
+ text(summary,1310,425-rise,'곡선까지 위로',38,K);
+ text(summary,1310,477-rise,'세로축에서 읽기',38,K);
  show(summary,'가로축에서');
  const phases=[
   [29,'팔십팔 퍼센트',start28],
@@ -511,12 +516,12 @@ SCENES.L09=scene('곡선의 높이는 확률',o=>{
  const important=[];
  for(const [value,spoken,next] of phases){
   const pct=shownProbability[graphTimes.indexOf(value)];
-  const boxNode=box(p,1190,538,242,69,value+'°C · '+pct+'%',TEAL,soft.t,37);
+  const boxNode=box(p,1190,538-rise,242,69,value+'°C · '+pct+'%',TEAL,soft.t,37);
   show(boxNode,spoken);if(next!==null)hide(boxNode,next,.21);
   important.push([value,at(spoken),next]);
  }
  graphTimes.forEach((t,i)=>{
-  const x=103+i*222,y=657,w=203,h=80,cell=group(p);
+  const x=103+i*222,y=659-rise,w=203,h=112,cell=group(p);
   card(cell,x,y,w,h,'#f5fbf8','#c4ded0',14);
   const active=card(cell,x,y,w,h,soft.t,TEAL,14);
   const check=important.find(([value])=>value===t);
@@ -525,8 +530,8 @@ SCENES.L09=scene('곡선의 높이는 확률',o=>{
    show(active,start,.23);
    if(end!==null)hide(active,end,.17);
   }else active.setAttribute('opacity',0);
-  text(cell,x+w/2,y+32,t+'°C',30,GR);
-  text(cell,x+w/2,y+72,shownProbability[i]+'%',32,TEAL);
+  text(cell,x+w/2,y+47,t+'°C',30,GR);
+  text(cell,x+w/2,y+87,shownProbability[i]+'%',32,TEAL);
  });
  const highlight=rect(gr.verticalTitle,-45,-24,90,48,'none',TEAL,12,3);
  flash(o,highlight,'판매 개수가 아니에요',1.4);
@@ -659,7 +664,9 @@ SCENES.L13=scene('곡선의 두 손잡이',o=>{
   const dialGroup=group(a);
   const dial=helperDial(dialGroup,x+560,246,40,G);
   dialGroup.dataset.curveDial='';
-  const gr=graph(a,{x:x+164,y:239,w:310,h:169},{xt:[18,27,34],font:32,tickGap:43});
+  const gr=graph(a,{x:x+168,y:239,w:306,h:169},{xt:[18,27,34],font:32,tickGap:43,yTitleGap:129});
+  const midTick=[...gr.marks.querySelectorAll('text[text-anchor="end"]')].find(tick=>tick.textContent==='50%');
+  midTick.setAttribute('x',Number(midTick.getAttribute('x'))+7);
   gr.marks.dataset.probabilityTicks='';
   gr.grids.dataset.probabilityGrid='';
   const c=curve(gr,{width:7,key:true});
