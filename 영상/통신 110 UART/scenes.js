@@ -89,16 +89,13 @@ const SCENES = (() => {
           action(key,u=>node.setAttribute('opacity',u),.22,n,delay);
           return node;
         }
-        function hide(node,key,n=1){
-          action(key,u=>node.setAttribute('opacity',1-u),.28,n);
-        }
         function growing(node,key,seconds=.55){
           const length=node.getTotalLength();
           node.setAttribute('stroke-dasharray',length+' '+length);
           action(key,u=>node.setAttribute('stroke-dashoffset',length*(1-u)),seconds);
           return node;
         }
-        draw({p,s,c,at,action,show,hide,growing});
+        draw({p,s,c,at,action,show,growing});
         this.actions=actions;
       },
       frame(_c,t){this.actions.forEach(action=>action(t));}
@@ -145,12 +142,12 @@ const SCENES = (() => {
     line(g,x,y,x,y-15,color,4);line(g,x,y,x+12,y+6,color,4);
     return g;
   }
-  function mouthLine(p,x,y,receivers,negative=false){
+  function mouthLine(p,x,y,receivers,negative=false,earScale=.9){
     const color=negative?red:blue;
     const mouths=negative?[y-52,y+52]:[y];
     const g=group(p), arrows=group(g), icons=group(g);
     mouths.forEach(my=>art(icons,'lips',x,my,1.52));
-    receivers.forEach(ry=>art(icons,'ear',x+505,ry,.9));
+    receivers.forEach(ry=>art(icons,'ear',x+505,ry,earScale));
     for(const my of mouths) for(const ry of receivers){
       arrow(arrows,x+77,my,x+457,ry,color);
       for(const r of [15,27]){
@@ -183,13 +180,13 @@ const SCENES = (() => {
     const {p,show}=o, diagram=group(p);
     const pins=boardPair(diagram,298,970,383,1.73,'보내는 쪽','받는 쪽');
     wires(o,diagram,pins,'엇갈려',false,'엇갈려');
-    show(tag(p,465,218,338,72,'9600',purple,46,true),'빠르기만');
+    show(tag(p,527,218,214,72,'9600',purple,46,true),'빠르기만');
     show(tag(p,303,631,274,69,'비동기',purple,40),'비동기');
     show(tag(p,674,631,274,69,'직렬',orange,40),'직렬');
     const mon=group(p);
-    rect(mon,1192,265,334,251,'#1d1f22','#83939b',18);
-    text(mon,1359,323,'시리얼 모니터',29,'#d4dfdc');
-    text(mon,1359,442,'A',80,'#9be37a');
+    rect(mon,1210,265,334,251,'#1d1f22','#83939b',18);
+    text(mon,1377,323,'시리얼 모니터',29,'#d4dfdc');
+    text(mon,1377,442,'A',80,'#9be37a');
     show(mon,'시리얼 기능이');
   });
 
@@ -257,17 +254,28 @@ const SCENES = (() => {
   });
 
   scenes.L06=scene('내 입(TX)은 상대 귀(RX)로',1,o=>{
-    const {p,show,hide}=o, pins=boardPair(p,351,1249,402,1.70,'보내는 쪽 A','받는 쪽 B');
+    const {p,at,action,show}=o, pins=boardPair(p,351,1249,402,1.70,'보내는 쪽 A','받는 쪽 B');
     const m=group(p);
     art(m,'lips',445,192,1.35); art(m,'ear',1164,185,.77);
     text(m,588,206,'TX = 입',39,red);text(m,1000,206,'RX = 귀',39,orange);
     show(m,'사람으로');
     show(arrow(p,741,189,865,189,blue),'상대 귀에');
-    wires(o,p,pins,'엇갈려 이어요',false,'지엔디');
+    const correct=group(p);
+    wires(o,correct,pins,'엇갈려 이어요',false,'지엔디');
     const confusion=group(p);
-    art(confusion,'lips',643,634,1.2);art(confusion,'lips',957,634,1.2);
-    tag(confusion,705,593,190,78,'안 들려요',red,35);
-    show(confusion,'이름표대로');hide(confusion,'지엔디');
+    art(confusion,'lips',630,250,.83);
+    art(group(confusion,'translate(1940 0) scale(-1 1)'),'lips',970,250,.83);
+    line(confusion,681,251,919,251,red,5);
+    text(confusion,800,239,'TX─TX',29,red);
+    text(confusion,800,296,'안 들려요',31,red);
+    const atWrong=at('입과 입을 맞댄'), fadeOut=at('지엔디')-.28;
+    action('입과 입을 맞댄',(u,dt)=>{
+      const time=atWrong+dt;
+      const fade=1-E.ease(E.prog(time,fadeOut,.22));
+      const visible=Math.min(u,fade);
+      confusion.setAttribute('opacity',visible);
+      correct.setAttribute('opacity',1-.65*visible);
+    },.22);
     show(tag(p,246,626,1108,85,'GND끼리 함께 이어 같은 0V를 기준으로',green,43),'지엔디');
   });
 
@@ -283,7 +291,7 @@ const SCENES = (() => {
     show(path(p,'M705 229l8 22 24-2-17 17 9 24-24-13-23 11 7-22-16-17 24 2Z',red,'#f3b6c0',3),'부딪히는');
     show(text(p,1172,255,'두 입이 한 귀에',45,red),'두 입이');
     show(text(p,1172,322,'겹쳐서 못 알아들어요',38,red),'알아들을');
-    const many=mouthLine(p,309,573,[497,573,649]);
+    const many=mouthLine(p,309,573,[478,573,668],false,.76);
     show(many.icons,'한 입이 여러');show(many.arrows,'여러 귀에');
     show(text(p,1172,553,'한 입이 여러 귀에',45,green),'한 입이 여러');
     show(text(p,1172,620,'모두 잘 들어요',39,green),'괜찮아요');
@@ -326,7 +334,7 @@ const SCENES = (() => {
 
   function markerRow(o,y,label,{shift=false,cue=0}={}){
     const {p,show}=o;
-    text(p,105,y-65,label,37,shift?red:purple,'start');
+    text(p,105,y-85,label,37,shift?red:purple,'start');
     const x=157,w=124;
     wave(p,x,y,dataFrame,w,56,{greenAt:[0,9],labels:true});
     for(let i=0;i<10;i++){
@@ -348,8 +356,8 @@ const SCENES = (() => {
       const x=429+(k-1.5)*8;
       path(zoom,'M'+x+' 572l5 7-5 7 5 7-5 7 5 7','#a2a7ad','none',3);
     }
-    arrow(zoom,500,684,500,647,purple);
-    text(zoom,500,714,'가장 안정된 곳',39,purple);
+    arrow(zoom,500,652,500,629,purple);
+    text(zoom,500,707,'가장 안정된 곳',39,purple);
     show(zoom,'가장자리는');
     const history=group(p);
     rect(history,951,459,548,274,'#242830','#6d727b',22);
@@ -380,7 +388,7 @@ const SCENES = (() => {
   scenes.L12=scene('전압 약속, TTL과 RS-232',4,o=>{
     const {p,show}=o;
     function chart(x,head,rows,cue){
-      rect(p,x,150,690,408,'#f8faf9',border,21);
+      rect(p,x,150,690,428,'#f8faf9',border,21);
       const g=group(p);
       text(g,x+345,221,head,43,orange);
       rows.forEach(([label,col],i)=>{
@@ -391,8 +399,8 @@ const SCENES = (() => {
     }
     chart(75,'TTL: 보드끼리',[['5V(또는 3.3V) = 1',orange],['0V = 0',blue]],'티티엘 수준을');
     chart(835,'RS-232: 옛 시리얼 포트',[['+3V ~ +15V = 0',blue],['−3V ~ +3V 정하지 않음',gray],['−3V ~ −15V = 1',orange]],'알에스 이삼이를');
-    show(arrow(p,1440,482,1408,482,purple),'거꾸로예요');
-    show(text(p,1180,538,'약 15m',41,orange),'십오 미터까지');
+    show(arrow(p,1440,458,1343,458,purple),'거꾸로예요');
+    show(text(p,1180,561,'거리 약 15m',41,orange),'십오 미터까지');
     const warning=group(p);
     rect(warning,95,610,1410,139,tints[red],red,20);
     text(warning,800,668,'RS-232를 아두이노 TX·RX 핀에 바로 이으면 보드가 망가질 수 있어요',39,red);
@@ -488,9 +496,13 @@ const SCENES = (() => {
       const x=ox+(431+(13-pin)*32)*sx, y=oy+113*sx;
       const halo=dot(p,x,y,22,'none','#fff3b5');
       action(cue,(_u,dt)=>halo.setAttribute('opacity',dt>=0&&dt<1.1?Math.sin(Math.PI*dt/1.1):0),1.1);
-      show(text(p,x+(pin===1?-28:33),y+89,pin===1?'TX':'RX',35,'#fff'),cue);
+      show(text(p,x,y+(pin===1?94:145),pin===1?'TX':'RX',29,'#fff'),cue);
     }
-    show(art(p,'unoLink',ox,oy,sx),'변환 칩이');
+    const links=art(p,'unoLink',ox,oy,sx);
+    const pinLinks=links.querySelectorAll('line[stroke="#ffd23f"]');
+    pinLinks[0].setAttribute('y1',217);
+    pinLinks[1].setAttribute('y1',262);
+    show(links,'변환 칩이');
     show(tag(p,126,709,1063,65,'0번·1번에 다른 부품을 꽂으면 업로드가 방해받을 수 있어요',red,30),'방해받을');
     const checks=group(p);
     rect(checks,1128,161,412,468,tints[green],green,20);
@@ -505,8 +517,24 @@ const SCENES = (() => {
     show(checks,'세 가지만');
   });
 
+  const router={x:49,y:109,scale:1.05};
+  const routerPins=[470,500,530,560].map(x=>router.x+router.scale*x);
+  const routerPinY=router.y+router.scale*450;
+  const routerPinBottom=routerPinY+11*router.scale;
   function routerBoard(p){
-    return art(p,'router',49,109,1.24);
+    const board=art(p,'router',router.x,router.y,router.scale);
+    for(const label of board.querySelectorAll('text')){
+      if(label.textContent==='이름표 없는 구멍 네 개'){
+        label.setAttribute('x',251);
+        label.setAttribute('y',442);
+      }
+      if(label.textContent==='와이파이 공유기 속 기판'){
+        label.setAttribute('x',247);
+        label.setAttribute('y',540);
+        label.setAttribute('font-size',28);
+      }
+    }
+    return board;
   }
   function routerFrame(p){
     const g=group(p);
@@ -524,9 +552,8 @@ const SCENES = (() => {
     ];
   }
   function routerWarning(p){
-    text(p,1537,761,'뜯으면 감전·보증 위험, 따라 하지 마세요',32,gray,'end');
+    text(p,1537,778,'뜯으면 감전·보증 위험, 따라 하지 마세요',32,gray,'end');
   }
-  const routerPins=[470,500,530,560].map(x=>49+1.24*x);
   scenes.L16=scene('끝으로, 이야기 하나',0,o=>{
     const {p,show,action}=o;
     const previous=art(p,'unoBase',-110,141,1.05);
@@ -539,7 +566,7 @@ const SCENES = (() => {
     show(device,'공유기 속에');
     const board=routerBoard(p);
     action('해 볼게요',(u,dt)=>{
-      const s=.30+.94*u, x=672+(49-672)*u, y=264+(109-264)*u;
+      const s=.30+(router.scale-.30)*u, x=672+(router.x-672)*u, y=264+(router.y-264)*u;
       board.setAttribute('transform','translate('+x+' '+y+') scale('+s+')');
       board.setAttribute('opacity',dt<0?0:Math.min(1,u*3));
       for(const label of board.querySelectorAll('text')) label.setAttribute('opacity',s>=1?u:0);
@@ -559,14 +586,13 @@ const SCENES = (() => {
     }
     const terminal=routerFrame(p);
     const link=group(p);
-    growing(line(link,753,667,884,667,blue,7),'선을 대고');
-    growing(path(link,'M884 667V615H949',blue,'none',7),'선을 대고');
-    const adapter=tag(link,799,555,138,58,'USB 변환기',blue,25);
+    growing(path(link,'M'+routerPins[2]+' '+routerPinBottom+'V609H949',blue,'none',7),'선을 대고');
+    const adapter=tag(link,720,578,209,62,'USB 변환기',blue,30);
     show(adapter,'선을 대고');
     routerPins.forEach((x,i)=>{
-      const halo=dot(p,x,667,17,'none','#ffe29b');
+      const halo=dot(p,x,routerPinY,17,'none','#ffe29b');
       action('구멍 네 개가',(_u,dt)=>halo.setAttribute('opacity',dt<i*.04||dt>.8?0:Math.sin(Math.PI*(dt-i*.04)/.8)),.8);
-      const question=text(p,x,712,'?',38,'#fff');
+      const question=text(p,x,544,'?',31,'#fff');
       show(question,'어느 게',i*.12);
     });
     show(terminal,'선을 대고');
@@ -581,36 +607,34 @@ const SCENES = (() => {
 
   scenes.L18=scene('쉬는 선이 TX를 알려 줘요',0,o=>{
     const {p,show,action}=o;
-    const board=routerBoard(p);
-    const pinCaption=[...board.querySelectorAll('text')].find(label=>label.textContent==='이름표 없는 구멍 네 개');
-    pinCaption.setAttribute('x',330);
-    pinCaption.setAttribute('y',501);
+    routerBoard(p);
     routerFrame(p);routerLines(p);
-    show(wave(p,1005,192,'1111',108,32,{grid:false}).g,'높은 전압으로');
+    const waves=group(p);
+    show(wave(waves,1005,192,'1111',108,32,{grid:false}).g,'높은 전압으로');
     const volt=group(p);
-    rect(volt,114,418,239,89,'#f4f9f6','#9fc5ae',11);
-    text(volt,233,477,'전압계',41,green);
-    const valueXs=[173,358,543,728];
+    rect(volt,748,708,151,60,tints[green],green,13);
+    text(volt,823.5,749,'전압계',32,green);
     const readings=['0V','3.3V','3.3V','3.3V'].map((v,i)=>{
-      const x=valueXs[i];
-      rect(volt,x-78,566,156,63,tints[green],green,17);
-      dot(volt,x-47,597,17,i===2?blue:teal);
-      text(volt,x-47,606,String(i+1),26,'#fff');
-      const reading=text(volt,x+22,609,v,36,green);
-      dot(volt,routerPins[i],718,16,i===2?blue:teal);
-      text(volt,routerPins[i],727,String(i+1),26,'#fff');
+      const x=147+i*163, pin=routerPins[i], cell=group(volt);
+      const color=i===2?blue:teal;
+      path(cell,'M'+pin+' '+routerPinBottom+'V684L'+x+' 700',color,'none',3);
+      rect(cell,x-69,700,138,81,tints[color],color,13);
+      dot(cell,x-40,724,14,color);
+      text(cell,x-40,732,String(i+1),24,'#fff');
+      const reading=text(cell,x+19,736,v,33,green);
+      if(i===0) show(tag(cell,x-56,744,112,32,'GND',teal,28,true),'지엔디끼리');
+      if(i===2) show(tag(cell,x-56,744,112,32,'TX',blue,28,true),'티엑스예요');
       return reading;
     });
     show(volt,'삼 점 삼 볼트로');
     action('출렁여요',(_u,dt)=>{
       readings[2].textContent=dt>=0&&dt<1.5&&Math.sin(dt*20)>.3?'2.6V':'3.3V';
     },1.5);
-    const pulse=wave(p,992,235,'10110011',57,25,{grid:false});
+    const pulse=wave(waves,992,235,'10110011',57,25,{grid:false});
     pulse.cells.forEach((c,i)=>show(c,'출렁여요',.11*i));
-    show(tag(p,475,636,136,48,'TX',blue,34),'티엑스예요');
-    show(tag(p,105,636,136,48,'GND',teal,34),'지엔디끼리');
     show(tag(p,972,668,544,62,'115200bps · 8N1 · 3.3V',orange,37,true),'십일만 오천이백');
-    show(tag(p,940,119,595,58,'집 안 전자제품도 UART로 말해요',teal,35),'떠들고 있었던');
+    action('떠들고 있었던',u=>waves.setAttribute('opacity',1-u),.2);
+    show(tag(p,940,164,595,73,'집 안 전자제품도 UART로 말해요',teal,35),'떠들고 있었던',.2);
     routerWarning(p);
   });
 
