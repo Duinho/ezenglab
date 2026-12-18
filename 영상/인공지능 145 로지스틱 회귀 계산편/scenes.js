@@ -553,8 +553,8 @@ function scoreQuestion(o,cue){
 SCENES.S2E=frame('곡선은 어떻게 고를까요?',o=>scoreQuestion(o,'무엇으로 채점해서'));
 SCENES.S3A=frame('확률에서 기온을 거꾸로 구해요',o=>{
  const g=probabilityGraph(o,true,[174,145,507,290],13,{axisLift:-15});days(g);
- o.show(textCard(o.p,134,525,550,60,'점수 = 기온 - 27',BLUE,PALE_BLUE,35),'기온 빼기',.43);
- o.show(textCard(o.p,134,604,550,57,'확률 → 기온',TEAL,'#dff1f4',33),'확률에서 기온을',.66);
+ o.show(textCard(o.p,134,515,550,49,'점수 = 기온 - 27',BLUE,PALE_BLUE,35),'기온 빼기',.43);
+ o.show(textCard(o.p,134,580,550,49,'확률 → 기온',TEAL,'#dff1f4',33),'확률에서 기온을',.66);
 });
 SCENES.S3E=frame('곡선은 무엇으로 채점할까요?',o=>scoreQuestion(o,'어떻게 채점할까요'));
 for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D'])SCENES[id]={init(){},frame(){}};
