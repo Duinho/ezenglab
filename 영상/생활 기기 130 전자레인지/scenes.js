@@ -136,14 +136,20 @@ function rotatePlate(p,x,y){
     return a;
 }
 SCENES.L01=scene('열은 어디서 생길까요?',o=>{
-    const {p,fade,motion,exit}=o;
+    const {p,at,fade,motion}=o;
     const oven=art(p,'oven',765,384,1.58);
+    oven.querySelector('text').textContent='2:00';
     const meal=art(p,'bowl',675,440,1.04);
     const loupe=group(p);dot(loupe,656,357,115,'none',teal);line(loupe,734,435,791,488,teal,10);
-    fade(loupe,'불꽃도 없고');exit(loupe,'김이 날 만큼');
+    const steamAt=at('김이 날 만큼');
+    loupe.setAttribute('opacity',0);
+    motion('불꽃도 없고',.28,(u,time)=>{
+        const leaving=E.ease(E.prog(time,steamAt,.28));
+        loupe.setAttribute('opacity',u*(1-leaving));
+    });
     motion('김이 날 만큼',.7,u=>meal.setAttribute('transform',`translate(${675+85*u} ${440+73*u}) scale(${1.04+.32*u})`));
     fade(art(p,'steam',760,465,1.45),'김이 날 만큼');
-    fade(text(p,1138,355,'?',92,orange),'어디서 생긴');
+    fade(text(p,760,153,'?',55,orange),'어디서 생긴');
     motion('전자레인지를',.42,u=>oven.setAttribute('opacity',1-.64*u));
     fade(tag(p,760,650,525,'전자레인지',teal,45),'전자레인지를');
 });
@@ -186,7 +192,11 @@ SCENES.L04=scene('한 번쯤 겪는 수수께끼 셋',o=>{
             fork(a,mid,377);
             flash(art(a,'spark',mid-55,360),'불꽃이 튀어요');
             fade(tag(a,mid,517,282,'따라 하지 마세요',red,33),'따라 하지는 마세요');
-        }else if(i===1)network(a,mid-19,371,true);
+        }else if(i===1){
+            const devices=network(a,mid+4,371,true);
+            rect(devices,155,-24,27,65,'#d9eaf5',blue,4);
+            line(devices,166,53,171,53,gray,4);
+        }
         else rice(a,mid,376);
         fade(a,cue);
         fade(text(p,mid,677,'?',61,gray),'원리를 알면');
@@ -228,19 +238,24 @@ SCENES.L06=scene('세 원리를 이으면 데워지는 순서가 돼요',o=>{
         badge(a,x+593,y+38,badges[i]);
         if(i===0){
             const items=['콘센트 220V','고전압 장치','마그네트론'];
-            items.forEach((label,k)=>tag(a,x+115+k*225,y+158,192,label,teal,27));
-            arrowTo(a,x+217,y+158,x+234,y+158);
-            arrowTo(a,x+442,y+158,x+459,y+158);
+            items.forEach((label,k)=>tag(a,x+115+k*225,y+158,160,label,teal,27));
+            for(const offset of [0,225]){
+                const start=x+214+offset,end=x+240+offset,center=y+158;
+                line(a,start,center,end,center,teal,5);
+                path(a,`M${end-10} ${center-8}L${end} ${center}L${end-10} ${center+8}`,teal,5);
+            }
             wave(a,x+510,y+225,x+620,y+225,{cycles:3});
         }else if(i===1){
             rect(a,x+151,y+82,388,146,'#edf2f6','#9aa3ab');
             wave(a,x+179,y+107,x+335,y+202,{cycles:3});
             wave(a,x+335,y+202,x+482,y+105,{color:orange,cycles:3});
         }else if(i===2){
-            art(a,'bowl',x+334,y+205,1.42);
-            for(const dx of [-83,-28,28,83])art(a,'molecule',x+334+dx,y+151,.67);
-            art(a,'heat',x+544,y+200,.72);
-            flash(rect(a,x+194,y+147,280,91,'none',teal),'그릇은');
+            art(a,'bowl',x+192,y+185,1.32);
+            for(const [dx,dy] of [[425,124],[552,124],[425,213],[552,213]]){
+                art(a,'molecule',x+dx,y+dy,.72);
+            }
+            art(a,'heat',x+192,y+141,.72);
+            flash(rect(a,x+64,y+145,256,98,'none',teal),'그릇은');
         }else{
             const g=group(a,`translate(${x+337} ${y+163}) scale(.7) translate(${-(x+337)} ${-(y+163)})`);
             rotatePlate(g,x+337,y+163);
@@ -251,6 +266,8 @@ SCENES.L06=scene('세 원리를 이으면 데워지는 순서가 돼요',o=>{
 SCENES.L07=scene('마그네트론은 전자로 부는 피리',o=>{
     const {p,fade,motion,flash}=o;
     art(p,'magnetron',432,381,1.65);
+    path(p,'M286 592V555H390V475L414 398',red,3);
+    path(p,'M558 592H650V416L592 392',teal,3);
     flash(dot(p,432,381,30,'none',orange),'뜨거운 막대에서');
     tag(p,286,621,220,'뜨거운 막대',red,31);
     tag(p,558,621,190,'작은 방',teal,31);
@@ -279,7 +296,7 @@ SCENES.L07=scene('마그네트론은 전자로 부는 피리',o=>{
     text(flute,1077,487,'공기로 불면 소리, 전자로 불면 전자파',32,teal);
     fade(flute,'피리 입구에');
     fade(tag(p,1050, 624,675,'2.45GHz = 1초에 24억 5천만 번',teal,32),'이 점 사오 기가헤르츠');
-});
+},1);
 SCENES.L08=scene('넣은 전기가 다 전자파가 되지는 않아요',o=>{
     const {p,fade,motion}=o;
     const bar=group(p);
@@ -398,9 +415,13 @@ SCENES.L12=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
         const check=i<2?'check':'cross';
         art(a,check,x+623,y+46,.8);
         if(i===3){
-            fork(a,x+152,y+127);
-            flash(art(a,'spark',x+101,y+114,.88),'불꽃이 튀어요');
-            rect(a,x+244,y+106,36,49,'#f6d286');
+            art(a,'bowl',x+130,y+126,.79);
+            el('ellipse',{cx:x+130,cy:y+117,rx:63,ry:11,fill:'none',stroke:'#d5a022','stroke-width':5},a);
+            for(const dy of [-9,0,9])line(a,x+253,y+119+dy,x+286,y+119+dy,gray,5);
+            line(a,x+286,y+108,x+286,y+130,gray,5);
+            line(a,x+288,y+119,x+342,y+119,gray,7);
+            flash(art(a,'spark',x+252,y+110,.68),'불꽃이 튀어요');
+            text(a,x+455,y+187,'따라 하지 마세요',31,red);
         }else if(i===2){
             rect(a,x+223,y+89,22,98,'#9aa3ab');
             wave(a,x+45,y+111,x+205,y+111,{cycles:3});
@@ -409,11 +430,10 @@ SCENES.L12=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
             art(a,'bowl',x+158,y+130,.8);
             wave(a,x+59,y+124,x+248,y+124,{cycles:3,amp:8});
         }
-        text(a,x+455,y+148,label,36,color);
+        text(a,x+(i===3?480:455),y+(i===3?129:148),label,36,color);
         fade(a,cue);
     });
     fade(tag(p,760,675,1060,'금속이 들어간 그릇은 넣지 마세요',red,38),'넣지 마세요');
-    fade(text(p,1125,625,'따라 하지 마세요',31,red),'불꽃이 튀어요');
 },3);
 SCENES.L13=scene('전자레인지와 와이파이',o=>{
     const {p,at,fade,motion}=o;
@@ -441,15 +461,23 @@ SCENES.L13=scene('전자레인지와 와이파이',o=>{
     fade(light,'빛은');
     const devices=group(p);
     text(devices,760,209,'와이파이 신호에 끼어들 수 있어요',39);
-    const big=group(devices,'translate(760 337) scale(2.55) translate(-760 -337)');
-    network(big,722,329,false);
+    art(devices,'oven',417,373,.98).querySelector('text').remove();
+    rect(devices,695,381,174,75,'#e2ebf4',blue,14);
+    line(devices,721,382,721,328,blue,6);
+    line(devices,846,382,846,328,blue,6);
+    rect(devices,1074,296,103,163,'#f5f8fa',gray,13);
+    rect(devices,1087,311,77,112,'#d9eaf5',blue,8);
+    line(devices,1118,439,1134,439,gray,5);
+    const signal=line(devices,859,346,1056,346,blue,6,'11 9');
     fade(tag(devices,421,560,253,'2.45GHz',teal,37),'이 점 사 기가헤르츠');
     fade(tag(devices,1110,560,253,'2.4GHz',blue,37),'이 점 사 기가헤르츠');
     const interference=group(devices);
-    wave(interference,620,352,1034,299,{amp:7,cycles:9});
-    line(interference,1031,279,1174,279,red,6,'11 9');
-    art(interference,'cross',1144,241,.69);
+    wave(interference,627,307,966,274,{amp:7,cycles:9});
+    line(interference,859,346,926,346,red,6,'11 9');
+    line(interference,994,346,1056,346,red,6,'11 9');
+    art(interference,'cross',960,346,.69);
     fade(interference,'끼어들 수');
+    motion('끼어들 수',0,(_,time,start)=>signal.setAttribute('visibility',time<start?'visible':'hidden'));
     const meshAt=at('창 안쪽에는');
     const wifiAt=at('막지는 못해요');
     motion(0,1,(_,time)=>{
@@ -465,16 +493,20 @@ SCENES.L14=scene('튕긴 전자파가 겹쳐 센 곳이 생겨요',o=>{
     rect(standing,172,207,33,246,'#9aa3ab','#6f777e',8);
     rect(standing,1316,207,33,246,'#9aa3ab','#6f777e',8);
     const waves=group(standing);
-    wave(waves,215,322,1306,322,{amp:38,cycles:5});
-    wave(waves,1306,322,215,322,{amp:24,cycles:5,color:orange});
+    const left=215, right=1306, cycles=5;
+    wave(waves,left,322,right,322,{amp:38,cycles});
+    wave(waves,left,322,right,322,{amp:-38,cycles,color:orange});
     fade(waves,'서로 겹쳐요');
     const peaks=group(standing);
-    for(let i=0;i<5;i++)dot(peaks,325+i*216,320,13,red);
+    const spacing=(right-left)/(cycles*2);
+    const firstPeak=left+spacing/2;
+    for(let i=0;i<cycles*2;i++)dot(peaks,firstPeak+i*spacing,322,13,red);
     fade(peaks,'세지고');
     const ruler=group(standing);
-    line(ruler,325,432,541,432,gray,4);
-    line(ruler,325,418,325,446,gray,4);line(ruler,541,418,541,446,gray,4);
-    text(ruler,432,488,'약 6.1cm',56,gray);
+    const rulerStart=firstPeak+4*spacing, rulerEnd=rulerStart+spacing;
+    line(ruler,rulerStart,420,rulerEnd,420,gray,4);
+    for(const x of [rulerStart,rulerEnd])line(ruler,x,405,x,435,gray,4);
+    text(ruler,(rulerStart+rulerEnd)/2,531,'약 6.1cm',58,gray);
     fade(ruler,'육 점 일 센티미터마다');
     motion('얼룩덜룩',.65,u=>standing.setAttribute('transform',`translate(${380*u} ${45*u}) scale(${1-.5*u})`));
     const table=rotatePlate(p,760,512);
@@ -483,7 +515,7 @@ SCENES.L14=scene('튕긴 전자파가 겹쳐 센 곳이 생겨요',o=>{
     fade(tag(p,760,674,853,'빈 전자레인지는 돌리지 마세요',gray,38),'빈 전자레인지를');
 });
 SCENES.L15=scene('전자레인지 들여다보기',o=>{
-    const {p,fade,motion,flash}=o;
+    const {p,at,fade,motion,flash}=o;
     rect(p,413,181,708,387,'#e4e8eb','#7c858e',29);
     rect(p,432,200,433,305,'#4a5259','none',15);
     dot(p,645,353,107,'#d9e0e4','#9aa3ab');
@@ -495,27 +527,44 @@ SCENES.L15=scene('전자레인지 들여다보기',o=>{
     dot(p,1064,397,37,'#c8d0d5',gray);
     for(let i=0;i<4;i++)el('ellipse',{cx:1064,cy:382,rx:8,ry:15,fill:gray,transform:`rotate(${i*90} 1064 397)`},p);
     rect(p,1031,235,53,33,'#f6f9fa',gray,8);
-    const door=rect(p,432,493,432,43,'#b1bbc1',gray,8);
+    const door=rect(p,432,502,432,34,'#b1bbc1',gray,8);
     dot(p,473,544,10,green);dot(p,823,544,10,green);
-    const left=[['도파관','도파관이라는',orange,876,333],['회전판 모터','회전판 모터가',orange,575,417],['문 스위치 2개','문 스위치가',green,473,544]];
-    const right=[['버튼','버튼으로',green,1059,249],['제어 기판','제어 기판이',gray,978,246],
-        ['마그네트론','마그네트론을 켜요',orange,990,333],['고전압 장치','고전압 장치와',orange,969,440],['냉각 팬','냉각 팬이',orange,1064,397]];
+    const topLabels=[
+        ['도파관','도파관이라는',orange,740,134,'M820 134H887V306'],
+        ['제어 기판','제어 기판이',gray,982,143,'M982 172V214'],
+        ['버튼','버튼으로',green,1192,143,'M1112 143H1080V203H1057V232']
+    ];
+    for(const [label,cue,color,x,y,leader] of topLabels){
+        const g=group(p);
+        path(g,leader,color,3);
+        tag(g,x,y,160,label,color,29);
+        fade(g,cue);
+    }
+    const left=[['회전판 모터','회전판 모터가',orange,575,417],['문 스위치 2개','문 스위치가',green,473,544]];
+    const right=[['마그네트론','마그네트론을 켜요',orange,990,333],
+        ['고전압 장치','고전압 장치와',orange,969,440],['냉각 팬','냉각 팬이',orange,1064,397]];
     for(const [isRight,items] of [[false,left],[true,right]]){
         items.forEach(([label,cue,color,tx,ty],i)=>{
-            const x=isRight?1300:217,y=218+i*(isRight?77:137);
+            const x=isRight?1300:217,y=isRight?[330,520,417][i]:[390,545][i];
             const g=group(p),inner=isRight?1170:350,bend=isRight?1138:381;
-            path(g,`M${inner} ${y}H${bend}V${ty}H${tx}`,color,3);
+            const leader=label==='고전압 장치'
+                ? `M${inner} ${y}H${tx}V477`
+                : `M${inner} ${y}H${bend}V${ty}H${tx}`;
+            path(g,leader,color,3);
             tag(g,x,y,260,label,color,29);
             fade(g,cue);
         });
     }
-    fade(wave(p,928,335,696,335,{cycles:4,amp:8}),'도파관이라는');
+    const microwave=group(p);
+    fade(wave(microwave,928,335,696,335,{cycles:4,amp:8}),'도파관이라는');
+    const stopAt=at('전자파 만들기를');
+    motion(0,1,(_,time)=>microwave.setAttribute('visibility',time<stopAt?'visible':'hidden'));
     flash(dot(p,473,544,20,'none',green),'문이 열리는 순간');
     flash(dot(p,823,544,20,'none',green),'문이 열리는 순간');
     motion('문이 열리는 순간',.5,u=>{
-        door.setAttribute('transform',`rotate(${-8*u} 432 500)`);
-        mag.setAttribute('opacity',1-.73*u);
+        door.setAttribute('transform',`rotate(${11*u} 432 502)`);
     });
+    motion('전자파 만들기를',.24,u=>mag.setAttribute('opacity',1-.73*u));
     fade(tag(p,760,670,840,'문이 열렸나? → 예 → 바로 끄기',green,39),'스위치가 하나라도');
 });
 SCENES.L16=scene('출력을 낮추면 켰다 껐다 해요',o=>{
@@ -547,14 +596,15 @@ SCENES.L17=scene('인덕션과 그릇 규칙이 거꾸로예요',o=>{
         ['금속 그릇','바닥에 자석이 붙어야 해요','안 돼요'],
         ['유리·도자기 그릇','안 돼요','돼요']];
     rect(p,70,139,1380,480,'#f8fbfa',outline,19);
-    headings.forEach((name,i)=>text(p,cols[i],203,name,40,i?teal:gray));
+    headings.forEach((name,i)=>text(p,cols[i],202,name,40,i?teal:gray));
     const content=[group(p),group(p),group(p)];
     rows.forEach(([cat,a,b],i)=>{
         const y=282+i*100;
         line(p,90,y-48,1427,y-48,outline,3);
-        text(p,cols[0],y,cat,34,gray);
-        text(i===3?content[2]:content[0],cols[1],y,a,35,i===3?red:ink);
-        text(i===3?content[2]:content[1],cols[2],y,b,35,i===2?red:i===3?green:ink);
+        const baseline=y+(i===3?9:15);
+        text(p,cols[0],baseline,cat,34,gray);
+        text(i===3?content[2]:content[0],cols[1],baseline,a,35,i===3?red:ink);
+        text(i===3?content[2]:content[1],cols[2],baseline,b,35,i===2?red:i===3?green:ink);
     });
     fade(content[0],'인덕션은');fade(content[1],'전자레인지는');fade(content[2],'유리 그릇은');
     flash(rect(p,82,431,1358,178,'none',teal,16),'거꾸로예요');
