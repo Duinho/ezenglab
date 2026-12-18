@@ -416,21 +416,31 @@ SCENES.L12=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
     fade(text(p,1125,625,'따라 하지 마세요',31,red),'불꽃이 튀어요');
 },3);
 SCENES.L13=scene('전자레인지와 와이파이',o=>{
-    const {p,fade,exit}=o;
-    const mesh=panel(p,80,155,1360,464,'문 창의 금속 그물');
+    const {p,at,fade,motion}=o;
+    panel(p,80,155,1360,464);
+    const opening=group(p);
+    text(opening,760,209,'안이 보이는 창',39);
+    art(opening,'oven',760,408,1.35).querySelector('text').remove();
+    rect(opening,500,263,383,290,'none',teal,15);
+
+    const mesh=group(p);
+    text(mesh,760,209,'문 창의 금속 그물',39);
     rect(mesh,697,247,116,314,'#9aa3ab','#6f777e',9);
     for(let i=0;i<3;i++)for(let j=0;j<13;j++)dot(mesh,719+i*34,264+j*22,5,'#fff');
     const primary=group(mesh);
     wave(primary,193,346,682,346,{amp:23,cycles:4});
     text(primary,437,301,'전자파 12.2cm',45,teal);
     fade(primary,'십이 점 이 센티미터예요');
-    fade(wave(mesh,684,423,192,423,{amp:20,color:orange,cycles:4}),'튕겨요');
+    const reflected=group(mesh);
+    wave(reflected,684,423,192,423,{amp:20,color:orange,cycles:4});
+    path(reflected,'M206 414L192 423L206 432',orange,5);
+    fade(reflected,'튕겨요');
     const light=group(mesh);
     arrowTo(light,541,487,1183,487,'#e3ac2e',6);
     text(light,1056,545,'빛: 1mm의 천분의 1보다 짧아요',33,orange);
     fade(light,'빛은');
-    fade(mesh,'창 안쪽에는');exit(mesh,'막지는 못해요');
-    const devices=panel(p,81,155,1358,464,'와이파이 신호에 끼어들 수 있어요');
+    const devices=group(p);
+    text(devices,760,209,'와이파이 신호에 끼어들 수 있어요',39);
     const big=group(devices,'translate(760 337) scale(2.55) translate(-760 -337)');
     network(big,722,329,false);
     fade(tag(devices,421,560,253,'2.45GHz',teal,37),'이 점 사 기가헤르츠');
@@ -440,7 +450,14 @@ SCENES.L13=scene('전자레인지와 와이파이',o=>{
     line(interference,1031,279,1174,279,red,6,'11 9');
     art(interference,'cross',1144,241,.69);
     fade(interference,'끼어들 수');
-    fade(devices,'막지는 못해요');
+    const meshAt=at('창 안쪽에는');
+    const wifiAt=at('막지는 못해요');
+    motion(0,1,(_,time)=>{
+        const current=time<meshAt?opening:time<wifiAt?mesh:devices;
+        for(const diagram of [opening,mesh,devices]){
+            diagram.setAttribute('display',diagram===current?'inline':'none');
+        }
+    });
 });
 SCENES.L14=scene('튕긴 전자파가 겹쳐 센 곳이 생겨요',o=>{
     const {p,fade,motion}=o;
