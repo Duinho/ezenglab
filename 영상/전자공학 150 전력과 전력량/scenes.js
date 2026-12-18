@@ -125,11 +125,16 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     txt(right,1180,371,'1개당 160Wh 이하',36,purple);
     o.show(right,'단위가');
     const compare=group(opening);
-    txt(compare,647,316,'mAh',40,teal); txt(compare,776,328,'≠',65,red); txt(compare,897,316,'Wh',40,purple);
+    txt(compare,663,316,'mAh',40,teal); txt(compare,776,328,'≠',65,red); txt(compare,897,316,'Wh',40,purple);
     o.show(compare,'단위가 달라서');
-    o.show(label(opening,269,501,1012,97,'단위가 달라서 바로 비교할 수 없어요',gray,43),'들고 탈 수 있을까요');
-    o.action('전력과 전력량이에요',u=>opening.setAttribute('transform',`translate(${u*775} ${u*345}) scale(${1-u})`),.6);
-    o.show(label(o.p,478,282,594,122,'전력과 전력량',green,62),'전력과 전력량이에요',.28);
+    const question=label(opening,269,501,1012,97,'단위가 달라서 바로 비교할 수 없어요',gray,43);
+    const title=label(opening,269,501,1012,97,'전력과 전력량',green,62);
+    o.show(question,'들고 탈 수 있을까요');
+    o.action('전력과 전력량이에요',u=>{
+      const showTitle=u>=.5;
+      question.setAttribute('display',showTitle?'none':'inline');
+      title.setAttribute('display',showTitle?'inline':'none');
+    },.03);
   });
 
   SCENES.L03=scene('세기 × 시간 = 총량',0,o=>{
@@ -209,9 +214,9 @@ const SCENES = {L02: INTRO, L16: OUTRO};
       if(i!==2) txt(g,x+307,y+137,value,40,color);
       if(i===3) txt(g,x+307,y+184,'이론상 값이에요, 실제로는 손실만큼 짧아요',27,gray);
       if(i===2) {
-        const chart=outline(g,x+42,y+116,216,35,tint[purple],purple,7);
+        const chart=outline(g,x+42,y+108,216,35,tint[purple],purple,7);
         o.action('규정과 비교해요',u=>chart.setAttribute('width',216*u),.65);
-        txt(g,x+119,y+176,'74Wh',32,purple);
+        txt(g,x+119,y+186,'74Wh',32,purple);
         for(const [threshold,dx] of [['100Wh',329],['160Wh',520]]) {
           line(g,x+dx,y+96,x+dx,y+160,gray,3,'7 7');
           txt(g,x+dx,y+189,threshold,28,gray);
@@ -336,9 +341,10 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     const rows=[['5V','3A','15W',15,'오 볼트 삼 암페어'],['9V','2.23A','약 20W',20,'둘 다'],['12V','1.67A','약 20W',20,'둘 다'],['10V','2.25A','22.5W',22.5,'이십이 점 오 와트']];
     const x=o.c.long?172:123, y=o.c.long?210:340, step=o.c.long?91:234;
     const barX=x+340, maxW=o.c.long?480:650, fs=o.c.long?40:75;
+    const lastRowExtra=continued&&o.c.long?32:0;
     rows.forEach(([v,a,w,watts,cue],i)=>{
       const rowY=y+i*step;
-      outline(p,x,rowY,maxW+(o.c.long?480:541),o.c.long?70:151,'#fff',border,15);
+      outline(p,x,rowY,maxW+(o.c.long?480:541)+(i===3?lastRowExtra:0),o.c.long?70:151,'#fff',border,15);
       const g=group(p);
       txt(g,x+46,rowY+(o.c.long?48:99),v,fs,ink,'start');
       txt(g,x+152,rowY+(o.c.long?48:99),a,fs,blue,'start');
@@ -350,7 +356,7 @@ const SCENES = {L02: INTRO, L16: OUTRO};
         o.pulse(outline(p,x+141,rowY+7,o.c.long?116:190,o.c.long?56:134,'none',blue,9),'전류는 내려가요',.12*i);
       }
     });
-    return {x,y,step,barX,maxW};
+    return {x,y,step,barX,maxW,lastRowExtra};
   }
   SCENES.L11=scene('한 보조배터리의 출력 네 줄',0,o=>{
     outputs(o);
@@ -359,7 +365,7 @@ const SCENES = {L02: INTRO, L16: OUTRO};
   });
 
   SCENES.L12=scene('5V는 왜 15W에서 멈출까',0,o=>{
-    const {p}=o, {x,y,step,barX,maxW}=outputs(o,true);
+    const {p}=o, {x,y,step,barX,maxW,lastRowExtra}=outputs(o,true);
     o.show(outline(p,x+3,y+3,maxW+474,64,'none',orange,15),'십오 와트밖에');
     const estimate=group(p);
     const dashed=outline(estimate,barX+maxW*15/22.5,y+16,maxW/3,36,'none',gray,4);
@@ -370,13 +376,13 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     el('path',{d:'M1224 464 C1321 525 1443 472 1395 380',stroke:ink,fill:'none','stroke-width':11},cable);
     outline(cable,1160,434,77,40,ink,ink,8);
     el('circle',{cx:1355,cy:341,r:95,fill:'#fff',stroke:gray,'stroke-width':4},cable);
-    outline(cable,1296,315,118,54,tint[gray],ink,7);
-    txt(cable,1355,347,'전류 한도 칩',23);
+    outline(cable,1276,311,158,60,tint[gray],ink,7);
+    txt(cable,1355,351,'전류 한도 칩',29);
     txt(cable,1355,219,'3A 넘으려면',34,red);
     o.show(cable,'케이블은');
-    o.pulse(outline(p,1288,307,134,70,'none',red,6),'칩이');
+    o.pulse(outline(p,1268,303,174,76,'none',red,6),'칩이');
     o.show(txt(p,477,624,'3A에서 멈춤',37,red),'전압을 올려서');
-    o.pulse(outline(p,x+3,y+3*step+3,maxW+474,64,'none',orange,15),'전압을 올려서');
+    o.pulse(outline(p,x+3,y+3*step+3,maxW+474+lastRowExtra,64,'none',orange,15),'전압을 올려서');
     o.show(txt(p,1060,627,'전압을 올려 22.5W',40,orange),'전압을 올려서');
   });
 
@@ -418,8 +424,8 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     txt(second,775,450,'이론상 걸리는 시간',34,gray);
     o.show(second,'육십오 와트');
     const third=group(p);
-    outline(third,265,536,230,106,tint[purple],purple,8);
-    txt(third,379,572,'전기 요금 고지서',24,gray);txt(third,379,617,'kWh',44,purple);
+    outline(third,257,528,244,120,tint[purple],purple,8);
+    txt(third,379,564,'전기 요금 고지서',30,gray);txt(third,379,627,'kWh',44,purple);
     txt(third,902,607,'1kWh = 1000Wh',53,purple);
     o.show(third,'집 전기 요금');
   });
