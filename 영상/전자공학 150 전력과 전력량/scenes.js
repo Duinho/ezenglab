@@ -389,11 +389,13 @@ const SCENES = {L02: INTRO, L16: OUTRO};
   SCENES.L13=scene('같은 20W를 보내면',0,o=>{
     const {p}=o, short=!o.c.long;
     const base=short?390:249, step=short?450:168;
+    o.show(line(p,454,base+33,1114,base+33,ink,short?18:13),'전선에도');
     const sample=heat(p,781,base+2,1);
-    o.show(sample,'열이 나요');o.hide(sample,'오 볼트로 보내면');
+    o.show(sample,'열이 나요');
+    o.action('오 볼트로 보내면',u=>sample.setAttribute('display',u>0?'none':'inline'),.03);
     for(const [i,value,amps,cue] of [[0,'5V × 4A',4,'오 볼트로 보내면'],[1,'10V × 2A',2,'십 볼트로 보내면']]){
       const y=base+step*i, row=group(p);
-      line(row,454,y+33,1114,y+33,ink,short?18:13);
+      if(i===1) line(row,454,y+33,1114,y+33,ink,short?18:13);
       txt(row,223,y+51,value,short?78:54,blue);
       const electrons=Array.from({length:amps},(_,j)=>dot(row,483+j*135,y+33,short?22:15,blue));
       const warm=heat(row,688,y-3,amps===4?4:1);
