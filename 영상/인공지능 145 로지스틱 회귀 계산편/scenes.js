@@ -312,6 +312,7 @@ SCENES.L08=frame('점수를 확률로 바꿔요',o=>{
  o.show(reference(g,2,sig(2),'88%',TEAL,true),'영 점 팔팔',.79);
 },2,true,680,106,true);
 SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
+ badge(o.p,o.long?43:o.w-152,29,2,!o.long);
  const g=probabilityGraph(o,false,[174,154,507,290],0,{axisTitleX:802});
  const x=o.long?826:84,y=o.long?245:503,w=o.long?580:652;
  probFormula(o.p,o.long?x+w/2:420,o.long?y-37:148,o.long?36:27);
@@ -327,13 +328,13 @@ SCENES.L09=frame('왜 0%와 100% 사이일까요?',o=>{
  o.step('아주 작으면',u=>{small.setAttribute('cx',g.X(-5.8*u));small.setAttribute('cy',g.Y(sig(-5.8*u)));},.41,.76);
  o.show(dot(g.layer,g.X(0),g.Y(50),11,GREEN),'영이면',.57);
  const invalid=group(g.g);
- // Keep the same straight line but trim its short-layout continuation before the badge.
+ // Keep the short-layout line inside the graph area.
  const extension=o.long?120:111;
  const end=o.long?4.8:-5.4+10.8*(extension+12)/132;
  const comparison=line(invalid,g.X(o.long?-4.8:-5.4),g.Y(-12),g.X(end),g.Y(extension),BLUE,'',4);
  if(!o.long)comparison.setAttribute('data-layout-role','line');
  o.show(invalid,'백이십 퍼센트',.83);
-},2,true,680,106);
+},0,true,680);
 SCENES.L10=frame('거꾸로 풀기: 90%가 되는 기온',o=>{
  const geo=o.long?[873,270,470,266]:[167,126,467,290];
  const g=axes(o.p,...geo,{axisBelow:!o.long,axisLift:o.long?0:8,axisTitleGap:4,
