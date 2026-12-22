@@ -245,7 +245,12 @@ window.overlaps = () => {
   }
   return out;
 };
-window.subLastLine = () => { const ws = [...sub.querySelectorAll('i')]; if (!ws.length) return 0; const tops = ws.map(w => Math.round(w.getBoundingClientRect().top)); const last = Math.max(...tops); return tops.filter(t => t === last).length; };
+window.subLastLine = () => {
+  const words = [...sub.querySelectorAll('i')].filter(w => /[\\p{L}\\p{N}]/u.test(w.textContent));
+  const lastLine = (word) => Math.max(...[...word.getClientRects()].map(box => Math.round(box.top)));
+  const tops = words.map(lastLine).filter(Number.isFinite);
+  return tops.filter(top => top === Math.max(...tops)).length;
+};
 window.stageEmpty = () => ![...stage.querySelectorAll('*')].some(n => { const r = n.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; let e = n, o = 1; while (e && e !== stage) { const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none') return false; o *= parseFloat(cs.opacity); e = e.parentElement; } return o > .3; });
 window.subLines = () => { const s = sub.firstChild; if (!s) return 0; const r = s.getClientRects(); const lh = parseFloat(getComputedStyle(s).lineHeight); return Math.round((s.getBoundingClientRect().height - 28) / lh); };
 """
@@ -388,7 +393,7 @@ def main():
 
     from playwright.sync_api import sync_playwright
     n = int(round(total * FPS))
-    report = {"frames": n, "subtitle_max_lines": 0, "subtitle_over_1line": [], "console": []}
+    report = {"frames": n, "subtitle_max_lines": 0, "subtitle_over_1line": [], "subtitle_orphan": [], "console": []}
     # 장면 구간(프레임 번호). 마지막 끝 화면은 "끝" 구간
     segs = [(sc["id"], int(round(sc["start"] * FPS)), int(round((sc["start"] + sc["dur"]) * FPS))) for sc in tl]
     if n > segs[-1][2]:
@@ -400,22 +405,24 @@ def main():
 
     def check_range(pg, f0, f1, shot_dir):
         """f0~f1 프레임을 찍고(shot_dir가 있으면) 자막·빈 화면·겹침을 검사. 결과는 장면 안 시간으로 돌려줌"""
-        rep = {"subtitle_max_lines": 0, "subtitle_over_1line": []}
+        rep = {"subtitle_max_lines": 0, "subtitle_over_1line": [], "subtitle_orphan": []}
         texts = TextCapture(f1 - f0)
         last_sub, run, empty_flagged, seen = None, 0.0, False, set()
         for i in range(f0, f1):
             tt = i / FPS; k = i - f0
             pg.evaluate(f"render({tt})")
             texts.add(pg.evaluate("TextNotation.collect()"), k / FPS)
-            s_ = pg.evaluate("document.getElementById('sub').dataset.t||''")
-            if s_ and s_ != last_sub:
+            subtitle_key = pg.evaluate("() => {const data = document.getElementById('sub').dataset;"
+                                       "return [data.t || '', data.breakAt || ''];}")
+            s_ = subtitle_key[0]
+            if s_ and subtitle_key != last_sub:
                 lines = pg.evaluate("subLines()")
                 rep["subtitle_max_lines"] = max(rep["subtitle_max_lines"], lines)
                 if lines > MAXLINES[a.layout]:
                     rep["subtitle_over_1line"].append([round(k / FPS, 2), s_, lines])
-                if lines >= 2 and pg.evaluate("subLastLine()") <= 1:
-                    rep.setdefault("subtitle_orphan", []).append([round(k / FPS, 2), s_])
-                last_sub = s_
+                if lines >= 2 and pg.evaluate("subLastLine()") == 1:
+                    rep["subtitle_orphan"].append([round(k / FPS, 2), s_])
+                last_sub = subtitle_key
             if shot_dir and (not a.preview or i % max(1, int(a.preview * FPS)) == 0):
                 pg.screenshot(path=os.path.join(shot_dir, f"{i:05d}.jpg"), type="jpeg", quality=92 if not a.preview else 70)
             if k % 6 == 0:                                   # 0.2초마다: 말하는데 화면이 비어 있는지
@@ -541,9 +548,12 @@ def main():
                 ofp = np.load(cf) if os.path.exists(cf) else None
                 if not a.full and old and same_fp(ofp, fp) and old["frames"] == f1 - f0 and os.path.exists(cv):
                     old["report"]["rendered_text"] = cached_text(old["report"].get("rendered_text"), f1-f0)
-                    if old["report"].get("layout_version") != 1:
+                    if old["report"].get("layout_version") != 2:
                         old["report"]["layout_metadata"] = capture_layout(pg, f0, f1)
-                        old["report"]["layout_version"] = 1
+                        if a.layout != "long":
+                            pg.evaluate("resetScene()")
+                            old["report"]["subtitle_orphan"] = check_range(pg, f0, f1, None)["subtitle_orphan"]
+                        old["report"]["layout_version"] = 2
                         with open(cj, "w", encoding="utf-8") as stream:
                             json.dump(old, stream, ensure_ascii=False)
                     merge(sid, f0, old["report"]); reused.append(sid); continue
@@ -551,7 +561,7 @@ def main():
                 pg.evaluate("resetScene()")
                 rep = check_range(pg, f0, f1, d)
                 rep["layout_metadata"] = capture_layout(pg, f0, f1)
-                rep["layout_version"] = 1
+                rep["layout_version"] = 2
                 if not same_fp(fingerprint(pg, f0, f1), fp):   # 같은 순간을 두 번 찍어도 같은지(지문 신뢰성)
                     report.setdefault("fingerprint_unstable", []).append(sid)
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", str(f0), "-i", os.path.join(d, "%05d.jpg"),
