@@ -564,14 +564,14 @@ SCENES.L16=scene('기울기 공식',o=>{
  const products=diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]);
  const table=c.long?grid(p,894,136,595,72,[.11,.19,.19,.30,.21],
    ['날','가로 차','세로 차','가로×세로','가로 차²'],[...products,['합','','',272,68]],
-   {accents:[C.k,C.b,C.o,C.t,C.b]}):grid(p,528,113,255,61,[.56,.44],['가로×세로','가로 차²'],diffs.map(([dx,dy])=>[dx*dy,dx*dx]).concat([[272,68]]),{font:34,headerFont:32,accents:[C.t,C.b]});
- if(c.long)centerTableCells(table);
+   {accents:[C.k,C.b,C.o,C.t,C.b]}):grid(p,520,113,263,61,[.56,.44],['가로×세로','가로 차²'],diffs.map(([dx,dy])=>[dx*dy,dx*dx]).concat([[272,68]]),{font:34,headerFont:28,accents:[C.t,C.b]});
+ centerTableCells(table);
  const iNum=c.long?3:0,iDen=c.long?4:1;
  pulse(table.highlight(5,iNum),'곱하기 세로 차의 합을');
  pulse(table.highlight(5,iDen),'제곱의 합으로');
  const paths=g(p),bottom=table.y+7*table.rowH,tableX=table.edges[0];
  const pathsForSums=[iNum,iDen].map((col,j)=>{
-  const x=c.long?(table.edges[col]+table.edges[col+1])/2:table.edges[col+1]-22;
+  const x=(table.edges[col]+table.edges[col+1])/2;
   const low=bottom+12+j*18;
   const gutter=tableX-(j===0?12:32);
   const y=oralY+oralH/2+j*(oralH+10);
@@ -717,7 +717,8 @@ SCENES.S3A=scene('표에 생긴 두 합',o=>{
  const st=o.at('가로 차와 세로 차를'),fill=o.at('표를 채웠더니');
  [0,1,3,4].forEach((i,k)=>o.show(area(a,i),st+.17*k));
  means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),18);
- const t=grid(o.p,44,366,736,42,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
+ const t=grid(o.p,44,382,736,42,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
+ centerTableCells(t);
  t.cells.forEach((row,i)=>row.forEach(n=>o.show(n,i===5?'이백칠십이와':fill+i*.13)));
  [3,4].forEach(j=>{
   const sum=t.highlight(5,j);
@@ -726,7 +727,7 @@ SCENES.S3A=scene('표에 생긴 두 합',o=>{
   t.n.insertBefore(sum,t.cells[5][j]);
   o.show(sum,'이백칠십이와');
  });
-},0,'',{height:680,top:0,headingY:36,headingSize:30});
+},0,'',{height:704,top:0,headingY:36,headingSize:30});
 SCENES.S3E=scene('기울기 다음은 어디일까요?',o=>{
  const a=fitMain(o);means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),22);
  const n=fit(a),st=o.at('어디에 그어야');
