@@ -108,12 +108,13 @@ const SCENES = { L02: INTRO, L17: OUTRO };
 
   SCENES.L01=scene('장갑을 끼면 왜 터치가 안 될까요?',({p,reveal,move,at,animate})=>{
     panel(p,290,135,940,545);
-    icon(p,'phoneOff',745,410,1.48);
-    const bright=icon(p,'phoneOn',745,410,1.48);
-    const gloves=group(p), hand=group(p);
+    const illustration=group(p);
+    icon(illustration,'phoneOff',745,410,1.48);
+    const bright=icon(illustration,'phoneOn',745,410,1.48);
+    const gloves=group(illustration), hand=group(illustration);
     icon(gloves,'glove',745,408,1.35);
     icon(hand,'finger',745,408,1.35);
-    const fail=cross(p,1010,397,40);
+    const fail=cross(illustration,1010,397,40);
     const contact=at('장갑을 낀 채',.06), bare=at('맨손가락을 대면',.39);
     animate(t=>{
       gloves.setAttribute('opacity',t<bare?clamp((t-contact)/.25):0);
@@ -122,8 +123,11 @@ const SCENES = { L02: INTRO, L17: OUTRO };
       bright.setAttribute('opacity',clamp((t-bare-.25)/.4));
     });
     move('장갑을 낀 채',.06,.65,u=>gloves.setAttribute('transform',`translate(0 ${-100*(1-u)})`));
-    reveal(text(p,975,300,'?',110,teal),'무엇을 알아채는',.66);
-    reveal(label(p,520,596,450,'캐패시터'),'캐패시터에',.86);
+    reveal(text(illustration,975,300,'?',110,teal),'무엇을 알아채는',.66);
+    move('캐패시터에',.86,.32,u=>{
+      illustration.setAttribute('transform',`translate(745 ${410-21*u}) scale(${1-.23*u}) translate(-745 -410)`);
+    });
+    reveal(label(p,520,596,450,'캐패시터'),at('캐패시터에',.86)+.26);
   });
 
   SCENES.L03=scene('전기를 담았다가 내보내요',({p,reveal,at,animate})=>{
@@ -188,7 +192,8 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   SCENES.L05=scene('세라믹과 전해 캐패시터',({p,reveal})=>{
     panel(p,93,137,640,429);panel(p,786,137,640,429);
     const ceramic=group(p),electro=group(p),symbols=group(p);
-    icon(ceramic,'ceramic',400,320,1.88);
+    const ceramicPart=icon(ceramic,'ceramic',400,320,1.88);
+    for(const lead of ceramicPart.querySelectorAll('line')) lead.setAttribute('y2',117);
     text(ceramic,567,482,'극성 없음',40,teal);
     icon(electro,'ecap',1090,238,1.47);
     text(electro,1278,345,'1000µF 16V',35,blue);
@@ -248,7 +253,13 @@ const SCENES = { L02: INTRO, L17: OUTRO };
       if(i<3) text(g,x+528,y+95,`개념 ${i+1}`,31,concepts[i]);
       if(i===0){
         icon(g,'person',cx,y+233,.76);
-        for(let n=0;n<5;n++) reveal(dot(g,cx-75+n*32,y+160+(n%2)*42,10,blue),3+n*.6);
+        const chargePositions=[[-57,159],[56,158],[-62,192],[57,194],[-44,222]];
+        chargePositions.forEach(([dx,dy],n)=>{
+          const charge=group(g);
+          dot(charge,cx+dx,y+dy,11,blue);
+          line(charge,cx+dx-6,y+dy,cx+dx+6,y+dy,'#fff',3);
+          reveal(charge,3+n*.6);
+        });
       }
       if(i===1){
         icon(g,'person',cx-105,y+233,.72);
@@ -257,9 +268,13 @@ const SCENES = { L02: INTRO, L17: OUTRO };
         reveal(text(g,cx+183,y+150,'수천 V',38,purple),'수천 볼트까지',.42);
       }
       if(i===2){
-        icon(g,'knob',cx+92,y+161,.43);
-        arrow(g,cx-138,y+158,cx+30);
-        reveal(icon(g,'spark',cx+68,y+161,.85),'한꺼번에',.7);
+        icon(g,'knob',cx+78,y+188,.37);
+        const hand=icon(g,'finger',cx-137,y+188,.9);
+        hand.setAttribute('transform',`translate(${cx-137} ${y+188}) rotate(90) scale(.9)`);
+        const discharge=group(g);
+        icon(discharge,'spark',cx+34,y+188,.75);
+        arrow(discharge,cx-29,y+226,cx+57);
+        reveal(discharge,'한꺼번에',.7);
       }
       if(i===3){
         text(g,cx,y+149,'따끔!',56,orange);
@@ -270,24 +285,46 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   });
 
   SCENES.L08=scene('전류는 두 판 사이를 건너지 않아요',({p,reveal,move,animate,at})=>{
-    panel(p,237,120,1046,584);
+    panel(p,237,120,1046,615);
     reveal(icon(p,'plainPlates',760,446,1.9),'금속판 두 장이',.03);
     reveal(icon(p,'emptyPlates',760,446,1.9),'띄워 놓아요',.14);
     const wire=group(p);
-    stroke(wire,'M694 266H537V206H723 M797 206H983V266H827',ink,8);
-    line(wire,724,172,724,240,ink,8);
-    line(wire,797,155,797,257,ink,9);
-    text(wire,680,170,'−',35,blue);text(wire,847,170,'+',35,red);
+    const negativeWire=stroke(wire,'M694 266H537V184H724',ink,8);
+    const positiveWire=stroke(wire,'M797 184H983V266H827',ink,8);
+    line(wire,724,151,724,217,ink,8);
+    line(wire,797,133,797,235,ink,9);
+    text(wire,680,163,'−',35,blue);text(wire,847,163,'+',35,red);
     reveal(wire,'전지를 이으면',.27);
     reveal(icon(p,'chargedPlates',760,446,1.9),'쌓이고',.44);
-    const left=dot(p,537,207,13,blue),right=dot(p,983,262,13,blue);
-    move('쌓이고',.44,.9,u=>{left.setAttribute('cx',537+157*u);left.setAttribute('cy',207+52*u);left.setAttribute('opacity',Math.sin(Math.PI*u));});
-    move('빠져나가요',.53,.9,u=>{right.setAttribute('cx',983-153*(1-u));right.setAttribute('cy',262-55*u);right.setAttribute('opacity',Math.sin(Math.PI*u));});
+    const left=dot(p,724,184,13,blue),right=dot(p,827,266,13,blue);
+    const moveElectron=(electron,wire,u)=>{
+      const position=wire.getPointAtLength(wire.getTotalLength()*(1-u));
+      electron.setAttribute('cx',position.x);
+      electron.setAttribute('cy',position.y);
+      electron.setAttribute('opacity',Math.sin(Math.PI*u));
+    };
+    move('쌓이고',.44,.9,u=>moveElectron(left,negativeWire,u));
+    move('빠져나가요',.53,.9,u=>moveElectron(right,positiveWire,u));
     reveal(cross(p,760,444,29),'건너가지는 않아요',.64);
-    reveal(label(p,294,601,365,'건너가지 않아요',red,'#fcebed'),'건너가지는 않아요',.64);
-    const current=arrow(p,566,283,672),start=at('흐르는 것처럼',.75),stop=at('멈춰요',.9);
-    animate(t=>current.setAttribute('opacity',t>=start&&t<stop?1:0));
-    reveal(label(p,907,601,310,'다 차면 멈춰요'),'멈춰요',.9);
+    reveal(label(p,294,663,365,'건너가지 않아요',red,'#fcebed'),'건너가지는 않아요',.64);
+    const start=at('흐르는 것처럼',.75),stop=at('멈춰요',.9);
+    for(const circuit of [negativeWire,positiveWire]){
+      const current=group(p);
+      const shaft=stroke(current,'',orange,8);
+      const headMark=stroke(current,'M-15 -10L0 0L-15 10',orange,8);
+      const length=circuit.getTotalLength();
+      animate(t=>{
+        current.setAttribute('opacity',t>=start&&t<stop?1:0);
+        const distance=30+((Math.max(0,t-start)*185)%(length-42));
+        const head=circuit.getPointAtLength(distance);
+        const tail=circuit.getPointAtLength(distance-7);
+        const angle=Math.atan2(head.y-tail.y,head.x-tail.x)*180/Math.PI;
+        const trail=Array.from({length:8},(_,i)=>circuit.getPointAtLength(distance-4*i));
+        shaft.setAttribute('d',trail.map(({x,y},i)=>`${i?'L':'M'}${x} ${y}`).join(' '));
+        headMark.setAttribute('transform',`translate(${head.x} ${head.y}) rotate(${angle})`);
+      });
+    }
+    reveal(label(p,907,663,310,'다 차면 멈춰요'),'멈춰요',.9);
   },1);
 
   SCENES.L09=scene('장갑을 끼면 왜 터치가 안 될까요?',({p,reveal,move,animate,at})=>{
@@ -316,10 +353,12 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     reveal(cross(p,911,304,27),'장갑은',.69);
     reveal(label(p,964,243,338,'판 노릇을 못 해요',red,'#fcebed'),'장갑은',.69);
     const accessories=group(p);
-    stroke(accessories,'M850 626l31 -43',teal,15);
-    rect(accessories,931,578,36,49,'#7a5c9e','none',14);
-    text(accessories,1085,626,'터치펜 · 전도 실 장갑',32,teal);
-    stroke(accessories,'M1241 604l11 13 24 -29',teal,7);
+    stroke(accessories,'M757 628l40 -51',teal,16);
+    dot(accessories,757,628,7,ink);
+    icon(accessories,'glove',853,643,.48);
+    stroke(accessories,'M844 585q9 -8 18 0', '#eee3ff',5);
+    text(accessories,908,626,'터치펜 · 전도 실 장갑',32,teal,'start');
+    stroke(accessories,'M1259 604l11 13 24 -29',teal,7);
     reveal(accessories,'터치펜은',.87);
   });
 
@@ -482,7 +521,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     reveal(charge,'1000µF',.45);
     const gap=group(p);
     text(gap,343,178,'끊긴 자리',30,red);
-    stroke(gap,'M322 239l31 -25 M322 210l31 25',red,4);
+    stroke(gap,'M335 194l22 22 M335 216l22 -22',red,4);
     const unplug=at('5V 선을 뽑으면',.61);
     animate(t=>supply.setAttribute('d',t<unplug?'M172 306V205H608 M728 205H852V332':'M172 306V205H309 M383 205H608 M728 205H852V332'));
     reveal(gap,'5V 선을 뽑으면',.61);
