@@ -713,11 +713,11 @@ SCENES.S2E=scene('한 점은 이미 정해졌어요',o=>{
  o.show(message(o.p,178,551,470,75,'기울기 ?',C.t,light.t,48),'얼마나 기울여야');
 });
 SCENES.S3A=scene('표에 생긴 두 합',o=>{
- const a=graph(o.p,132,43,579,286,{portrait:true,axisLabels:true,xTitleOffset:29,xTitleSize:28});
+ const a=graph(o.p,132,36,579,286,{portrait:true,axisLabels:true,xTitleOffset:29,xTitleSize:28});
  const st=o.at('가로 차와 세로 차를'),fill=o.at('표를 채웠더니');
  [0,1,3,4].forEach((i,k)=>o.show(area(a,i),st+.17*k));
  means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),18);
- const t=grid(o.p,44,382,736,42,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
+ const t=grid(o.p,44,374,736,41,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
  centerTableCells(t);
  t.cells.forEach((row,i)=>row.forEach(n=>o.show(n,i===5?'이백칠십이와':fill+i*.13)));
  [3,4].forEach(j=>{
@@ -727,7 +727,7 @@ SCENES.S3A=scene('표에 생긴 두 합',o=>{
   t.n.insertBefore(sum,t.cells[5][j]);
   o.show(sum,'이백칠십이와');
  });
-},0,'',{height:704,top:0,headingY:36,headingSize:30});
+},0,'',{height:685,top:0,headingY:32,headingSize:30});
 SCENES.S3E=scene('기울기 다음은 어디일까요?',o=>{
  const a=fitMain(o);means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),22);
  const n=fit(a),st=o.at('어디에 그어야');
