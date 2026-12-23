@@ -609,12 +609,14 @@ const SCENES = (() => {
   scenes.L18=scene('쉬는 선이 TX를 알려 줘요',0,o=>{
     const {p,show,action}=o;
     const board=routerBoard(p);
+    const boardBody=board.querySelector('rect[width="560"]');
     const boardPins=[...board.querySelectorAll('circle[cy="450"]')];
     const boardName=[...board.querySelectorAll('text')].find(node=>node.textContent==='와이파이 공유기 속 기판');
     const holeName=[...board.querySelectorAll('text')].find(node=>node.textContent==='이름표 없는 구멍 네 개');
     const boardTrace=board.querySelector('line[stroke-dasharray]');
     const measurementPins=[145,290,435,580];
     action('삼 점 삼 볼트로',u=>{
+      boardBody.setAttribute('height',400-u*27);
       boardPins.forEach((pin,i)=>pin.setAttribute('cx',470+30*i+u*(measurementPins[i]-(470+30*i))));
       boardTrace.setAttribute('x2',470+u*(measurementPins[2]-470));
       boardName.setAttribute('x',u>0?486:247);
