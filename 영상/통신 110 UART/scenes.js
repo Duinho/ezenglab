@@ -332,14 +332,15 @@ const SCENES = (() => {
     show(tag(p,837,662,671,79,'19200 ÷ 10 = 1920글자/초',purple,40),'천구백이십 개');
   });
 
-  function markerRow(o,y,label,{shift=false,cue=0}={}){
+  function markerRow(o,y,label,{shift=false,cue=0,labelOffset=85}={}){
     const {p,show}=o;
-    text(p,105,y-85,label,37,shift?red:purple,'start');
+    text(p,105,y-labelOffset,label,37,shift?red:purple,'start');
     const x=157,w=124;
-    wave(p,x,y,dataFrame,w,56,{greenAt:[0,9],labels:true});
+    const waveform=wave(p,x,y,dataFrame,w,56,{greenAt:[0,9],labels:true});
+    if(!shift) for(const digit of waveform.g.querySelectorAll('text')) digit.setAttribute('y',y-19);
     for(let i=0;i<10;i++){
       const xx=x+(i+.5)*w*(shift?1.05:1);
-      show(arrow(p,xx,y+119,xx,y+72,shift&&i===9?red:purple),cue,i*.11);
+      show(arrow(p,xx,y+(shift?111:119),xx,y+72,shift&&i===9?red:purple),cue,i*.11);
     }
   }
   scenes.L10=scene('보레이트와 가운데 읽기',3,o=>{
@@ -369,9 +370,9 @@ const SCENES = (() => {
 
   scenes.L11=scene('빠르기는 얼마나 틀려도 될까',3,o=>{
     const {p,show}=o;
-    markerRow(o,232,'빠르기가 같으면');
-    markerRow(o,475,'받는 쪽 시계가 5% 느리면',{shift:true,cue:'조금씩 뒤로'});
-    show(text(p,1395,638,'정지 비트 끝',34,red),'옆 비트를');
+    markerRow(o,240,'빠르기가 같으면',{labelOffset:77});
+    markerRow(o,505,'받는 쪽 시계가 5% 느리면',{shift:true,cue:'조금씩 뒤로'});
+    show(text(p,1470,651,'정지 비트 끝',30,red),'옆 비트를');
     show(tag(p,97,649,628,67,'반 비트 ÷ 10비트 ≈ 5%',purple,39),'오 퍼센트');
     show(text(p,408,763,'권장: 받는 쪽 ±2% 안쪽(마이크로칩 데이터시트)',30,gray),'플러스 마이너스');
     const reset=group(p);
@@ -607,26 +608,35 @@ const SCENES = (() => {
 
   scenes.L18=scene('쉬는 선이 TX를 알려 줘요',0,o=>{
     const {p,show,action}=o;
-    routerBoard(p);
+    const board=routerBoard(p);
+    const boardPins=[...board.querySelectorAll('circle[cy="450"]')];
+    const boardName=[...board.querySelectorAll('text')].find(node=>node.textContent==='와이파이 공유기 속 기판');
+    const holeName=[...board.querySelectorAll('text')].find(node=>node.textContent==='이름표 없는 구멍 네 개');
+    const boardTrace=board.querySelector('line[stroke-dasharray]');
+    const measurementPins=[145,290,435,580];
+    action('삼 점 삼 볼트로',u=>{
+      boardPins.forEach((pin,i)=>pin.setAttribute('cx',470+30*i+u*(measurementPins[i]-(470+30*i))));
+      boardTrace.setAttribute('x2',470+u*(measurementPins[2]-470));
+      boardName.setAttribute('x',u>0?486:247);
+      boardName.setAttribute('y',u>0?61:540);
+      holeName.setAttribute('y',u>0?172:442);
+    },.24);
     routerFrame(p);routerLines(p);
     const waves=group(p);
     show(wave(waves,1005,192,'1111',108,32,{grid:false}).g,'높은 전압으로');
     const volt=group(p);
-    rect(volt,748,708,151,60,tints[green],green,13);
-    text(volt,823.5,749,'전압계',32,green);
     const readings=['0V','3.3V','3.3V','3.3V'].map((v,i)=>{
-      const x=147+i*163, pin=routerPins[i], cell=group(volt);
+      const x=router.x+router.scale*measurementPins[i], cell=group(volt);
       const color=i===2?blue:teal;
-      path(cell,'M'+pin+' '+routerPinBottom+'V684L'+x+' 700',color,'none',3);
-      rect(cell,x-69,700,138,81,tints[color],color,13);
-      dot(cell,x-40,724,14,color);
-      text(cell,x-40,732,String(i+1),24,'#fff');
-      const reading=text(cell,x+19,736,v,33,green);
-      if(i===0) show(tag(cell,x-56,744,112,32,'GND',teal,28,true),'지엔디끼리');
-      if(i===2) show(tag(cell,x-56,744,112,32,'TX',blue,28,true),'티엑스예요');
+      text(cell,x,548,String(i+1),32,'#fff');
+      line(cell,x,routerPinBottom,x,645,color,3);
+      rect(cell,x-66,645,132,129,tints[color],color,13);
+      const reading=text(cell,x,697,v,34,green);
+      if(i===0) show(text(cell,x,750,'GND',30,teal),'지엔디끼리');
+      if(i===2) show(text(cell,x,750,'TX',30,blue),'티엑스예요');
       return reading;
     });
-    show(volt,'삼 점 삼 볼트로');
+    show(volt,'삼 점 삼 볼트로',.24);
     action('출렁여요',(_u,dt)=>{
       readings[2].textContent=dt>=0&&dt<1.5&&Math.sin(dt*20)>.3?'2.6V':'3.3V';
     },1.5);
