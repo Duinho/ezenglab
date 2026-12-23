@@ -343,10 +343,9 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     const x=o.c.long?172:123, y=o.c.long?210:340, step=o.c.long?91:234;
     const barX=x+340, maxW=o.c.long?448:650, fs=o.c.long?40:75;
     const rowW=o.c.long?960:1191;
-    const lastRowExtra=continued&&o.c.long?32:0;
     rows.forEach(([v,a,w,watts,cue],i)=>{
       const rowY=y+i*step;
-      outline(p,x,rowY,rowW+(i===3?lastRowExtra:0),o.c.long?70:151,'#fff',border,15);
+      outline(p,x,rowY,rowW,o.c.long?70:151,'#fff',border,15);
       const g=group(p);
       txt(g,x+46,rowY+(o.c.long?48:99),v,fs,ink,'start');
       txt(g,x+152,rowY+(o.c.long?48:99),a,fs,blue,'start');
@@ -359,7 +358,7 @@ const SCENES = {L02: INTRO, L16: OUTRO};
         o.pulse(outline(p,x+141,rowY+7,o.c.long?116:190,o.c.long?56:134,'none',blue,9),'전류는 내려가요',.12*i);
       }
     });
-    return {x,y,step,barX,maxW,rowW,lastRowExtra};
+    return {x,y,step,barX,maxW,rowW};
   }
   SCENES.L11=scene('한 보조배터리의 출력 네 줄',0,o=>{
     outputs(o);
@@ -368,7 +367,7 @@ const SCENES = {L02: INTRO, L16: OUTRO};
   });
 
   SCENES.L12=scene('5V는 왜 15W에서 멈출까',0,o=>{
-    const {p}=o, {x,y,step,barX,maxW,rowW,lastRowExtra}=outputs(o,true);
+    const {p}=o, {x,y,step,barX,maxW,rowW}=outputs(o,true);
     o.show(outline(p,x+3,y+3,rowW-6,64,'none',orange,15),'십오 와트밖에');
     const estimate=group(p);
     const dashed=outline(estimate,barX+maxW*15/22.5,y+16,maxW/3,36,'none',gray,4);
@@ -385,7 +384,7 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     o.show(cable,'케이블은');
     o.pulse(outline(p,1268,303,174,76,'none',red,6),'칩이');
     o.show(txt(p,477,624,'3A에서 멈춤',37,red),'전압을 올려서');
-    o.pulse(outline(p,x+3,y+3*step+3,rowW-6+lastRowExtra,64,'none',orange,15),'전압을 올려서');
+    o.pulse(outline(p,x+3,y+3*step+3,rowW-6,64,'none',orange,15),'전압을 올려서');
     o.show(txt(p,1060,627,'전압을 올려 22.5W',40,orange),'전압을 올려서');
   });
 
