@@ -407,20 +407,20 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   });
 
   SCENES.L12=scene('채우고 비우는 시간은 저항 × 용량',({p,reveal,move})=>{
-    panel(p,127,219,447,350);panel(p,598,219,794,350);
-    const circuit=group(p);
+    panel(p,127,191,447,326);panel(p,598,191,794,326);
+    const circuit=group(p,'translate(0 -25)');
     stroke(circuit,'M233 391V303H335 M454 303H487V398 M487 420V490H233V423',ink,7);
     icon(circuit,'battery',233,391,1.22);
     icon(circuit,'resistor',335,303);
     icon(circuit,'nonpolar',487,398);
     reveal(circuit,'처음엔 빨리',.1);
-    const gx=714,gy=472,gw=570,gh=175;
-    line(p,gx,gy,gx+gw,gy);line(p,gx,gy,gx,281);
-    text(p,gx,265,'찬 정도',32,orange);
-    text(p,1338,460,'시간',32,orange);
+    const gx=714,gy=443,gw=570,gh=175;
+    line(p,gx,gy,gx+gw,gy);line(p,gx,gy,gx,252);
+    text(p,gx,236,'찬 정도',32,orange);
+    text(p,1338,431,'시간',32,orange);
     const draw=group(p);
     move('처음엔 빨리',.1,2,u=>{draw.replaceChildren();curve(draw,gx,gy,gw,gh,{progress:u});});
-    reveal(label(p,329,133,862,'시간 상수 = 저항 × 용량',orange,amber,43),'저항 곱하기 용량이',.25);
+    reveal(label(p,329,108,862,'시간 상수 = 저항 × 용량',orange,amber,43),'저항 곱하기 용량이',.25);
     const first=group(p),last=group(p);
     line(first,gx+114,gy,gx+114,gy-111,orange,3,'8 8');
     text(first,gx+178,gy-87,'약 63%',31,orange);
@@ -431,13 +431,24 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     reveal(first,'약 63%가',.40);reveal(last,'다섯 배가',.54);
     reveal(curve(p,gx,gy,gw,gh,{down:true,color:'#818b91'}),'비울 때도',.66);
     const table=group(p);
-    rect(table,250,583,1019,126,amber,border,11);
-    for(const x of [595,929])line(table,x,583,x,709,border,3);
-    for(const y of [625,668])line(table,250,y,1269,y,border,3);
-    ['저항','용량','시간 상수'].forEach((s,i)=>text(table,420+340*i,615,s,28,orange));
+    const tableX=250, tableY=538, columnWidth=340, rowHeight=62;
+    const tableRight=tableX+3*columnWidth, tableBottom=tableY+3*rowHeight;
+    rect(table,tableX,tableY,3*columnWidth,3*rowHeight,amber,border,11);
+    for (let index=1;index<3;index++) {
+      const x=tableX+index*columnWidth, y=tableY+index*rowHeight;
+      line(table,x,tableY,x,tableBottom,border,3);
+      line(table,tableX,y,tableRight,y,border,3);
+    }
     const row1=group(table),row2=group(table);
-    ['10킬로옴','100µF','1초'].forEach((s,i)=>text(row1,420+340*i,658,s,32));
-    ['20킬로옴','100µF','2초'].forEach((s,i)=>text(row2,420+340*i,701,s,32));
+    [
+      [table,['저항','용량','시간 상수'],orange],
+      [row1,['10kΩ','100µF','1초'],ink],
+      [row2,['20kΩ','100µF','2초'],ink]
+    ].forEach(([row,values,color],r)=>{
+      values.forEach((value,c)=>{
+        text(row,tableX+(c+.5)*columnWidth,tableY+(r+.5)*rowHeight+12,value,32,color);
+      });
+    });
     reveal(table,'예를 들어',.78);
     reveal(row1,'예를 들어',.78);
     reveal(row2,'이십 킬로옴',.89);
