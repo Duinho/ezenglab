@@ -237,14 +237,21 @@ SCENES.L06=scene('세 원리를 이으면 데워지는 순서가 돼요',o=>{
         text(a,x+80,y+51,title,37,ink,'start');
         badge(a,x+593,y+38,badges[i]);
         if(i===0){
-            const items=['콘센트 220V','고전압 장치','마그네트론'];
-            items.forEach((label,k)=>tag(a,x+115+k*225,y+158,160,label,teal,27));
-            for(const offset of [0,225]){
-                const start=x+214+offset,end=x+240+offset,center=y+158;
-                line(a,start,center,end,center,teal,5);
-                path(a,`M${end-10} ${center-8}L${end} ${center}L${end-10} ${center+8}`,teal,5);
+            const labels=[
+                {text:'콘센트 220V',center:118,width:192},
+                {text:'고전압 장치',center:358,width:160},
+                {text:'마그네트론',center:582,width:160}
+            ];
+            const centerY=y+158,arrowGap=21;
+            labels.forEach(label=>tag(a,x+label.center,centerY,label.width,label.text,teal,27));
+            for(let k=1;k<labels.length;k++){
+                const left=labels[k-1],right=labels[k];
+                const start=x+left.center+left.width/2+arrowGap;
+                const end=x+right.center-right.width/2-arrowGap;
+                line(a,start,centerY,end,centerY,teal,5);
+                path(a,`M${end-10} ${centerY-8}L${end} ${centerY}L${end-10} ${centerY+8}`,teal,5);
             }
-            wave(a,x+510,y+225,x+620,y+225,{cycles:3});
+            wave(a,x+527,y+225,x+637,y+225,{cycles:3});
         }else if(i===1){
             rect(a,x+151,y+82,388,146,'#edf2f6','#9aa3ab');
             wave(a,x+179,y+107,x+335,y+202,{cycles:3});
