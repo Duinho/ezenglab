@@ -613,12 +613,17 @@ const SCENES = (() => {
     const boardPins=[...board.querySelectorAll('circle[cy="450"]')];
     const boardName=[...board.querySelectorAll('text')].find(node=>node.textContent==='와이파이 공유기 속 기판');
     const holeName=[...board.querySelectorAll('text')].find(node=>node.textContent==='이름표 없는 구멍 네 개');
-    const boardTrace=board.querySelector('line[stroke-dasharray]');
+    const oldTrace=board.querySelector('line[stroke-dasharray]');
+    const boardTrace=path(board,'M400 330L470 440','#7fbf9a','none',3);
+    boardTrace.setAttribute('stroke-dasharray','6 5');
+    oldTrace.replaceWith(boardTrace);
     const measurementPins=[145,290,435,580];
     action('삼 점 삼 볼트로',u=>{
       boardBody.setAttribute('height',400-u*27);
       boardPins.forEach((pin,i)=>pin.setAttribute('cx',470+30*i+u*(measurementPins[i]-(470+30*i))));
-      boardTrace.setAttribute('x2',470+u*(measurementPins[2]-470));
+      const initialBend=400+(470-400)*94/110;
+      const bend=initialBend+(490-initialBend)*u;
+      boardTrace.setAttribute('d','M400 330L'+bend+' 424L'+(470+u*(measurementPins[2]-470))+' 440');
       boardName.setAttribute('x',u>0?486:247);
       boardName.setAttribute('y',u>0?61:540);
       holeName.setAttribute('y',u>0?172:442);
