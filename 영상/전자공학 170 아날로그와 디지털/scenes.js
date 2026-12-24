@@ -124,17 +124,22 @@ function wheel(p,cx,cy,r,angle) {
   turn(angle);
   return {g,turn};
 }
-function knob(p,cx,cy,r) {
+function knob(p,cx,cy,r,tick='#dbe6f5') {
   const g=group(p);
   const outer=dot(g,cx,cy,r,'#f2f2f2');
   outer.setAttribute('stroke','#333');
   outer.setAttribute('stroke-width',6);
   for(const a of [-135,-90,-45,0,45,90,135]){
     const rad=(a-90)*Math.PI/180;
-    line(g,cx+(r+10)*Math.cos(rad),cy+(r+10)*Math.sin(rad),cx+(r+24)*Math.cos(rad),cy+(r+24)*Math.sin(rad),'#9aa3ab',3);
+    line(g,cx+(r+10)*Math.cos(rad),cy+(r+10)*Math.sin(rad),cx+(r+24)*Math.cos(rad),cy+(r+24)*Math.sin(rad),tick,3);
   }
   const hand=line(g,cx,cy,cx,cy-r*.75,'#333',9);
   return degrees=>hand.setAttribute('transform','rotate('+degrees+' '+cx+' '+cy+')');
+}
+function potentiometer(p,x,y,width,height,r) {
+  const g=group(p);
+  rect(g,x,y,width,height,blue,'none',14);
+  return knob(g,x+width/2,y+height/2,r);
 }
 function mic(p,x,y) {
   rect(p,x-22,y-58,44,75,'#555','#333',22);
@@ -208,14 +213,15 @@ SCENES.L04=scene('아날로그와 디지털의 수수께끼',(p,show,motion)=>{
     label(g,x+352,183,title,37);
     if(i===0) {
       for(let k=0;k<3;k++){
-        const xx=x+60+k*195;
-        rect(g,xx,247,179,169,'#fff');
-        wheel(g,xx+89,328,61,-90+80*k);
-        label(g,xx+89,448,(k+1)+'장',31,muted);
+        const xx=x+67+k*195;
+        const cx=xx+84.5;
+        rect(g,xx,247,169,169,'#fff');
+        wheel(g,cx,331.5,61,-90+80*k);
+        label(g,cx,448,(k+1)+'장',31,muted);
       }
       label(g,x+346,526,'실제로는 시계 방향 →',33,green);
     } else {
-      const turn=knob(g,x+192,342,91);
+      const turn=potentiometer(g,x+76,232,228,217,72);
       rect(g,x+357,259,259,163,'#1d1f22','none',14);
       const value=label(g,x+486,340,'512',69,'#7cfc9a');
       motion('사이 정수만',.52,u=>value.textContent=String(u<.33?0:u<.67?512:1023));
@@ -312,9 +318,9 @@ SCENES.L07=scene('샘플링, 얼마나 자주 잴까?',(p,show,motion)=>{
 },1);
 SCENES.L08=scene('양자화, 얼마나 잘게 적을까?',(p,show,motion)=>{
   for(const [i,levels] of [4,16].entries()){
-    const x=66+i*707,a={x:x+45,y:220,w:591,h:196};
+    const x=65+i*707,a={x:x+(675-591)/2,y:228,w:591,h:196};
     rect(p,x,145,675,304,soft);
-    label(p,x+338,185,i?'4비트 = 16칸':'2비트 = 4칸',37,purple);
+    label(p,x+337.5,185,i?'4비트 = 16칸':'2비트 = 4칸',37,purple);
     plot(p,a,signal,{color:lightBlue,width:4});
     const step=group(p);
     quant(step,a,levels);
@@ -369,14 +375,15 @@ SCENES.L10=scene('바퀴는 왜 거꾸로 돌까?',(p,show,motion)=>{
   label(p,756,152,'바큇살 네 개, 영상 한 장마다 80도씩 돌면',40);
   for(let i=0;i<4;i++){
     const x=62+i*364,g=group(p);
-    rect(g,x,209,295,225,soft);
-    const w=wheel(g,x+147,321,89,-90+i*80);
+    const cx=x+147.5;
+    rect(g,cx-112.5,209,225,225,soft);
+    const w=wheel(g,cx,321.5,89,-90+i*80);
     const pin=w.g.querySelector('g circle');
     show(pin,'팔십 도씩 돌면',.44);
     if(i===0)motion('구십 도마다',.32,(u,t)=>{if(t>=0)w.turn(-90+90*u);});
     if(i===0)motion('팔십 도씩 돌면',.44,(u,t)=>{if(t>=0)w.turn(-90);});
-    label(g,x+147,468,(i+1)+'장',32,muted);
-    show(label(g,x+147,518,'빨간 점 '+(i*80)+'도',31,red),'팔십 도씩 돌면',.44);
+    label(g,cx,468,(i+1)+'장',32,muted);
+    show(label(g,cx,518,'빨간 점 '+(i*80)+'도',31,red),'팔십 도씩 돌면',.44);
     show(g,'사진을 찍어',.11+i*.04,.32+i*.18);
     if(i<3)show(label(p,x+329,321,'←',33,muted),'십 도씩',.61);
   }
@@ -414,9 +421,8 @@ SCENES.L11=scene('그래서 1초에 40,000번 넘게',(p,show,motion)=>{
 SCENES.L12=scene('아두이노 눈에는 0~1023',(p,show,motion)=>{
   rect(p,66,222,283,242,'#1f8a9a','none',15);
   label(p,207,510,'아두이노 우노',31,muted);
-  rect(p,551,211,218,261,soft);
-  const turn=knob(p,660,323,63);
-  const terminals=[254,323,392];
+  const turn=potentiometer(p,551,211,218,261,63);
+  const terminals=[273.5,341.5,409.5];
   for(const [i,y] of terminals.entries()){
     const color=[red,teal,ink][i];
     label(p,310,y,['5V','A0','GND'][i],29,'#fff','end');
