@@ -267,7 +267,15 @@ M["anc"] = """
 <line x1="50" y1="280" x2="390" y2="280" stroke="#14936a" stroke-width="8" stroke-linecap="round"/>
 <text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">소리 + 반대 소리 = 0</text>"""
 
+M["gps"] = """
+<clipPath id="gpsc"><rect x="20" y="20" width="400" height="330"/></clipPath>
+<g clip-path="url(#gpsc)"><circle cx="110" cy="110" r="149.2" fill="none" stroke="#00798c" stroke-width="5"/><circle cx="335" cy="105" r="148.7" fill="none" stroke="#7b4fb5" stroke-width="5"/><circle cx="230" cy="330" r="125.1" fill="none" stroke="#e07b1f" stroke-width="5"/></g>
+<rect x="80" y="103" width="18" height="14" fill="#3a6db5"/><rect x="122" y="103" width="18" height="14" fill="#3a6db5"/><rect x="101" y="99" width="18" height="22" rx="3" fill="#9aa3ab"/><rect x="305" y="98" width="18" height="14" fill="#3a6db5"/><rect x="347" y="98" width="18" height="14" fill="#3a6db5"/><rect x="326" y="94" width="18" height="22" rx="3" fill="#9aa3ab"/><rect x="200" y="323" width="18" height="14" fill="#3a6db5"/><rect x="242" y="323" width="18" height="14" fill="#3a6db5"/><rect x="221" y="319" width="18" height="22" rx="3" fill="#9aa3ab"/>
+<circle cx="225" cy="205" r="13" fill="#d1495b" stroke="#fff" stroke-width="4"/>
+<text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">거리 셋이 만나는 곳</text>"""
+
 COVERS = {
+    "통신 170 GPS": ("gps", "신호가 걸린 시간으로 거리를 재고\n위성 넷으로 위치를 찾아요"),
     "생활 기기 150 노이즈 캔슬링": ("anc", "소음을 듣고 거꾸로 된 소리를\n더해서 지워요"),
     "전자 부품 280 브레드보드": ("breadboard", "구멍 속 금속 띠가\n정해진 구멍끼리 이어 줘요"),
     "전자공학 170 아날로그와 디지털": ("adc", "일정한 간격으로 재서\n정해진 칸의 숫자로 적어요"),
@@ -307,6 +315,7 @@ TITLE_LINES = {  # 왼쪽 정사각형에 크게 넣을 제목 줄(없으면 띄
     "전자공학 170 아날로그와 디지털": ["아날로그와", "디지털"],
     "전자 부품 280 브레드보드": ["브레드", "보드"],
     "생활 기기 150 노이즈 캔슬링": ["노이즈", "캔슬링"],
+    "통신 170 GPS": ["GPS"],
     "통신 120 I2C": ["I2C"],
     "통신 110 UART": ["UART"],
     "통신 100 통신 첫걸음": ["통신", "첫걸음"],
