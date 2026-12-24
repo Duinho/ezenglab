@@ -231,7 +231,20 @@ M["i2c"] = """<rect x="30" y="40" width="110" height="120" rx="12" fill="#1f8a9a
 <g font-family="P" font-weight="800" font-size="24" fill="#3a6db5" text-anchor="middle"><text x="205" y="306">0x3C</text><text x="285" y="306">0x68</text><text x="365" y="306">0x77</text></g>
 <text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="36" fill="{c}">두 선 · 여럿 · 주소</text>"""
 
+M["shortcut"] = """
+<clipPath id="scut"><rect x="60" y="60" width="320" height="260" rx="16"/></clipPath>
+<g clip-path="url(#scut)"><rect x="60" y="60" width="320" height="260" fill="#dbe9f5"/>
+<ellipse cx="140" cy="330" rx="170" ry="100" fill="#eef5fb"/><ellipse cx="330" cy="330" rx="140" ry="90" fill="#ffffff"/>
+<rect x="60" y="230" width="320" height="90" fill="#ffd24d" opacity="0.55"/></g>
+<rect x="60" y="60" width="320" height="260" rx="16" fill="none" stroke="#333" stroke-width="5"/>
+<polygon points="168,150 176,96 206,134" fill="#9aa3ab" stroke="#59616a" stroke-width="4"/><polygon points="272,150 264,96 234,134" fill="#9aa3ab" stroke="#59616a" stroke-width="4"/>
+<polygon points="164,146 276,146 268,210 220,250 172,210" fill="#9aa3ab" stroke="#59616a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="186,174 210,150 220,166 230,150 254,174 244,214 220,236 196,214" fill="#fff"/>
+<circle cx="200" cy="180" r="6" fill="#222"/><circle cx="240" cy="180" r="6" fill="#222"/><ellipse cx="220" cy="214" rx="10" ry="7" fill="#222"/>
+<text x="220" y="390" text-anchor="middle" font-family="P" font-weight="800" font-size="38" fill="{c}">늑대일까, 눈일까</text>"""
+
 COVERS = {
+    "인공지능 280 지름길 학습": ("shortcut", "정답률만 보지 말고\n무엇을 보고 맞혔는지 확인해요"),
     "통신 120 I2C": ("i2c", "두 가닥에 여럿을 매달고\n주소로 한 부품씩 불러요"),
     "통신 110 UART": ("uart", "TX는 상대 RX로,\n빠르기만 약속해요"),
     "통신 100 통신 첫걸음": ("comm", "0과 1을 약속한 규칙대로\n주고받는 일이에요"),
@@ -263,6 +276,7 @@ SUB_LINES = {  # 오른쪽 부제의 줄바꿈을 직접 정할 때(짝을 이�
 }
 
 TITLE_LINES = {  # 왼쪽 정사각형에 크게 넣을 제목 줄(없으면 띄어쓰기 기준으로 나눔)
+    "인공지능 280 지름길 학습": ["지름길", "학습"],
     "통신 120 I2C": ["I2C"],
     "통신 110 UART": ["UART"],
     "통신 100 통신 첫걸음": ["통신", "첫걸음"],
