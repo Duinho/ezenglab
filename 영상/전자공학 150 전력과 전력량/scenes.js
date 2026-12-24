@@ -452,4 +452,63 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     txt(extras,1098,670,'설명란 블로그 글',35,gray);
     o.show(extras,'셀프 퀴즈는');
   });
+  SCENES.S1A=scene('출력 칸에 왜 여러 줄이 있을까요?',0,o=>{
+    const {p}=o;
+    battery(p,108,360,752,730);
+    txt(p,483,513,'출력',86,ink);
+    for(let i=0;i<4;i++){
+      const y=621+i*102;
+      o.show(line(p,249,y,715,y,gray,13),'여러 줄',i*.15);
+    }
+    o.show(label(p,942,585,478,145,'W = V × A',orange,73),'와트인데');
+    o.show(txt(p,775,1440,'?',130,red),'왜 그럴까요');
+  });
+
+  SCENES.S2A=scene('기내에 들고 탈 수 있을까요?',0,o=>{
+    const {p}=o;
+    const body=battery(p,92,420,615,339);
+    txt(body,399,617,'20000mAh',76);
+    o.show(label(p,847,420,612,339,'1개당 160Wh 이하',blue,61),'백육십 와트시');
+    o.show(txt(p,775,677,'≠',95,red),'단위가 달라서');
+    o.show(txt(p,775,1310,'?',128,red),'들고 탈 수');
+  });
+
+  function dualCapacity(p){
+    const shape=battery(p,335,447,879,568);
+    txt(shape,775,682,'10000mAh',117);
+    txt(shape,775,868,'5500mAh',78,gray);
+  }
+
+  SCENES.S3A=scene('한 배터리에 용량이 두 개?',0,o=>{
+    dualCapacity(o.p);
+    o.show(txt(o.p,775,1340,'?',128,red),'어느 쪽이');
+  });
+
+  SCENES.S1E=scene('담긴 에너지는 어떻게 셀까요?',0,o=>{
+    battery(o.p,336,445,878,505,'','',.68);
+    o.show(txt(o.p,775,755,'? Wh',120,purple),'어떻게 셀까요');
+  });
+
+  SCENES.S2E=scene('두 값 중 어느 쪽을 봐야 할까요?',0,o=>{
+    dualCapacity(o.p);
+    o.show(txt(o.p,775,1340,'?',125,red),'어느 쪽을');
+  });
+
+  SCENES.S3E=scene('왜 전압을 올릴까요?',0,o=>{
+    const {p}=o;
+    outline(p,235,628,396,368,tint[orange],orange,49);
+    line(p,631,746,738,746,ink,21);
+    line(p,631,878,738,878,ink,21);
+    outline(p,935,468,193,530,tint[green],green,26);
+    const bar=outline(p,950,971,163,12,green,'none',12);
+    o.action('전압을 올릴까요',u=>{
+      bar.setAttribute('height',12+475*u);
+      bar.setAttribute('y',983-12-475*u);
+    },.65);
+    o.show(txt(p,775,1320,'?',125,red),'올릴까요');
+  });
+
+  for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D']){
+    SCENES[id]={init(){},frame(){}};
+  }
 })();
