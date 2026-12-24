@@ -31,11 +31,11 @@ const art = {
   },
   "snow_husky_lit": {
     "viewBox": "0 0 400 240",
-    "svg": "<clipPath id='c0_0'><rect x='0' y='0' width='400' height='240' rx='10'/></clipPath><g clip-path='url(#c0_0)'><rect x='0' y='0' width='400' height='240' fill='#dbe9f5'/><ellipse cx='100.0' cy='240' rx='200.0' ry='100.8' fill='#eef5fb'/><ellipse cx='340.0' cy='244.8' rx='180.0' ry='86.39999999999999' fill='#ffffff'/><circle cx='40.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='92.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='144.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='196.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='248.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='300.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='352.0' cy='28.8' r='4' fill='#ffffff'/><rect x='0' y='148.8' width='400' height='91.2' fill='#ffd24d' opacity='0.55'/><rect x='0' y='0' width='88.0' height='148.8' fill='#ffd24d' opacity='0.55'/><rect x='312.0' y='0' width='88.0' height='148.8' fill='#ffd24d' opacity='0.55'/><polygon points='144.8,88.8 152.0,31.2 185.6,72.0' fill='#9aa3ab' stroke='#59616a' stroke-width='3'/><polygon points='255.2,88.8 248.0,31.2 214.4,72.0' fill='#9aa3ab' stroke='#59616a' stroke-width='3'/><polygon points='140.0,84.0 260.0,84.0 252.8,151.2 200.0,194.4 147.2,151.2' fill='#9aa3ab' stroke='#59616a' stroke-width='3' stroke-linejoin='round'/><polygon points='164.0,120.0 190.4,88.8 200.0,108.0 209.6,88.8 236.0,120.0 224.0,160.8 200.0,184.8 176.0,160.8' fill='#ffffff'/><circle cx='178.4' cy='115.2' r='6.0' fill='#222'/><circle cx='221.6' cy='115.2' r='6.0' fill='#222'/><ellipse cx='200.0' cy='160.8' rx='10.8' ry='7.2' fill='#222'/></g><rect x='0' y='0' width='400' height='240' rx='10' fill='none' stroke='#333' stroke-width='3'/>"
+    "svg": "<clipPath id='c0_0'><rect x='0' y='0' width='400' height='240' rx='10'/></clipPath><g clip-path='url(#c0_0)'><rect x='0' y='0' width='400' height='240' fill='#dbe9f5'/><ellipse cx='100.0' cy='240' rx='200.0' ry='100.8' fill='#eef5fb'/><ellipse cx='340.0' cy='244.8' rx='180.0' ry='86.39999999999999' fill='#ffffff'/><circle cx='40.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='92.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='144.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='196.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='248.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='300.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='352.0' cy='28.8' r='4' fill='#ffffff'/><rect x='0' y='160.0' width='400' height='80.0' fill='#ffd24d' opacity='0.55'/><rect x='0' y='0' width='100.0' height='160.0' fill='#ffd24d' opacity='0.55'/><rect x='300.0' y='0' width='100.0' height='160.0' fill='#ffd24d' opacity='0.55'/><polygon points='144.8,88.8 152.0,31.2 185.6,72.0' fill='#9aa3ab' stroke='#59616a' stroke-width='3'/><polygon points='255.2,88.8 248.0,31.2 214.4,72.0' fill='#9aa3ab' stroke='#59616a' stroke-width='3'/><polygon points='140.0,84.0 260.0,84.0 252.8,151.2 200.0,194.4 147.2,151.2' fill='#9aa3ab' stroke='#59616a' stroke-width='3' stroke-linejoin='round'/><polygon points='164.0,120.0 190.4,88.8 200.0,108.0 209.6,88.8 236.0,120.0 224.0,160.8 200.0,184.8 176.0,160.8' fill='#ffffff'/><circle cx='178.4' cy='115.2' r='6.0' fill='#222'/><circle cx='221.6' cy='115.2' r='6.0' fill='#222'/><ellipse cx='200.0' cy='160.8' rx='10.8' ry='7.2' fill='#222'/></g><rect x='0' y='0' width='400' height='240' rx='10' fill='none' stroke='#333' stroke-width='3'/>"
   },
   "snow_wolf_lit": {
     "viewBox": "0 0 400 240",
-    "svg": "<clipPath id='c0_0'><rect x='0' y='0' width='400' height='240' rx='10'/></clipPath><g clip-path='url(#c0_0)'><rect x='0' y='0' width='400' height='240' fill='#dbe9f5'/><ellipse cx='100.0' cy='240' rx='200.0' ry='100.8' fill='#eef5fb'/><ellipse cx='340.0' cy='244.8' rx='180.0' ry='86.39999999999999' fill='#ffffff'/><circle cx='40.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='92.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='144.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='196.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='248.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='300.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='352.0' cy='28.8' r='4' fill='#ffffff'/><rect x='0' y='148.8' width='400' height='91.2' fill='#ffd24d' opacity='0.55'/><rect x='0' y='0' width='88.0' height='148.8' fill='#ffd24d' opacity='0.55'/><rect x='312.0' y='0' width='88.0' height='148.8' fill='#ffd24d' opacity='0.55'/><polygon points='144.8,88.8 152.0,31.2 185.6,72.0' fill='#8a7a66' stroke='#5f5446' stroke-width='3'/><polygon points='255.2,88.8 248.0,31.2 214.4,72.0' fill='#8a7a66' stroke='#5f5446' stroke-width='3'/><polygon points='140.0,84.0 260.0,84.0 252.8,151.2 200.0,194.4 147.2,151.2' fill='#8a7a66' stroke='#5f5446' stroke-width='3' stroke-linejoin='round'/><polygon points='176.0,136.8 224.0,136.8 214.4,172.8 200.0,184.8 185.6,172.8' fill='#b7aa96'/><circle cx='178.4' cy='115.2' r='6.0' fill='#222'/><circle cx='221.6' cy='115.2' r='6.0' fill='#222'/><ellipse cx='200.0' cy='160.8' rx='10.8' ry='7.2' fill='#222'/></g><rect x='0' y='0' width='400' height='240' rx='10' fill='none' stroke='#333' stroke-width='3'/>"
+    "svg": "<clipPath id='c0_0'><rect x='0' y='0' width='400' height='240' rx='10'/></clipPath><g clip-path='url(#c0_0)'><rect x='0' y='0' width='400' height='240' fill='#dbe9f5'/><ellipse cx='100.0' cy='240' rx='200.0' ry='100.8' fill='#eef5fb'/><ellipse cx='340.0' cy='244.8' rx='180.0' ry='86.39999999999999' fill='#ffffff'/><circle cx='40.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='92.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='144.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='196.0' cy='28.8' r='4' fill='#ffffff'/><circle cx='248.0' cy='45.6' r='4' fill='#ffffff'/><circle cx='300.0' cy='62.4' r='4' fill='#ffffff'/><circle cx='352.0' cy='28.8' r='4' fill='#ffffff'/><rect x='0' y='160.0' width='400' height='80.0' fill='#ffd24d' opacity='0.55'/><rect x='0' y='0' width='100.0' height='160.0' fill='#ffd24d' opacity='0.55'/><rect x='300.0' y='0' width='100.0' height='160.0' fill='#ffd24d' opacity='0.55'/><polygon points='144.8,88.8 152.0,31.2 185.6,72.0' fill='#8a7a66' stroke='#5f5446' stroke-width='3'/><polygon points='255.2,88.8 248.0,31.2 214.4,72.0' fill='#8a7a66' stroke='#5f5446' stroke-width='3'/><polygon points='140.0,84.0 260.0,84.0 252.8,151.2 200.0,194.4 147.2,151.2' fill='#8a7a66' stroke='#5f5446' stroke-width='3' stroke-linejoin='round'/><polygon points='176.0,136.8 224.0,136.8 214.4,172.8 200.0,184.8 185.6,172.8' fill='#b7aa96'/><circle cx='178.4' cy='115.2' r='6.0' fill='#222'/><circle cx='221.6' cy='115.2' r='6.0' fill='#222'/><ellipse cx='200.0' cy='160.8' rx='10.8' ry='7.2' fill='#222'/></g><rect x='0' y='0' width='400' height='240' rx='10' fill='none' stroke='#333' stroke-width='3'/>"
   },
   "cross": {
     "viewBox": "0 0 64 64",
@@ -46,12 +46,12 @@ const art = {
     "svg": "<polyline points='10.0,32.0 25.4,47.4 54.0,14.4' fill='none' stroke='#14936a' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>"
   },
   "horse": {
-    "viewBox": "0 0 294 250",
-    "svg": "<rect x='48.0' y='162.0' width='14.0' height='74.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3'/><rect x='48.0' y='234.0' width='14.0' height='8.0' fill='#333'/><rect x='78.0' y='162.0' width='14.0' height='74.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3'/><rect x='78.0' y='234.0' width='14.0' height='8.0' fill='#333'/><rect x='168.0' y='162.0' width='14.0' height='74.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3'/><rect x='168.0' y='234.0' width='14.0' height='8.0' fill='#333'/><rect x='196.0' y='188.0' width='14.0' height='48.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3'/><rect x='196.0' y='208.0' width='14.0' height='8.0' fill='#333'/><ellipse cx='123.0' cy='142.0' rx='95.0' ry='40.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3'/><polygon points='178.0,122.0 218.0,42.0 250.0,46.0 214.0,138.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3'/><polygon points='214.0,28.0 268.0,48.0 280.0,70.0 252.0,76.0 218.0,62.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3' stroke-linejoin='round'/><polygon points='220.0,30.0 226.0,8.0 234.0,32.0' fill='#b07a4a' stroke='#6e4a2c' stroke-width='3'/><circle cx='240.0' cy='46.0' r='4.0' fill='#222'/><path d='M214.0,36.0 Q188.0,72.0 178.0,120.0' fill='none' stroke='#4a3020' stroke-width='6.0'/><path d='M30.0,130.0 Q4.0,152.0 12.0,192.0' fill='none' stroke='#4a3020' stroke-width='8.0' stroke-linecap='round'/>"
+    "viewBox": "0 0 305 279",
+    "svg": "<g transform='translate(19.0,268.0) scale(1.0)' stroke-linejoin='round'><path d='M34 -140 C6 -146 -8 -118 -4 -88 C-3 -74 -10 -62 -14 -54 C8 -58 18 -78 16 -98 C15 -114 22 -122 34 -122 Z' fill='#4a3020'/><path d='M58 -105 L70 -62 L66 -36 L68 0 L84 0 L83 -36 L90 -64 L98 -100 Z' fill='#94643a' stroke='#6e4a2c' stroke-width='3'/><path d='M148 -105 L152 -52 L150 0 L165 0 L168 -52 L176 -100 Z' fill='#94643a' stroke='#6e4a2c' stroke-width='3'/><path d='M26 -122 C26 -160 66 -160 108 -153 C146 -149 170 -164 192 -160 C214 -142 212 -98 188 -88 C152 -76 112 -80 82 -84 C46 -84 26 -94 26 -122 Z' fill='none' stroke='#6e4a2c' stroke-width='6'/><path d='M152 -148 C178 -168 194 -204 206 -234 L240 -212 C234 -178 224 -140 206 -106 Z' fill='none' stroke='#6e4a2c' stroke-width='6'/><path d='M204 -236 C214 -246 232 -244 242 -232 L274 -198 C282 -188 275 -174 262 -176 L234 -186 C216 -188 204 -206 204 -236 Z' fill='none' stroke='#6e4a2c' stroke-width='6'/><path d='M210 -236 L213 -262 L230 -239 Z' fill='none' stroke='#6e4a2c' stroke-width='6'/><path d='M28 -128 C26 -98 46 -84 42 -62 L34 -40 L38 0 L55 0 L53 -38 C58 -60 82 -72 90 -100 Z' fill='none' stroke='#6e4a2c' stroke-width='6'/><path d='M172 -118 L214 -86 C222 -80 224 -72 221 -64 L211 -28 L196 -32 L203 -66 L160 -88 Z' fill='none' stroke='#6e4a2c' stroke-width='6'/><path d='M26 -122 C26 -160 66 -160 108 -153 C146 -149 170 -164 192 -160 C214 -142 212 -98 188 -88 C152 -76 112 -80 82 -84 C46 -84 26 -94 26 -122 Z' fill='#b07a4a'/><path d='M152 -148 C178 -168 194 -204 206 -234 L240 -212 C234 -178 224 -140 206 -106 Z' fill='#b07a4a'/><path d='M204 -236 C214 -246 232 -244 242 -232 L274 -198 C282 -188 275 -174 262 -176 L234 -186 C216 -188 204 -206 204 -236 Z' fill='#b07a4a'/><path d='M210 -236 L213 -262 L230 -239 Z' fill='#b07a4a'/><path d='M28 -128 C26 -98 46 -84 42 -62 L34 -40 L38 0 L55 0 L53 -38 C58 -60 82 -72 90 -100 Z' fill='#b07a4a'/><path d='M172 -118 L214 -86 C222 -80 224 -72 221 -64 L211 -28 L196 -32 L203 -66 L160 -88 Z' fill='#b07a4a'/><path d='M67 -9 L68 0 L84 0 L84 -9 Z' fill='#33302d' stroke='#33302d' stroke-width='4'/><path d='M150 -9 L150 0 L165 0 L165 -9 Z' fill='#33302d' stroke='#33302d' stroke-width='4'/><path d='M37 -9 L38 0 L55 0 L55 -9 Z' fill='#33302d' stroke='#33302d' stroke-width='4'/><path d='M213 -36 L211 -26 L194 -30 L197 -40 Z' fill='#33302d' stroke='#33302d' stroke-width='4'/><path d='M206 -240 C188 -230 180 -196 150 -152 C166 -156 178 -168 186 -180 C198 -196 206 -214 214 -232 Z' fill='#4a3020'/><circle cx='233' cy='-216' r='4.5' fill='#222'/><circle cx='267' cy='-189' r='2.5' fill='#4a3020'/><path d='M190 -10 q12 8 26 0 M184 0 q18 11 38 0' fill='none' stroke='#8a8a8a' stroke-width='3' stroke-linecap='round'/></g>"
   },
   "person": {
-    "viewBox": "0 0 62 186",
-    "svg": "<circle cx='31' cy='30.0' r='24.0' fill='#f1c9a5' stroke='#c99a74' stroke-width='3'/><rect x='5.0' y='58.0' width='52.0' height='78.0' rx='14.0' fill='#3f6e9e'/><rect x='9.0' y='132.0' width='18.0' height='48.0' fill='#3d4450'/><rect x='35.0' y='132.0' width='18.0' height='48.0' fill='#3d4450'/>"
+    "viewBox": "0 0 74 192",
+    "svg": "<g transform='translate(37.0,185.0) scale(1.0)' stroke-linejoin='round' stroke-linecap='round'><path d='M-20 -62 L-19 -4 L-3 -4 L0 -50 L3 -4 L19 -4 L20 -62 Z' fill='#3d4450'/><path d='M-28 0 Q-28 -9 -18 -9 L-2 -9 L-2 0 Z M-3 0 Q-3 -9 5 -9 L20 -9 L20 0 Z' fill='#26292e'/><rect x='-7' y='-134' width='14' height='18' fill='#c99a74'/><path d='M-12 -122 L12 -122 Q28 -120 29 -104 L24 -56 L-24 -56 L-29 -104 Q-28 -120 -12 -122 Z' fill='#3f6e9e'/><path d='M-24 -108 L-30 -70' stroke='#2f567e' stroke-width='13'/><path d='M24 -108 L30 -70' stroke='#2f567e' stroke-width='13'/><circle cx='-31' cy='-60' r='6.5' fill='#f1c9a5'/><circle cx='31' cy='-60' r='6.5' fill='#f1c9a5'/><circle cx='0' cy='-152' r='24' fill='#f1c9a5' stroke='#c99a74' stroke-width='3'/><path d='M-20 -165 Q-14 -182 6 -180 Q28 -176 26 -148 Q20 -150 18 -162 Q0 -160 -20 -165 Z' fill='#4b4540'/><circle cx='-13' cy='-152' r='2.8' fill='#222'/><circle cx='3' cy='-152' r='2.8' fill='#222'/><path d='M-19 -160 L-10 -164 M0 -164 L9 -160' stroke='#4b4540' stroke-width='2.5'/><path d='M-11 -139 q6 -3 12 0' fill='none' stroke='#6a4a32' stroke-width='3'/></g>"
   },
   "xray": {
     "viewBox": "0 0 400 240",
@@ -70,7 +70,7 @@ const text = (p,x,y,value,size=32,fill=ink,anchor='middle') =>
 const card = (p,x,y,w,h,value,fg=ink,bg=soft,size=32) => {
   const g = group(p);
   box(g,x,y,w,h,bg);
-  text(g,x+w/2,y+h/2+size*.34,value,size,fg);
+  text(g,x+w/2,y+h/2,value,size,fg).setAttribute('dominant-baseline','central');
   return g;
 };
 function drawArt(p,key,x,y,w,h) {
@@ -80,8 +80,32 @@ function drawArt(p,key,x,y,w,h) {
   g.innerHTML = view.svg.replace(/c0_0/g,id);
   return g;
 }
-const photo = (p,x,y,w,h,bg,kind,highlight=false) =>
-  drawArt(p,bg+'_'+kind+(highlight?'_lit':''),x,y,w,h);
+function photo(p,x,y,w,h,bg,kind,highlight=false) {
+  const g = drawArt(p,bg+'_'+kind+(highlight?'_lit':''),x,y,w,h);
+  if (highlight) grid(g);
+  return g;
+}
+function grid(p) {
+  for (const x of [100,200,300]) line(p,x,1,x,239,'#fff',2.6);
+  for (const y of [80,160]) line(p,1,y,399,y,'#fff',2.6);
+}
+// 막대는 축 쪽 모서리를 유지하고 반대쪽만 둥글게 그립니다.
+function horizontalBar(p,x,y,h,color) {
+  const node=el('path',{fill:color},p);
+  return width=>{
+    const r=Math.min(8,h/2,width/2), end=x+width;
+    node.setAttribute('d','M'+x+' '+y+' H'+(end-r)+' Q'+end+' '+y+' '+end+' '+(y+r)+
+      ' V'+(y+h-r)+' Q'+end+' '+(y+h)+' '+(end-r)+' '+(y+h)+' H'+x+' Z');
+  };
+}
+function verticalBar(p,x,base,w,color) {
+  const node=el('path',{fill:color},p);
+  return height=>{
+    const top=base-height, r=Math.min(9,w/2,height/2), right=x+w;
+    node.setAttribute('d','M'+x+' '+base+' V'+(top+r)+' Q'+x+' '+top+' '+(x+r)+' '+top+
+      ' H'+(right-r)+' Q'+right+' '+top+' '+right+' '+(top+r)+' V'+base+' Z');
+  };
+}
 const norm = value => String(value).replace(/[^0-9가-힣a-z]/gi,'').toLowerCase();
 function wordTime(ctx,phrase,fallback) {
   const words = ctx.words.map(word => ({value:norm(word.text),start:word.start}));
@@ -134,11 +158,11 @@ function bars(p,x,y,labels,values,colors,anim,phrases) {
     const row = y + i*78;
     const [value,str] = values[i];
     text(p,x,row+28,label,29,ink,'start');
-    box(p,x+332,row,410,35,soft,'none',8);
-    const bar=box(p,x+332,row,0,35,colors[i],'none',8);
+    horizontalBar(p,x+332,row,35,soft)(410);
+    const bar=horizontalBar(p,x+332,row,35,colors[i]);
     const result=text(p,x+768,row+28,str,30,colors[i],'start');
     anim(phrases[i][0],phrases[i][1],u => {
-      bar.setAttribute('width',410*value*u);
+      bar(410*value*u);
       result.setAttribute('opacity',u);
     });
   });
@@ -193,10 +217,10 @@ SCENES.L05=scene('지름길 학습을 이해하는 세 가지 개념',(p,show) =
     const g=group(p);
     card(g,x+15,158,436,66,'개념 '+(i+1)+' · '+labels[i],colors[i],'#fff',30);
     if(i===0) photo(g,x+61,247,344,211,'snow','wolf');
-    if(i===1) for(let j=0;j<6;j++) photo(g,x+24+(j%3)*141,254+Math.floor(j/3)*100,133,87,j<3?'snow':'grass',j<3?'wolf':'husky');
+    if(i===1) for(let j=0;j<6;j++) photo(g,x+25+(j%3)*141,254+Math.floor(j/3)*100,133,87,j<3?'snow':'grass',j<3?'wolf':'husky');
     if(i===2){
-      photo(g,x+26,255,199,162,'snow','husky',true);
-      photo(g,x+240,255,199,162,'grass','wolf');
+      photo(g,x+26.5,255,199,162,'snow','husky',true);
+      photo(g,x+240.5,255,199,162,'grass','wolf');
       text(g,x+125,455,'근거 칠하기',28,teal);
       text(g,x+340,455,'새 사진',28,teal);
     }
@@ -216,19 +240,19 @@ SCENES.L06=scene('세 개념으로 보는 실험 네 컷',(p,show) => {
     card(g,x+20,y+15,58,50,String(i+1),colors[i],'#fff',28);
     text(g,x+103,y+51,titles[i],32,ink,'start');
     if(terms[i]) card(g,x+540,y+17,137,49,terms[i],colors[i],'#fff',28);
-    if(i===0) pairs(g,x+56,y+76,133,86,false,false);
+    if(i===0) pairs(g,x+64,y+76,133,86,false,false);
     if(i===1){
       text(g,x+350,y+131,'늑대 사진에만 있는 것은?',35,orange);
       card(g,x+81,y+153,537,78,'흰 눈 배경 → 늑대',orange,'#fff0e1',38);
     }
     if(i>=2){
-      photo(g,x+43,y+80,300,176,'snow','husky');
+      photo(g,x+54,y+80,300,176,'snow','husky');
       const aside=group(g);
       if(i===2){
         text(aside,x+486,y+180,'→ 늑대',38,red);
         drawArt(aside,'cross',583+x,y+142,66,66);
       } else {
-        photo(aside,x+43,y+80,300,176,'snow','husky',true);
+        photo(aside,x+54,y+80,300,176,'snow','husky',true);
         text(aside,x+500,y+151,'동물이 아니라 눈',35,teal);
         text(aside,x+500,y+207,'→ 지름길 들통',33,teal);
         show(aside,'칠해진 곳은',.86);
@@ -263,11 +287,10 @@ SCENES.L07=scene('AI는 가장 쉬운 단서를 골라요',(p,show,anim) => {
   const weight=group(p);
   text(weight,196,588,'눈',31);
   text(weight,196,651,'귀',31);
-  box(weight,250,555,255,41,'#dc8d51','none',8);
-  box(weight,250,618,255,41,'#a2aca8','none',8);
-  const grow=box(weight,250,555,255,41,orange,'none',8);
+  horizontalBar(weight,250,618,41,'#a2aca8')(255);
+  const grow=horizontalBar(weight,250,555,41,orange);
   show(weight,'가중치를 고치는',.13);
-  anim('눈 쪽 가중치가',.76,u=>grow.setAttribute('width',255+542*u));
+  anim('눈 쪽 가중치가',.76,u=>grow(255+542*u));
 },1);
 SCENES.L08=scene('단서는 데이터를 모은 방식에서 생겨요',(p,show,anim) => {
   show(card(p,91,111,443,59,'잭 연구진 · 2018년',purple),'잭 연구진은',.11);
@@ -289,18 +312,27 @@ SCENES.L09=scene('판단 근거를 칠해 봐요',(p,show,anim) => {
     box(p,x,157,467,403,soft);
     const g=group(p);
     text(g,x+234,221,(i+1)+'. '+titles[i],30,teal);
-    photo(g,x+36,250,394,239,'snow','husky',i===2);
-    if(i<2){
-      for(let j=1;j<4;j++)line(g,x+36+j*98.5,251,x+36+j*98.5,488,'#fff',3);
-      for(let j=1;j<3;j++)line(g,x+37,250+j*79.666,x+429,250+j*79.666,'#fff',3);
+    const picture=photo(g,x+37.5,250,392,235.2,'snow','husky',i===2);
+    if (i===1){
+      const clipId=picture.querySelector('clipPath').id;
+      const maskLayer=el('g',{'clip-path':'url(#'+clipId+')'},picture);
+      const masks=Array.from({length:2},()=>box(maskLayer,0,0,100,80,'#a3abae','none',0));
+      box(picture,0,0,400,240,'none','#333',10);
+      const placements=[[[200,0],[300,80]],[[100,80],[200,160]],[[0,160],[300,160]]];
+      anim(steps[i],.38,u=>{
+        const cells=placements[Math.min(2,Math.floor(u*3))];
+        masks.forEach((mask,j)=>{
+          mask.setAttribute('x',cells[j][0]);
+          mask.setAttribute('y',cells[j][1]);
+        });
+      },1.15);
     }
+    if(i<2)grid(picture);
     if(i===1){
-      const mask=box(g,x+36,409,196,79,'#a3abae','#fff',0);
-      anim(steps[i],.38,u=>mask.setAttribute('transform',u<.33?'translate(197 -159)':u<.66?'translate(98 -80)':''));
-      text(g,x+104,531,'늑대 점수',27,gray);
-      box(g,x+181,511,220,22,'#d6e2d9','none',4);
-      const score=box(g,x+181,511,190,22,orange,'none',4);
-      anim('뚝 떨어지면',.56,u=>score.setAttribute('width',190-140*u));
+      text(g,x+103,531,'늑대 점수',27,gray);
+      horizontalBar(g,x+178,511,22,'#d6e2d9')(220);
+      const score=horizontalBar(g,x+178,511,22,orange);
+      anim('뚝 떨어지면',.56,u=>score(190-140*u));
     }
     if(i===2)text(g,x+234,534,'칠해진 곳 = 판단 근거',29,teal);
     show(g,steps[i],.15+i*.30);
@@ -310,7 +342,7 @@ SCENES.L09=scene('판단 근거를 칠해 봐요',(p,show,anim) => {
 SCENES.L10=scene('판단 근거를 보여 주면 믿음이 달라져요',(p,show,anim) => {
   const plot=group(p),base=571,unit=10.65;
   text(plot,647,149,'대학원생 27명에게 판단 근거를 보여 줬더니',34);
-  text(plot,224,205,'27명 중',30,gray);
+  text(plot,159,421,'27명 중',30,gray);
   for(let i=0;i<=27;i+=9){
     const y=base-i*unit;
     line(plot,283,y,1128,y);
@@ -320,13 +352,17 @@ SCENES.L10=scene('판단 근거를 보여 주면 믿음이 달라져요',(p,show
   const data=[[413,10,'#8c9792','근거를 보기 전에는',.25],[566,3,orange,'세 명만',.43],
               [804,12,'#8c9792','열두 명에서',.56],[957,25,teal,'스물다섯 명으로',.69]];
   for(const [x,count,color,phrase,at] of data){
-    const bar=box(plot,x,base,103,0,color,'none',5);
-    const lab=text(plot,x+51.5,base-14,count+'명',32,color);
+    const bar=verticalBar(plot,x,base,103,color);
+    const caption=group(plot);
+    const backdrop=box(caption,x+2,0,99,36,'#fff','none',0);
+    const lab=text(caption,x+51.5,0,count+'명',32,color);
+    lab.setAttribute('dominant-baseline','central');
     anim(phrase,at,u=>{
-      bar.setAttribute('y',base-count*unit*u);
-      bar.setAttribute('height',count*unit*u);
-      lab.setAttribute('y',base-count*unit*u-13);
-      lab.setAttribute('opacity',u);
+      const height=count*unit*u, y=base-height-27;
+      bar(height);
+      backdrop.setAttribute('y',y-18);
+      lab.setAttribute('y',y);
+      caption.setAttribute('opacity',u>0?1:0);
     });
   }
   text(plot,541,625,'이 AI를 믿어요',31);
@@ -382,11 +418,11 @@ SCENES.L13=scene('끝으로 이야기 하나',(p,show) => {
 });
 SCENES.L14=scene('셈하는 말 한스',(p,show,anim) => {
   const stage=group(p);
-  drawArt(stage,'horse',204,236,326,277);
-  drawArt(stage,'person',621,298,111,195);
+  drawArt(stage,'horse',218,219,315,279);
+  drawArt(stage,'person',623,284,100,213);
   show(stage,'셈하는 말 한스',.045);
   show(card(p,198,126,1116,73,'8일이 화요일이면 그다음 금요일은?',purple,'#efe7f6',39),'며칠이냐고',.16);
-  const taps=text(stage,469,474,'톡',29,orange);
+  const taps=text(stage,482,488,'톡',29,orange);
   anim('열한 번',.29,u=>{
     taps.textContent=u>=.95?'11':Array.from({length:Math.floor(u*4)},()=> '톡').join(' ');
   },.9);
