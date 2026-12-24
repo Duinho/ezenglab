@@ -68,8 +68,9 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   function scene(heading,draw,concept=0) {
     return {
       init(context) {
-        const p=el('svg',{class:'abs',width:1520,height:750,viewBox:'0 0 1520 750',
-          style:{left:'200px',top:'86px'}},context.stage);
+        const short=context.long===false;
+        const p=el('svg',{class:'abs',width:short?840:1520,height:short?415:750,viewBox:'0 0 1520 750',
+          style:{left:short?'10px':'200px',top:short?'110px':'86px'}},context.stage);
         panel(p,7,7,1506,736,'#fcfefd');
         rect(p,17,17,1486,79,mint);
         text(p,760,72,heading,46);
@@ -569,4 +570,58 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     label(blog,961,581,386,'셀프 퀴즈');
     reveal(blog,'라이덴 병 이야기',.83);
   });
+  SCENES.S1A=scene('장갑을 끼면 왜 터치가 안 될까요?',({p,reveal,at,animate})=>{
+    icon(p,'phoneOff',677,381,1.4);
+    const lit=icon(p,'phoneOn',677,381,1.4);
+    const glove=icon(p,'glove',677,412,1.32);
+    const bare=icon(p,'finger',677,412,1.32);
+    const fail=cross(p,942,384,37);
+    const change=at('장갑을 벗으면',.45),press=at('휴대폰을 누르면',.1);
+    animate(t=>{
+      const touched=clamp((t-press)/.3), uncovered=clamp((t-change)/.3);
+      fail.setAttribute('opacity',touched*(1-uncovered));
+      glove.setAttribute('opacity',touched*(1-uncovered));
+      lit.setAttribute('opacity',uncovered);
+      bare.setAttribute('opacity',uncovered);
+    });
+    reveal(text(p,1035,550,'?',99,teal),'뭘 알아채는',.78);
+  });
+  SCENES.S2A=scene('뽑았는데도 불빛이 남아요',({p,reveal,move})=>{
+    rect(p,424,291,138,211,'#cfd5da',ink,20);
+    line(p,473,361,473,404);line(p,521,361,521,404);
+    const plug=group(p);
+    const holder=group(plug,'translate(776 394)');
+    icon(holder,'chargerOn',0,0,1.7);
+    move('벽에서 뽑았는데',.12,.6,u=>plug.setAttribute('transform',`translate(${88*u} 0)`));
+    reveal(text(p,1076,504,'?',103,teal),'어디서 전기를',.79);
+  });
+  SCENES.S3A=scene('문고리 정전기는 수천 볼트?',({p,reveal,move})=>{
+    icon(p,'knob',913,381,.9);
+    const hand=group(p,'translate(798 391) rotate(-90)');
+    icon(hand,'finger',0,0,1.13);
+    const spark=icon(p,'spark',817,390,1.5);
+    move('손끝이 따끔해요',.22,.75,(u,dt)=>spark.setAttribute('opacity',dt<0?0:1-u));
+    reveal(text(p,550,455,'수천 V',91,purple),'수천 볼트',.41);
+    reveal(text(p,760,677,'?',92,teal),'왜 따끔하기만',.71);
+  });
+  SCENES.S1E=scene('전기는 얼마나 담길까요?',({p,reveal})=>{
+    tank(p,399,227,365,318,.57);
+    reveal(label(p,814,365,368,'Q = C × V',purple,violet,48),'얼마나 담길까요',.26);
+    reveal(text(p,990,545,'?',86,teal),'얼마나 담길까요',.26);
+  });
+  SCENES.S2E=scene('아두이노로 직접 만들어 볼까요?',({p,reveal})=>{
+    icon(p,'board',328,215,1.06);
+    icon(p,'ecap',856,258,1.34);
+    dot(p,1051,382,46,'#e6bf33');
+    line(p,1037,423,1037,473);line(p,1066,423,1066,490);
+    reveal(text(p,760,666,'?',92,teal),'직접 만들어',.46);
+  });
+  SCENES.S3E=scene('화면은 손가락을 어떻게 알아챌까요?',({p,reveal})=>{
+    icon(p,'phoneOn',690,405,1.48);
+    icon(p,'finger',704,413,1.42);
+    reveal(text(p,1025,469,'?',100,teal),'어떻게 알아챌까요',.51);
+  });
+  for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D']){
+    SCENES[id]={init(){},frame(){}};
+  }
 })();
