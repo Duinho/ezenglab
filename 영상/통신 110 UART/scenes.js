@@ -680,6 +680,56 @@ const SCENES = (() => {
     show(blog,'블로그 글에');
   });
 
+  scenes.S2A=scene('두 입이 한 귀에 말하면?',0,({p,show,action})=>{
+    show(tag(p,375,165,850,74,'TX = 입 · RX = 귀',teal,44),'보내는 선은');
+    const pair=mouthLine(p,483,420,[420],true,1.2);
+    show(pair.arrows,'동시에 말하면');
+    const question=text(p,800,672,'?',76,red);
+    show(question,'어떻게 될까요');
+    action('동시에 말하면',(u,dt)=>{
+      const shift=dt>=0&&dt<.65?Math.sin(dt*32)*(1-u)*8:0;
+      pair.icons.setAttribute('transform','translate('+shift+' 0)');
+    },.65);
+  });
+
+  scenes.S3A=scene('TX끼리 이었는데 왜 안 올까요?',0,o=>{
+    const {p,show}=o;
+    const pins=boardPair(p,375,1225,365,1.9);
+    wires(o,p,pins,'이름표대로',true,'이름표대로');
+    show(tag(p,588,605,424,100,'왜?',red,61),'어디가');
+  });
+
+  scenes.S1E=scene('한 글자는 어떻게 건너갈까요?',0,({p,show})=>{
+    show(tag(p,226,300,298,112,'시작',green,55),'한 글자를');
+    show(tag(p,560,300,480,112,'데이터',blue,55),'한 글자를');
+    show(tag(p,1076,300,298,112,'정지',green,55),'한 글자를');
+    show(text(p,800,632,'?',81,teal),'보낼까요');
+  });
+
+  scenes.S2E=scene('보드끼리는 어떻게 이을까요?',0,({p,show})=>{
+    const pair=group(p);
+    boardPair(pair,402,1198,382,1.75);
+    show(pair,'보드끼리는');
+    show(text(p,800,414,'?',78,teal),'이을까요');
+  });
+
+  scenes.S3E=scene('엇갈린 선을 타고 글자가 가요',0,o=>{
+    const {p,action,show}=o, pins=boardPair(p,366,1234,415,1.7);
+    wires(o,p,pins,0,false,0);
+    const packet=bits(p,0,0,'1',77,blue);
+    action('글자는',(u,dt)=>{
+      packet.setAttribute('opacity',dt>=0?1:0);
+      const x=pins.leftPin+28+(pins.rightPin-pins.leftPin-142)*.5*u;
+      const y=pins.top-75+(pins.mid-pins.top)*.5*u;
+      packet.setAttribute('transform','translate('+x+' '+y+')');
+    },1);
+    show(text(p,800,650,'?',78,teal),'건너갈까요');
+  });
+
+  for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D']){
+    scenes[id]={init(){},frame(){}};
+  }
+
   const initOutro=OUTRO.init;
   OUTRO.init=function(c){
     initOutro.call(this,c);
