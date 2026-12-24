@@ -630,4 +630,63 @@ SCENES.L18=scene('전자레인지를 움직이는 세 원리',o=>{
     fade(tag(p,1003,601,386,'셀프 퀴즈',green,36),'셀프 퀴즈는');
     fade(text(p,760,682,'설명란 블로그 글',38,teal),'설명란의 블로그');
 });
+SCENES.S1A=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
+    const {p,fade,flash}=o;
+    art(p,'bowl',751,389,1.6);
+    const utensil=group(p);
+    for(const dy of [-14,0,14])line(utensil,626,366+dy,687,366+dy,gray,7);
+    line(utensil,688,350,688,383,gray,7);
+    line(utensil,689,366,868,366,gray,11);
+    flash(art(p,'spark',615,350,1.3),'불꽃이 튀어요');
+    fade(tag(p,760,550,494,'따라 하지 마세요',red,39),'따라 하지는 마세요');
+    fade(text(p,760,694,'?',72,red),'왜 그럴까요');
+});
+SCENES.S2A=scene('왜 와이파이가 느려질까요?',o=>{
+    const {p,fade}=o;
+    const devices=network(p,665,346);
+    devices.setAttribute('transform','translate(665 346) scale(2.4)');
+    const signal=devices.querySelector('line[stroke-dasharray]');
+    const fault=group(devices);
+    line(fault,74,-9,111,-9,red,5,'7 6');
+    art(fault,'cross',115,-35,.64);
+    const stop=o.at('영상이 자꾸 멈춰요'), resume=o.at('다 데워지면');
+    o.motion(stop,.2,(u,t)=>{
+        const interrupted=t>=stop&&t<resume;
+        fault.setAttribute('opacity',interrupted?u:0);
+        signal.setAttribute('opacity',interrupted?1-u:1);
+    });
+    rect(devices,154,-25,29,66,'#d9eaf5',blue,4);
+    fade(text(p,760,661,'?',71,red),'무슨 상관일까요');
+});
+SCENES.S3A=scene('왜 가장자리만 뜨거울까요?',o=>{
+    const {p,fade}=o;
+    const dish=rice(p,760,369);
+    dish.setAttribute('transform','translate(760 360) scale(2.3)');
+    fade(text(p,760,641,'?',71,red),'고루 들어가지');
+});
+SCENES.S1E=scene('창은 어떻게 전자파를 막을까요?',o=>{
+    const {p,fade}=o;
+    rect(p,465,195,590,336,'#e4e8eb','#333',28);
+    const mesh=rect(p,498,226,524,273,'#4a5259','#333',17);
+    fade(mesh,0);
+    for(let row=0;row<6;row++){
+        for(let col=0;col<12;col++)dot(p,534+col*41,253+row*43,6,'#c9ced2');
+    }
+    fade(text(p,760,670,'?',72,teal),'왜 전자파를');
+});
+SCENES.S2E=scene('전자파가 음식을 어떻게 데울까요?',o=>{
+    const {p,fade}=o;
+    art(p,'bowl',580,419,2);
+    for(const x of [810,947,1084])art(p,'molecule',x,343,1.2);
+    fade(text(p,760,665,'?',72,teal),'어떻게 데울까요');
+});
+SCENES.S3E=scene('전자파는 어디서 만들어질까요?',o=>{
+    const {p,fade}=o;
+    art(p,'magnetron',677,351,1.45);
+    wave(p,880,353,1162,353,{cycles:4});
+    fade(text(p,760,665,'?',72,teal),'어디서 만들어질까요');
+});
+for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D']){
+    SCENES[id]={init(){},frame(){}};
+}
 })();
