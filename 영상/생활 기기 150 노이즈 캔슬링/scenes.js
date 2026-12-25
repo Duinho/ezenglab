@@ -218,12 +218,12 @@ SCENES.L07=scene('높은 소리일수록 파장이 짧아요',(p,show)=>{
   [['100Hz · 파장 약 3.4m · 엔진·바퀴의 낮은 웅웅',1,820,'100Hz'],
    ['1,000Hz · 파장 약 34cm · 말소리 높이쯤',10,82,'1,000Hz는']].forEach(([label,cycles,len,when],i)=>{
     const y=253+207*i,g=group(p);
-    rect(g,88,y,1336,180,'#fff');
+    rect(g,88,y,1336,191,'#fff');
     text(g,756,y+35,label,34);
     wave(g,346,y+91,820,24,cycles,red);
     line(g,346,y+143,346+len,y+143,teal,5);
     for(const x of [346,346+len])line(g,x,y+134,x,y+152,teal,5);
-    text(g,380+len/2,y+164,'한 번 출렁이는 길이',30,teal);
+    text(g,i===0?756:603,y+174,'한 번 출렁이는 길이',30,teal);
     show(g,when,.42+i*.27);
   });
   text(p,756,700,'길이 비율은 줄여 그렸어요',31,muted);
@@ -306,18 +306,18 @@ SCENES.L10=scene('말소리는 왜 덜 지워질까요?',(p,show)=>{
   show(card(p,82,669,1348,57,'1,000Hz가 넘는 높은 소리는 자리마다 지워졌다 커졌다 해서 맞추기 어려워요',orange,'#fff4df',34),'막는 방식이',.88);
 });
 SCENES.L11=scene('이어폰을 들여다보면',(p,show)=>{
-  ear(p,731,292,1.76,true);
+  ear(p,731,285,1.15,true);
   const labels=[
-    [93,143,396,'알아채기: 바깥·안쪽 마이크',teal,'알아채고',.15,646,267],
-    [574,121,315,'판단하기: 칩',ink,'판단해 만들고',.30,710,263],
-    [1026,178,394,'움직이기: 스피커',orange,'스피커가',.45,791,319],
+    [93,143,396,'알아채기: 바깥·안쪽 마이크',teal,'알아채고',.15,676,269],
+    [155,354,380,'판단하기: 칩',ink,'판단해 만들고',.30,716,293],
+    [1026,178,394,'움직이기: 스피커',orange,'스피커가',.45,770,303],
   ];
   labels.forEach(([x,y,w,label,color,when,at,dx,dy],i)=>{
     const g=group(p);
-    const fromX=i===0?x+w:i===1?x+w/2:x;
-    const fromY=i===1?y+64:y+32;
+    const fromX=i<2?x+w:x;
+    const fromY=y+32;
     line(g,fromX,fromY,dx,dy,color,4);card(g,x,y,w,64,label,color,'#fff',33);
-    if(i===0){line(g,x+w,y+41,748,219,teal,3);line(g,748,219,812,257,teal,3);}
+    if(i===0)poly(g,[[x+w,y+19],[596,208],[785,208],[784,262]],teal,3);
     show(g,when,at);
   });
   const analog=group(p),digital=group(p);
@@ -330,7 +330,7 @@ SCENES.L11=scene('이어폰을 들여다보면',(p,show)=>{
   const g=group(p);
   card(g,1023,509,405,57,'주변음 듣기',muted,pale,34);
   text(g,1225,601,'바깥 소리를 들여보내요',32,muted);
-  arrow(g,1173,366,896,345,muted);
+  arrow(g,1173,366,858,333,muted);
   show(g,'주변음 듣기',.87);
 });
 SCENES.L12=scene('끝으로 이야기 하나',(p,show,motion)=>{
@@ -372,8 +372,8 @@ SCENES.L14=scene('세 원리를 한 장으로 정리',(p,show)=>{
     card(g,100,y+26,155,59,'원리 '+(i+1),color,pale,35);
     text(g,317,y+57,label,40,ink,'start');
     if(i===0)wave(g,1033,y+55,300,25,3,teal);
-    if(i===1){wave(g,1042,y+29,285,13,2,red);wave(g,1042,y+59,285,13,2,blue,Math.PI);line(g,1042,y+90,1327,y+90,green,6);}
-    if(i===2)ear(g,1186,y+37,.49,true);
+    if(i===1){wave(g,1042,y+25,285,8,2,red);wave(g,1042,y+57,285,8,2,blue,Math.PI);line(g,1042,y+90,1327,y+90,green,6);}
+    if(i===2)ear(g,1186,y+37,.39,true);
     show(g,when,.09+i*.2);
   });
   show(card(p,227,526,1058,62,'낮은 소리는 잘, 높은 소리는 덜',orange,'#fff4df',39),'높은 소리는',.62);
