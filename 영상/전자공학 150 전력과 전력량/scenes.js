@@ -214,11 +214,11 @@ const SCENES = {L02: INTRO, L16: OUTRO};
       txt(card,x+150,y+99,title,65,ink,'start');
       label(card,x+955,y+34,331,78,badge,color,60);
       if(i===2){
-        const bar=outline(card,x+100,y+129,486,38,tint[purple],purple,7);
+        const bar=outline(card,x+100,y+115,486,15,tint[purple],purple,7);
         o.action('규정과 비교해요',u=>bar.setAttribute('width',486*u),.65);
         txt(card,x+340,y+211,value,61,purple);
         for(const [label,mark] of [['100Wh',738],['160Wh',1125]]){
-          line(card,x+mark,y+122,x+mark,y+166,gray,5,'9 9');
+          line(card,x+mark,y+112,x+mark,y+135,gray,5,'6 5');
           txt(card,x+mark,y+211,label,61,gray);
         }
         const check=el('path',{d:`M${x+157} ${y+193} l15 16 l31 -38`,fill:'none',stroke:green,'stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'},card);
