@@ -315,8 +315,8 @@ SCENES.L11=scene('GPS의 장단점',(p,show)=>{
   });
 });
 SCENES.L12=scene('통신 시리즈 비교표',(p,show,motion)=>{
-  const widths=[126,233,193,224,212,205,217];
-  const headers=[['통신'],['쓰는 선'],['동기·비동기'],['흔한 속도'],['거리'],['연결 수'],['잘 받았는지','확인']];
+  const widths=[126,233,193,224,212,205,248];
+  const headers=[['통신'],['쓰는 선'],['동기·비동기'],['흔한 속도'],['거리'],['연결 수'],['잘 받았는지 확인']];
   const rows=[
     [['UART'],['TX·RX','(+GND)'],['비동기'],['9600~','115200bps'],['TTL은 짧게','RS-232는','약 15m'],['1:1'],['패리티(선택)']],
     [['I2C'],['SDA·SCL','(+GND)'],['동기'],['100k·400k','bit/s'],['보드 안','약 2~3m'],['7비트','주소로 보통','112개까지'],['바이트마다','ACK']],
@@ -324,18 +324,29 @@ SCENES.L12=scene('통신 시리즈 비교표',(p,show,motion)=>{
   ];
   const cues=['GPS 줄을','쓰는 선','한 방향 방송','50bit/s','20,200km','몇 대든','패리티'];
   const uart=[];
+  const metrics=document.createElement('canvas').getContext('2d');
   [headers,...rows].forEach((cells,i)=>{
-    let x=51;
+    let x=44;
     const y=128+[0,87,215,343][i],h=i===0?87:128;
     cells.forEach((values,j)=>{
       const w=widths[j],g=group(p),cell=rect(g,x,y,w,h,i===0?pale:'#fff',rule,3);
       cell.setAttribute('id','gps-table-'+i+'-'+j);
       if(i===1)uart.push(cell);
       values.forEach((value,k)=>{
-        const t=text(g,x+w/2,y+h/2+(k-(values.length-1)/2)*39,value,i===0?32:30,i===3?teal:i===0?ink:muted);
+        const t=text(g,x+w/2,y+h/2+(k-(values.length-1)/2)*39,value,i===0&&j!==6?32:30,i===3?teal:i===0?ink:muted);
         if(i===0){
           cell.dataset.layoutRole='cell';cell.dataset.layoutId=cell.id;
           t.dataset.layoutRole='table-header';t.dataset.layoutTarget=cell.id;
+          t.setAttribute('dominant-baseline','alphabetic');
+          let centered=false;
+          motion('',0,()=>{
+            if(centered)return;
+            const style=getComputedStyle(t);
+            metrics.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+            const inkBox=metrics.measureText(value);
+            t.setAttribute('y',y+h/2+(inkBox.actualBoundingBoxAscent-inkBox.actualBoundingBoxDescent)/2);
+            centered=document.fonts.check(metrics.font,value);
+          });
         }
       });
       if(i===3)show(g,cues[j],.13+j*.095);
@@ -356,15 +367,15 @@ SCENES.L13=scene('아두이노로 GPS 모듈 읽기',(p,show,motion)=>{
   show(card(p,310,121,900,67,'TX → RX, RX → TX (엇갈려 이어요)',teal,pale,38),'엇갈려 이어요',.29);
   const left=frameCard(hardware,59,216,760,307,rule);
   text(left,210,245,'아두이노 우노',34,blue);text(left,655,245,'GPS 모듈',34,blue);
-  rect(left,96,278,179,219,'#1f8a9a','none',16);rect(left,132,323,77,99,'#262c34','none',12);
+  rect(left,96,278,179,219,'#1f8a9a','none',16);rect(left,105,367,25,80,'#262c34','none',12);
   rect(left,83,295,54,56,'#c9ced2','#7f8792',6);
-  rect(left,629,278,148,219,'#3974ad','none',16);rect(left,677,314,78,117,'#dbe3ea','#7f8792',8);
+  rect(left,629,278,148,219,'#3974ad','none',16);rect(left,719,314,42,117,'#dbe3ea','#7f8792',8);
   const ss=[309,364,419,474],rr=ss;
   const a=['5V','GND','4번(RX)','3번(TX)'],b=['VCC','GND','TX','RX'];
   const color=[red,ink,teal,orange],cues=['5V는','GND는','TX와','RX는'];
   ss.forEach((y,i)=>{
     dot(left,275,y,7,color[i]);dot(left,629,rr[i],7,color[i]);
-    text(left,295,y-18,a[i],29,color[i],'start');text(left,596,rr[i]-18,b[i],29,color[i],'end');
+    text(left,251,y,a[i],29,'#fff','end');text(left,651,rr[i],b[i],29,'#fff','start');
     const wire=group(left);
     line(wire,275,y,629,rr[i],color[i],6);
     show(wire,cues[i],.18+i*.04);
@@ -386,7 +397,7 @@ SCENES.L13=scene('아두이노로 GPS 모듈 읽기',(p,show,motion)=>{
     [['8','위성 8개'],'위성 8개로'],
   ];
   readouts.forEach(([values,when],i)=>{
-    const x=576+293*i,g=frameCard(p,x,595,272,113,teal);
+    const x=576+293*i,g=frameCard(p,x,588,272,126,teal);
     lines(g,x+136,652-(values.length-1)*17,values,30,teal,35);show(g,when,.56+i*.1);
   });
   const orbit=group(p);
