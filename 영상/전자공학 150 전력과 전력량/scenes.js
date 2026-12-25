@@ -206,7 +206,7 @@ const SCENES = {L02: INTRO, L16: OUTRO};
       ['얼마나 쓸까','개념 3','74Wh ÷ 10W = 7.4시간',orange,'넷째'],
     ];
     items.forEach(([title,badge,value,color,cue],i)=>{
-      const y=122+i*344, x=112, w=1326, h=300;
+      const y=122+i*344, x=112, w=1326, h=i===2?313:300;
       outline(p,x,y,w,h,'#fbfdfc',border);
       const card=group(p);
       outline(card,x,y,w,h,'#fff',color);
@@ -214,15 +214,16 @@ const SCENES = {L02: INTRO, L16: OUTRO};
       txt(card,x+150,y+99,title,65,ink,'start');
       label(card,x+955,y+34,331,78,badge,color,60);
       if(i===2){
-        const bar=outline(card,x+100,y+159,486,44,tint[purple],purple,7);
+        const bar=outline(card,x+100,y+129,486,38,tint[purple],purple,7);
         o.action('규정과 비교해요',u=>bar.setAttribute('width',486*u),.65);
-        txt(card,x+340,y+282,value,61,purple);
+        txt(card,x+340,y+211,value,61,purple);
         for(const [label,mark] of [['100Wh',738],['160Wh',1125]]){
-          line(card,x+mark,y+142,x+mark,y+221,gray,5,'9 9');
-          txt(card,x+mark,y+282,label,61,gray);
+          line(card,x+mark,y+122,x+mark,y+166,gray,5,'9 9');
+          txt(card,x+mark,y+211,label,61,gray);
         }
-        const check=el('path',{d:`M${x+570} ${y+236} l15 16 l31 -38`,fill:'none',stroke:green,'stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'},card);
+        const check=el('path',{d:`M${x+157} ${y+193} l15 16 l31 -38`,fill:'none',stroke:green,'stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'},card);
         o.show(check,'항공사 승인 없이');
+        txt(card,x+w/2,y+286,'100Wh 초과~160Wh 이하 · 항공사 사전 승인',59,purple);
       } else {
         txt(card,775,y+208,value,73,color);
         if(i===3) txt(card,775,y+278,'이론상 값이에요, 실제로는 손실만큼 짧아요',57,gray);
@@ -537,7 +538,13 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     const {p}=o;
     const body=battery(p,92,420,615,339);
     txt(body,399,617,'20000mAh',76);
-    o.show(label(p,847,420,612,339,'1개당 160Wh 이하',blue,61),'백육십 와트시');
+    const limit=group(p);
+    outline(limit,847,420,612,430,tint[blue],blue);
+    txt(limit,1153,523,'1개당 160Wh 이하',61,blue);
+    txt(limit,1153,615,'100Wh 초과',59,blue);
+    txt(limit,1153,688,'160Wh 이하',59,blue);
+    txt(limit,1153,782,'항공사 사전 승인',61,blue);
+    o.show(limit,'백육십 와트시');
     o.show(txt(p,775,677,'≠',95,red),'단위가 달라서');
     o.show(txt(p,775,1310,'?',128,red),'들고 탈 수');
   });
