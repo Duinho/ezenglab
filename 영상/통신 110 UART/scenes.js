@@ -324,7 +324,7 @@ const SCENES = (() => {
     show(text(p,1172,255,'두 입이 한 귀에',45,red),'두 입이');
     show(text(p,1172,322,'겹쳐서 못 알아들어요',38,red),'알아들을');
     const many=c.long?mouthLine(p,309,573,[478,573,668],false,.76):
-      mouthLine(p,309,560,[478,560,642],false,.65);
+      mouthLine(p,309,560,[473,560,647],false,.55);
     show(many.icons,'한 입이 여러');show(many.arrows,'여러 귀에');
     show(text(p,1172,553,'한 입이 여러 귀에',45,green),'한 입이 여러');
     show(text(p,1172,620,'모두 잘 들어요',39,green),'괜찮아요');
@@ -620,7 +620,8 @@ const SCENES = (() => {
     rect(board,x+104,215,151,65,'#1d1f22','none',10);
     text(board,x+179,260,'칩(SoC)',35,'#fff');
     const pins=wide?[82,194,306,418]:[255,306,357,408];
-    const trace=path(board,`M295 264L${pins[2]-12} 308L${pins[2]} 330`,'#7fbf9a','none',3);
+    const tracePath=wide ? `M295 264H342V354H${pins[2]+4}` : `M295 264L${pins[2]-12} 308L${pins[2]} 330`;
+    const trace=path(board,tracePath,'#7fbf9a','none',3);
     trace.setAttribute('stroke-dasharray','5 5');
     pins.forEach(x=>dot(board,x,345,10,'#efc16b','#bb933d'));
     text(board,137,191,'랜선 구멍',35,'#fff');
