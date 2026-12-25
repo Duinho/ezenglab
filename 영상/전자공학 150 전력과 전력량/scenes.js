@@ -79,10 +79,12 @@ const SCENES = {L02: INTRO, L16: OUTRO};
   function scene(title,concept,draw) {
     return {
       init(c) {
-        const s=el('svg',{class:'abs',width:c.long?1550:820,height:c.long?730:1040,
-          viewBox:c.long?'0 0 1550 730':'0 0 1550 1966',
+        const height=c.long?730:1605;
+        if(!c.long) c.stage.style.height='866px';
+        const s=el('svg',{class:'abs',width:c.long?1550:820,height:c.long?730:850,
+          viewBox:`0 0 1550 ${height}`,
           style:{left:c.long?'185px':'20px',top:c.long?'93px':'14px'}},c.stage);
-        rectFrame(s,title,concept,c.long?730:1966);
+        rectFrame(s,title,concept,height);
         const art=group(s), steps=[];
         const at = cue => {
           if(typeof cue==='number') return cue;
@@ -112,7 +114,7 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     outline(p,8,8,1534,height-16,'#fff',border,27);
     outline(p,22,21,1506,81,tint[color],'none',18);
     if(concept) label(p,43,34,153,55,'개념 '+concept,color,32);
-    txt(p,concept?850:775,77,title,47);
+    txt(p,concept?850:775,77,title,height===730?47:60);
   }
 
   SCENES.L01=scene('보조배터리, 들고 탈 수 있을까요?',0,o=>{
@@ -195,7 +197,44 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     }
   });
 
+  function shortBatterySteps(o){
+    const {p}=o;
+    const items=[
+      ['mAh를 Ah로','개념 2','20000mAh ÷ 1000 = 20Ah',teal,'첫째'],
+      ['전압을 곱해 Wh로','개념 3·4','3.7V × 20Ah = 74Wh',purple,'둘째'],
+      ['규정과 비교','개념 4','74Wh',purple,'셋째'],
+      ['얼마나 쓸까','개념 3','74Wh ÷ 10W = 7.4시간',orange,'넷째'],
+    ];
+    items.forEach(([title,badge,value,color,cue],i)=>{
+      const y=122+i*344, x=112, w=1326, h=300;
+      outline(p,x,y,w,h,'#fbfdfc',border);
+      const card=group(p);
+      outline(card,x,y,w,h,'#fff',color);
+      label(card,x+30,y+35,92,76,String(i+1),color,63);
+      txt(card,x+150,y+99,title,65,ink,'start');
+      label(card,x+955,y+34,331,78,badge,color,60);
+      if(i===2){
+        const bar=outline(card,x+100,y+159,486,44,tint[purple],purple,7);
+        o.action('규정과 비교해요',u=>bar.setAttribute('width',486*u),.65);
+        txt(card,x+340,y+282,value,61,purple);
+        for(const [label,mark] of [['100Wh',738],['160Wh',1125]]){
+          line(card,x+mark,y+142,x+mark,y+221,gray,5,'9 9');
+          txt(card,x+mark,y+282,label,61,gray);
+        }
+        const check=el('path',{d:`M${x+570} ${y+236} l15 16 l31 -38`,fill:'none',stroke:green,'stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'},card);
+        o.show(check,'항공사 승인 없이');
+      } else {
+        txt(card,775,y+208,value,73,color);
+        if(i===3) txt(card,775,y+278,'이론상 값이에요, 실제로는 손실만큼 짧아요',57,gray);
+      }
+      o.show(card,cue);
+      if(i===1) o.show(outline(p,x+7,y+7,w-14,h-14,'none',purple,19),'둘째 단계에');
+    });
+    o.show(label(p,210,1486,1130,78,'위험한 건 담긴 에너지 → Wh',purple,62),'둘째 단계에');
+  }
+
   SCENES.L05=scene('보조배터리를 읽는 네 컷',0,o=>{
+    if(!o.c.long){ shortBatterySteps(o); return; }
     const {p}=o;
     const entries=[
       ['mAh를 Ah로','개념 2','20000mAh ÷ 1000 = 20Ah',teal,'첫째'],
@@ -311,7 +350,37 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     o.show(label(p,216,575,1118,75,'mAh가 같아도 전압이 두 배면 에너지도 두 배',purple,42),'비교해야');
   });
 
+  function shortRatedCapacity(o){
+    const {p}=o, front=group(p);
+    battery(front,245,355,990,390,'','',.53);
+    txt(front,740,521,'10000mAh',98);
+    txt(front,740,670,'정격 5500mAh (5V 3A)',72,gray);
+    o.show(txt(front,1335,626,'?',112,red),'줄어든 걸까요');
+    o.hide(front,'아니에요');
+    const cards=group(p);
+    for(const y of [250,650]) outline(cards,115,y,1320,230,'#fafdfb',border);
+    o.show(cards,'아니에요',.2);
+    for(const [y,title,volts,amp,wh,cue] of [[250,'셀 안','3.7V','10Ah','37Wh','삼 점 칠 볼트로'],[650,'휴대폰 쪽','5V','5.5Ah','27.5Wh','오 볼트로']]){
+      const g=group(p);
+      label(g,152,y+27,330,79,title,gray,61);
+      txt(g,306,y+187,volts,77,green);txt(g,525,y+187,'×',71);
+      txt(g,743,y+187,amp,77,teal);txt(g,924,y+187,'=',71);
+      txt(g,1165,y+187,wh,82,purple);
+      o.show(g,cue);
+    }
+    const loss=group(p);
+    heat(loss,496,579,3);txt(loss,821,581,'회로·열 손실',63,red);
+    o.show(loss,'열에서');
+    const bars=group(p);
+    outline(bars,192,1009,810,58,purple,'none',9);txt(bars,1186,1057,'37Wh',68,purple);
+    outline(bars,192,1135,810*(27.5/37),58,purple,'none',9);txt(bars,1186,1184,'27.5Wh',68,purple);
+    txt(bars,775,1342,'약 74%',80,purple);
+    o.show(bars,'칠십사 퍼센트가');
+    o.show(label(p,155,1450,1240,102,'줄어든 게 아니라 다른 전압으로 센 값',purple,66),'다른 전압으로');
+  }
+
   SCENES.L10=scene('한 배터리에 적힌 mAh 두 개',0,o=>{
+    if(!o.c.long){ shortRatedCapacity(o); return; }
     const {p}=o, front=group(p);
     battery(front,462,235,606,178,'10000mAh','정격 5500mAh (5V 3A)',.53);
     o.show(txt(front,1134,348,'?',85,red),'줄어든 걸까요');
@@ -341,21 +410,21 @@ const SCENES = {L02: INTRO, L16: OUTRO};
     const {p}=o;
     const rows=[['5V','3A','15W',15,'오 볼트 삼 암페어'],['9V','2.23A','약 20W',20,'둘 다'],['12V','1.67A','약 20W',20,'둘 다'],['10V','2.25A','22.5W',22.5,'이십이 점 오 와트']];
     const x=o.c.long?172:123, y=o.c.long?210:340, step=o.c.long?91:234;
-    const barX=x+340, maxW=o.c.long?448:650, fs=o.c.long?40:75;
-    const rowW=o.c.long?960:1191;
+    const barX=x+(o.c.long?340:525), maxW=o.c.long?448:458, fs=o.c.long?40:75;
+    const rowW=o.c.long?960:1304;
     rows.forEach(([v,a,w,watts,cue],i)=>{
       const rowY=y+i*step;
       outline(p,x,rowY,rowW,o.c.long?70:151,'#fff',border,15);
       const g=group(p);
       txt(g,x+46,rowY+(o.c.long?48:99),v,fs,ink,'start');
-      txt(g,x+152,rowY+(o.c.long?48:99),a,fs,blue,'start');
+      txt(g,x+(o.c.long?152:245),rowY+(o.c.long?48:99),a,fs,blue,'start');
       const bar=outline(g,barX,rowY+(o.c.long?19:42),maxW*watts/22.5,o.c.long?30:67,orange,'none',6);
-      const valueX=barX+(continued&&i===0?maxW:maxW*watts/22.5)+23;
-      txt(g,valueX,rowY+(o.c.long?49:103),w,o.c.long?34:55,orange,'start');
+      const valueX=barX+(continued&&i===0?maxW:maxW*watts/22.5)+(o.c.long?23:38);
+      txt(g,valueX,rowY+(o.c.long?49:103),w,o.c.long?34:61,orange,'start');
       if(!continued) {
         o.show(g,cue);
         o.action(cue,u=>bar.setAttribute('width',maxW*watts/22.5*u),.55);
-        o.pulse(outline(p,x+141,rowY+7,o.c.long?116:190,o.c.long?56:134,'none',blue,9),'전류는 내려가요',.12*i);
+        o.pulse(outline(p,x+(o.c.long?141:235),rowY+7,o.c.long?116:235,o.c.long?56:134,'none',blue,9),'전류는 내려가요',.12*i);
       }
     });
     return {x,y,step,barX,maxW,rowW};
@@ -408,9 +477,9 @@ const SCENES = {L02: INTRO, L16: OUTRO};
       });
       o.show(row,cue);
     }
-    o.show(label(p,348,short?1190:487,854,short?123:61,'전선의 열 = 전류 × 전류 × 저항',gray,short?52:38),'전류 곱하기 전류 곱하기 저항이라');
-    o.show(txt(p,775,short?1433:607,'전류가 절반이면 열은 4분의 1',short?69:42,red),'사분의 일이에요');
-    o.show(label(p,211,short?1520:638,1128,short?130:61,'같은 전력은 전압을 올려 적은 전류로 보내요',orange,short?51:35),'전압을 올리는');
+    o.show(label(p,short?215:348,short?1150:487,short?1120:854,short?123:61,'전선의 열 = 전류 × 전류 × 저항',gray,short?61:38),'전류 곱하기 전류 곱하기 저항이라');
+    o.show(txt(p,775,short?1376:607,'전류가 절반이면 열은 4분의 1',short?69:42,red),'사분의 일이에요');
+    o.show(label(p,short?105:211,short?1450:638,short?1340:1128,short?115:61,'같은 전력은 전압을 올려 적은 전류로 보내요',orange,short?60:35),'전압을 올리는');
   });
 
   SCENES.L14=scene('자주 헷갈리는 점',0,o=>{
