@@ -369,7 +369,7 @@ SCENES.L13=scene('아두이노로 GPS 모듈 읽기',(p,show,motion)=>{
   text(left,210,245,'아두이노 우노',34,blue);text(left,655,245,'GPS 모듈',34,blue);
   rect(left,96,278,179,219,'#1f8a9a','none',16);rect(left,105,367,25,80,'#262c34','none',12);
   rect(left,83,295,54,56,'#c9ced2','#7f8792',6);
-  rect(left,629,278,148,219,'#3974ad','none',16);rect(left,719,314,42,117,'#dbe3ea','#7f8792',8);
+  rect(left,629,278,148,219,'#3974ad','none',16);rect(left,738,314,25,117,'#dbe3ea','#7f8792',8);
   const ss=[309,364,419,474],rr=ss;
   const a=['5V','GND','4번(RX)','3번(TX)'],b=['VCC','GND','TX','RX'];
   const color=[red,ink,teal,orange],cues=['5V는','GND는','TX와','RX는'];
