@@ -33,8 +33,9 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   const group = (p, transform = '') => el('g', {transform}, p);
   const rect = (p,x,y,width,height,fill,stroke='none',rx=18) =>
     el('rect',{x,y,width,height,fill,stroke,rx,'stroke-width':3},p);
+  const isShort = node => (node.ownerSVGElement || node).dataset.short === 'true';
   const text = (p,x,y,value,size=43,fill=ink,anchor='middle') =>
-    el('text',{x,y,text:value,fill,'font-size':size,'font-weight':800,'text-anchor':anchor},p);
+    el('text',{x,y,text:value,fill,'font-size':isShort(p)?Math.max(size,52):size,'font-weight':800,'text-anchor':anchor},p);
   const line = (p,x1,y1,x2,y2,stroke=ink,width=6,dash='') =>
     el('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dash},p);
   const dot = (p,cx,cy,r,fill) => el('circle',{cx,cy,r,fill},p);
@@ -48,8 +49,9 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   };
   const label = (p,x,y,w,value,color=teal,fill=mint,size=37) => {
     const g = group(p);
-    rect(g,x,y,w,63,fill,color,17);
-    text(g,x+w/2,y+44,value,size,color);
+    const short=isShort(p);
+    rect(g,x,y,w,short?76:63,fill,color,17);
+    text(g,x+w/2,y+(short?54:44),value,size,color);
     return g;
   };
   const cross = (p,x,y,size) => {
@@ -71,6 +73,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
         const short=context.long===false;
         const p=el('svg',{class:'abs',width:short?840:1520,height:short?415:750,viewBox:'0 0 1520 750',
           style:{left:short?'10px':'200px',top:short?'110px':'86px'}},context.stage);
+        if(short) p.dataset.short = 'true';
         panel(p,7,7,1506,736,'#fcfefd');
         rect(p,17,17,1486,79,mint);
         text(p,760,72,heading,46);
@@ -344,22 +347,22 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     });
     move('손가락을 대면',.26,.68,u=>bare.setAttribute('transform',`translate(0 ${-48*(1-u)})`));
     reveal(label(p,217,228,145,'판'),'판 두 장',.39);
-    reveal(label(p,174,355,166,'벽(유리)',blue,'#ecf7fc',31),'벽이 돼요',.46);
+    reveal(label(p,isShort(p)?150:174,355,isShort(p)?197:166,'벽(유리)',blue,'#ecf7fc',31),'벽이 돼요',.46);
     reveal(label(p,194,456,145,'판'),'판 두 장',.39);
     const lit=group(p);
     rect(lit,709,452,96,60,'#1cb9b4',teal,10);
     text(lit,757,555,'이 자리!',40,teal);
     const active=at('그 자리를 알아채요',.59);
     animate(t=>lit.setAttribute('opacity',t>=active&&t<blocked ? .82+.18*Math.sin((t-active)*8) : 0));
-    reveal(cross(p,911,304,27),'장갑은',.69);
-    reveal(label(p,964,243,338,'판 노릇을 못 해요',red,'#fcebed'),'장갑은',.69);
+    reveal(cross(p,911,isShort(p)?350:304,27),'장갑은',.69);
+    reveal(label(p,isShort(p)?852:964,243,isShort(p)?452:338,'판 노릇을 못 해요',red,'#fcebed'),'장갑은',.69);
     const accessories=group(p);
     stroke(accessories,'M757 628l40 -51',teal,16);
     dot(accessories,757,628,7,ink);
-    icon(accessories,'glove',853,643,.48);
-    stroke(accessories,'M844 585q9 -8 18 0', '#eee3ff',5);
-    text(accessories,908,626,'터치펜 · 전도 실 장갑',32,teal,'start');
-    stroke(accessories,'M1259 604l11 13 24 -29',teal,7);
+    icon(accessories,'glove',isShort(p)?813:853,643,.48);
+    stroke(accessories,isShort(p)?'M804 585q9 -8 18 0':'M844 585q9 -8 18 0', '#eee3ff',5);
+    text(accessories,isShort(p)?866:908,626,'터치펜 · 전도 실 장갑',32,teal,'start');
+    stroke(accessories,isShort(p)?'M1313 604l11 13 24 -29':'M1259 604l11 13 24 -29',teal,7);
     reveal(accessories,'터치펜은',.87);
   });
 
@@ -386,24 +389,31 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     icon(p,'person',330,410,1.22);
     const body=group(p);
     el('ellipse',{cx:330,cy:302,rx:107,ry:113,fill:'none',stroke:purple,'stroke-width':5,'stroke-dasharray':'12 12'},body);
-    text(body,570,326,'몸 = 100pF',38,purple);
+    text(body,isShort(p)?584:570,326,'몸 = 100pF',38,purple);
     reveal(body,'100pF',.18);
     const bar=rect(p,840,392,76,0,purple);
     move('수천 볼트까지',.32,1.05,u=>{bar.setAttribute('y',392-207*u);bar.setAttribute('height',207*u);});
     reveal(text(p,1106,228,'약 4000V',52,purple),'남자는',.41);
     reveal(text(p,1106,307,'약 2500V',46,purple),'여자는',.49);
     const energy=group(p);
-    rect(energy,132,472,655,116,violet,purple,17);
-    text(energy,460,515,'에너지 = ½ × 0.0000000001 × 4000 × 4000',28,purple);
-    text(energy,460,563,'= 0.0008J',38,purple);
+    const short=isShort(p);
+    rect(energy,short?98:132,472,short?755:655,short?132:116,violet,purple,17);
+    if(short){
+      text(energy,476,522,'에너지 = ½ × 0.0000000001',52,purple);
+      text(energy,476,581,'× 4000 × 4000 = 0.0008J',52,purple);
+    } else {
+      text(energy,460,515,'에너지 = ½ × 0.0000000001 × 4000 × 4000',28,purple);
+      text(energy,460,563,'= 0.0008J',38,purple);
+    }
     reveal(energy,'0.0008J이에요',.55);
     const compare=group(p);
-    icon(compare,'powerBank',814,474);
-    dot(compare,838,542,4,purple);
-    rect(compare,974,476,98,76,purple,'none',8);
-    text(compare,1242,525,'약 26만 J',41,purple);
+    const offset=short?62:0;
+    icon(compare,'powerBank',814+offset,474);
+    dot(compare,838+offset,542,4,purple);
+    rect(compare,974+offset,476,98,76,purple,'none',8);
+    text(compare,1242+offset,525,'약 26만 J',41,purple);
     reveal(compare,'26만 J이니',.68);
-    reveal(label(p,132,609,1074,'1500옴 × 100pF = 1천만분의 1.5초',orange,amber,39),'1천만분의 1.5초예요',.83);
+    reveal(label(p,132,short?625:609,1074,'1500옴 × 100pF = 1천만분의 1.5초',orange,amber,39),'1천만분의 1.5초예요',.83);
     reveal(icon(p,'spark',1304,641,1.14),'따끔하기만',.91);
   });
 
@@ -610,7 +620,10 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     reveal(text(p,990,545,'?',86,teal),'얼마나 담길까요',.26);
   });
   SCENES.S2E=scene('아두이노로 직접 만들어 볼까요?',({p,reveal})=>{
-    icon(p,'board',328,215,1.06);
+    const board=icon(p,'board',328,215,1.06);
+    if(isShort(p)){
+      for(const name of board.querySelectorAll('text')) name.setAttribute('font-size','50');
+    }
     icon(p,'ecap',856,258,1.34);
     dot(p,1051,382,46,'#e6bf33');
     line(p,1037,423,1037,473);line(p,1066,423,1066,490);
