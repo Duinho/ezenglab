@@ -611,7 +611,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     icon(hand,'finger',0,0,1.13);
     const spark=icon(p,'spark',817,390,1.5);
     move('손끝이 따끔해요',.22,.75,(u,dt)=>spark.setAttribute('opacity',dt<0?0:1-u));
-    reveal(text(p,550,455,'수천 V',91,purple),'수천 볼트',.41);
+    reveal(text(p,455,455,'수천 V',91,purple),'수천 볼트',.41);
     reveal(text(p,760,677,'?',92,teal),'왜 따끔하기만',.71);
   });
   SCENES.S1E=scene('전기는 얼마나 담길까요?',({p,reveal})=>{
