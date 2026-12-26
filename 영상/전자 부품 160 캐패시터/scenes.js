@@ -332,7 +332,8 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   },1);
 
   SCENES.L09=scene('장갑을 끼면 왜 터치가 안 될까요?',({p,reveal,move,animate,at})=>{
-    panel(p,168,134,1184,555);
+    const short = isShort(p);
+    panel(p,short?49:168,134,short?1422:1184,555);
     const layer=group(p);
     rect(layer,357,352,806,72,'#dbeff8','#a5c9dc',12);
     for(let i=0;i<7;i++)rect(layer,367+114*i,455,96,55,'#8f989f','none',10);
@@ -347,7 +348,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     });
     move('손가락을 대면',.26,.68,u=>bare.setAttribute('transform',`translate(0 ${-48*(1-u)})`));
     reveal(label(p,217,228,145,'판'),'판 두 장',.39);
-    reveal(label(p,isShort(p)?150:174,355,isShort(p)?197:166,'벽(유리)',blue,'#ecf7fc',31),'벽이 돼요',.46);
+    reveal(label(p,short?87:174,355,short?236:166,'벽(유리)',blue,'#ecf7fc',31),'벽이 돼요',.46);
     reveal(label(p,194,456,145,'판'),'판 두 장',.39);
     const lit=group(p);
     rect(lit,709,452,96,60,'#1cb9b4',teal,10);
@@ -356,7 +357,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     animate(t=>lit.setAttribute('opacity',t>=active&&t<blocked ? .82+.18*Math.sin((t-active)*8) : 0));
     reveal(cross(p,911,isShort(p)?350:304,27),'장갑은',.69);
     reveal(label(p,isShort(p)?852:964,243,isShort(p)?452:338,'판 노릇을 못 해요',red,'#fcebed'),'장갑은',.69);
-    const accessories=group(p);
+    const accessories=group(p,short?'translate(-76 -12)':'');
     stroke(accessories,'M757 628l40 -51',teal,16);
     dot(accessories,757,628,7,ink);
     icon(accessories,'glove',isShort(p)?813:853,643,.48);
@@ -386,17 +387,18 @@ const SCENES = { L02: INTRO, L17: OUTRO };
 
   SCENES.L11=scene('정전기는 왜 수천 볼트인데 따끔하기만 할까요?',({p,reveal,move})=>{
     panel(p,132,120,595,337,violet);panel(p,750,120,638,337,mint);
-    icon(p,'person',330,410,1.22);
+    const short=isShort(p);
+    const bodyX=short?272:330;
+    icon(p,'person',bodyX,410,1.22);
     const body=group(p);
-    el('ellipse',{cx:330,cy:302,rx:107,ry:113,fill:'none',stroke:purple,'stroke-width':5,'stroke-dasharray':'12 12'},body);
-    text(body,isShort(p)?584:570,326,'몸 = 100pF',38,purple);
+    el('ellipse',{cx:bodyX,cy:302,rx:107,ry:113,fill:'none',stroke:purple,'stroke-width':5,'stroke-dasharray':'12 12'},body);
+    text(body,short?554:570,326,'몸 = 100pF',38,purple);
     reveal(body,'100pF',.18);
     const bar=rect(p,840,392,76,0,purple);
     move('수천 볼트까지',.32,1.05,u=>{bar.setAttribute('y',392-207*u);bar.setAttribute('height',207*u);});
     reveal(text(p,1106,228,'약 4000V',52,purple),'남자는',.41);
     reveal(text(p,1106,307,'약 2500V',46,purple),'여자는',.49);
     const energy=group(p);
-    const short=isShort(p);
     rect(energy,short?98:132,472,short?755:655,short?132:116,violet,purple,17);
     if(short){
       text(energy,476,522,'에너지 = ½ × 0.0000000001',52,purple);
