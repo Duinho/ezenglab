@@ -85,7 +85,7 @@ function scene(title,draw,concept) {
   };
 }
 const rows='abcdefghij';
-function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false}={}) {
+function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false,largeLabels=false}={}) {
   const g=group(p), w=(cols+1)*pitch, h=(half?8.9:16.9)*pitch;
   const hx=col=>x+col*pitch;
   const hy=row=>{
@@ -97,6 +97,10 @@ function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false}={})
     return y+(3.8+i+(i>=5?1:0))*pitch;
   };
   const pos=(col,row)=>[hx(col),hy(row)];
+  const smallBoard=largeLabels && pitch<20;
+  const stagger=largeLabels && pitch<31;
+  const labelSize=largeLabels ? (pitch===54 ? 38 : 25) : 0;
+  const sideX=(index,normal)=>!stagger ? x+normal*pitch : x+(index%2 ? -12 : -34);
   rect(g,x,y,w,h,back?'#eadfce':boardColor,'#c9c9c4',10);
   const highlights=group(g), detail=group(g);
   const railRows=half?['+t','-t']:['+t','-t','-b','+b'];
@@ -124,7 +128,9 @@ function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false}={})
       const color=r[0]==='+'?red:blue, yy=hy(r)+(upper?-.54:.52)*pitch;
       const spans=split?[[.7,split+.10],[split+.90,cols+.30]]:[[.7,cols+.30]];
       for(const [a,b] of spans)line(detail,hx(a),yy,hx(b),yy,color,3);
-      if(labels)text(detail,x+.34*pitch,hy(r),r[0]==='+'?'+':'−',Math.max(15,pitch*.72),color);
+      const railIndex=railRows.indexOf(r);
+      const railX=smallBoard ? x-(railIndex%2 ? 34 : 57) : sideX(railIndex,.34);
+      if(labels)text(detail,railX,hy(r),r[0]==='+'?'+':'−',labelSize||Math.max(15,pitch*.72),color);
     }
     for(const r of [...railRows,...(half?'abcde':rows)]){
       for(let c=1;c<=cols;c++){
@@ -132,11 +138,16 @@ function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false}={})
         const node=rect(detail,cx-k/2,cy-k/2,k,k,holeColor,'none',0);
         node.dataset.hole=c+r;
       }
-      if(labels && r.length===1)text(detail,x+.38*pitch,hy(r),r,Math.max(13,pitch*.63),muted);
+      if(labels && r.length===1)text(detail,sideX(rows.indexOf(r),.38),hy(r),r,labelSize||Math.max(13,pitch*.63),muted);
     }
     if(labels)for(let c=1;c<=cols;c++){
       if(pitch<20&&![1,5,8,10,cols].includes(c))continue;
-      text(detail,hx(c),y+2.9*pitch,String(c),Math.max(13,pitch*.57),muted);
+      const number=text(detail,hx(c),smallBoard ? y+h+12 : y+2.9*pitch,
+        String(c),labelSize||Math.max(13,pitch*.57),muted);
+      if(stagger && !smallBoard && c>=10) {
+        number.setAttribute('textLength',pitch-5);
+        number.setAttribute('lengthAdjust','spacingAndGlyphs');
+      }
     }
   }
   return {g,x,y,w,h,pitch,cols,pos,hx,hy,band,rail,detail,highlights,vertical,horizontal};
@@ -233,7 +244,7 @@ function powerGlow(b,first,last,motion,phrase,at) {
   });
 }
 function centeredBoards(p,x,y,pitch,step) {
-  const b=board(p,x,y,13,pitch,{half:true,labels:true});
+  const b=board(p,x,y,13,pitch,{half:true,labels:true,largeLabels:true});
   b.rail('+t');b.rail('-t');
   if(step>=2)b.band(8);
   if(step>=3)b.band(10);
@@ -245,7 +256,7 @@ function centeredBoards(p,x,y,pitch,step) {
   return {b,g};
 }
 SCENES.L01=scene('회로도대로 꽂았는데 왜 안 켜질까요?',(p,show,motion)=>{
-  const view=group(p),b=board(view,130,292,13,54,{half:true,labels:true});
+  const view=group(p),b=board(view,130,292,13,54,{half:true,labels:true,largeLabels:true});
   // 보기 공간에 맞춰 위 절반 보드를 같은 비율로 줄입니다.
   b.g.setAttribute('transform','translate(0 75) scale(.76)');
   const parts=group(b.g);
@@ -265,7 +276,7 @@ SCENES.L01=scene('회로도대로 꽂았는데 왜 안 켜질까요?',(p,show,mo
   show(card(p,412,638,688,73,'브레드보드',teal,pale,42),'브레드보드를',.80);
 });
 SCENES.L03=scene('납땜 없이 꽂아서 회로를 만들어요',(p,show,motion)=>{
-  const front=board(p,497,129,13,36,{half:true,labels:true});
+  const front=board(p,497,129,13,36,{half:true,labels:true,largeLabels:true});
   const strips=board(p,497,129,13,36,{half:true,back:true});
   p.insertBefore(strips.g,front.g);
   show(front.g,'구멍에 꽂아',.15);
@@ -287,7 +298,7 @@ SCENES.L04=scene('브레드보드의 수수께끼 둘',(p,show,motion)=>{
     const contents=group(p);
     card(contents,x+26,160,64,52,String(i+1),i?orange:teal,'#fff',30);
     text(contents,x+352,191,i?'절반만 전기가 와요':'LED가 안 켜져요',39);
-    const b=board(contents,x+105,269,13,35,{half:true,labels:true,split:i?7:0});
+    const b=board(contents,x+105,269,13,35,{half:true,labels:true,split:i?7:0,largeLabels:true});
     const parts=group(b.g);
     if(i){
       feed(b,parts);
@@ -335,9 +346,9 @@ SCENES.L06=scene('세 개념으로 LED 켜기 네 컷',(p,show)=>{
     text(g,x+88,y+39,heading[i],29,ink,'start');
     const c=concepts[i];
     card(g,x+537,y+15,135,47,'개념 '+c,accent[c-1],'#fff',27);
-    const state=centeredBoards(g,x+219,y+71,18,i+1);
+    const state=centeredBoards(g,x+219,y+63,18,i+1);
     if(i===3)show(lamp(state.g,state.b.pos(8,'c'),state.b.pos(10,'c'),{size:18/27,rise:36,lit:true}),'켜져요',.85);
-    text(g,x+345,y+259,captions[i],27,accent[c-1]);
+    text(g,x+345,y+270,captions[i],27,accent[c-1]);
     show(g,['첫째','둘째','셋째','넷째'][i],.10+i*.21);
   }
 });
@@ -351,7 +362,7 @@ function table(p,x,y,widths,values,color=ink) {
   return g;
 }
 SCENES.L07=scene('같은 번호 다섯 구멍은 전선 한 가닥',(p,show,motion)=>{
-  const b=board(p,126,167,12,25,{labels:true});
+  const b=board(p,126,167,12,25,{labels:true,largeLabels:true});
   show(b.band(6),'에이부터 이',.31);
   show(b.band(6,true),'에프부터 제이',.47);
   const spark=b.g.querySelector('[data-hole="6a"]');
@@ -368,7 +379,7 @@ SCENES.L07=scene('같은 번호 다섯 구멍은 전선 한 가닥',(p,show,moti
 SCENES.L08=scene('뒷면을 뜯어 보면',(p,show,motion)=>{
   text(p,408,144,'앞면',34,teal);
   text(p,1104,144,'뒷면 스티커를 떼면',34,purple);
-  const front=board(p,227,194,13,26,{labels:true});
+  const front=board(p,227,194,13,26,{labels:true,largeLabels:true});
   front.band(6);front.band(6,true);
   const back=board(p,922,194,13,26,{back:true});
   motion('뒷면 스티커를 떼면',.14,u=>{
@@ -418,7 +429,7 @@ SCENES.L09=scene('LED가 안 켜진 이유',(p,show,motion)=>{
   show(card(p,329,668,854,62,'다리 둘은 서로 다른 묶음에',teal,pale,32),'서로 다른 묶음에',.88);
 });
 SCENES.L10=scene('가운데 홈과 칩',(p,show,motion)=>{
-  const b=board(p,111,162,14,29,{labels:true});
+  const b=board(p,111,162,14,29,{labels:true,largeLabels:true});
   const gap=rect(b.highlights,b.x+8,b.y+8.40*b.pitch,b.w-16,.80*b.pitch,purple,'none',5);
   motion('끊어 놓아요',.16,u=>gap.setAttribute('opacity',u*.45));
   const bridge=wire(b.g,[b.pos(6,'e'),b.pos(6,'f')],muted,6);
