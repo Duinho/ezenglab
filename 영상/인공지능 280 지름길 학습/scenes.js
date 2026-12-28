@@ -309,7 +309,14 @@ SCENES.L09=scene('판단 근거를 칠해 봐요',(p,show,anim) => {
   const steps=['여러 조각으로','이리저리 가린','그런 조각을 칠하면'];
   for(let i=0;i<3;i++){
     const x=39+i*480;
-    box(p,x,157,467,403,soft);
+    box(p,x+23.5,157,420,403,soft);
+    if (i>0) {
+      const connector=el('path',{
+        d:'M0 8 H13 V2 L22 11 L13 20 V14 H0 Z',
+        transform:'translate('+(x-17.5)+' 357)',fill:'#222',
+      },p);
+      show(connector,steps[i],.15+i*.30);
+    }
     const g=group(p);
     text(g,x+234,221,(i+1)+'. '+titles[i],30,teal);
     const picture=photo(g,x+37.5,250,392,235.2,'snow','husky',i===2);
