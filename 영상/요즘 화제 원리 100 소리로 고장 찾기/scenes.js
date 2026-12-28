@@ -144,20 +144,25 @@ function keyRow(p,x,y,value,color=accent[0],size=74) {
 function principle(p,x,y,n,wide=140) {
   return label(p,x,y,wide,54,'원리 '+n,tint[n-1],accent[n-1],31);
 }
-scene('L01','두 이야기에는 어떤 공통점이 있을까요?',({p,show,hide})=>{
-  const a=card(p,66,145,460,547,'차의 고장 난 부품');
+scene('L01','두 이야기에는 어떤 공통점이 있을까요?',({p,show,hide,move})=>{
+  const pictures=group(p);
+  const a=card(pictures,66,145,460,547,'차의 고장 난 부품');
   car(a,77,175);wave(a,68,397,320,39,'knock');
   show(a,'부품을',.12);
-  const b=card(p,1114,145,460,547,'키보드로 친 글');
+  const b=card(pictures,1114,145,460,547,'키보드로 친 글');
   keyboard(b,86,137,true);wave(b,68,399,320,39);
   show(b,'친 글까지',.36);
-  const c=card(p,598,240,444,344,'같은 원리');
+  const c=card(pictures,598,240,444,344,'같은 원리');
   spec(c,74,111,296,164);
-  const join=group(p);
+  const join=group(pictures);
   arrow(join,543,414,580,414);arrow(join,1098,414,1060,414);
   show(join,'원리는 똑같아요',.54);show(c,'원리는 똑같아요',.54);
   const q=label(p,684,628,272,91,'어떻게 알았을까요?',tint[1],accent[1],35);
   show(q,'어떻게',.72);hide(q,'소리로 알아내기를',.87);
+  move('소리로 알아내기를',.87,u=>{
+    const scale=1-.32*u;
+    pictures.setAttribute('transform',`translate(820 ${418-34*u}) scale(${scale}) translate(-820 -418)`);
+  },.54);
   show(label(p,653,628,334,91,'소리로 알아내기',rose,'#fff',46),'소리로 알아내기를',.87);
 });
 scene('L03','소리를 그림으로 바꿔 무늬를 견줘요',({p,show})=>{
@@ -313,7 +318,7 @@ scene('L10','가장 닮은 키를 고르기',({p,show,hide,move})=>{
   [['같은 노트북',95,'구십오 퍼센트'],['화상 통화',93,'맞혔어요'],['평소 입력 습관',43,'사십삼 퍼센트']].forEach(([name,v,phrase],i)=>{
     const mid=354+i*286, height=v*2.44;
     const bar=rect(board,mid-77,y-height,154,height,i===2?accent[2]:blue,'none',0);
-    const value=text(board,mid,y-height-27,v+'%',43,i===2?accent[2]:blue);
+    const value=label(board,mid-67,y-height-78,134,54,v+'%',i===2?tint[2]:tint[0],i===2?accent[2]:blue,39);
     text(board,mid,451,name,33,muted);
     move(phrase,.53+i*.1,u=>{bar.setAttribute('height',height*u);bar.setAttribute('y',y-height*u);value.setAttribute('opacity',u===1?1:0);});
   });
@@ -418,10 +423,26 @@ scene('L14','소리 말고 책상의 떨림으로도',({p,show,move})=>{
 scene('L15','소리 단서를 줄이는 네 가지 방법',({p,show,move})=>{
   const methods=['뜻 없는 긴 비밀번호','두 단계 인증','통화 중 마이크 끄기','휴대폰은 자판에서 멀리'];
   methods.forEach((name,i)=>{
-    const c=card(p,80+i%2*760,150+Math.floor(i/2)*306,720,276,name,accent[3]);
+    const c=group(p,80+i%2*760,150+Math.floor(i/2)*306);
+    const shell=rect(c,0,0,720,276,'#fff',lineColor,24);
+    shell.setAttribute('opacity','.36');
     const g=group(c);
+    rect(g,0,0,720,276,'#fff',lineColor,24);
+    text(g,360,49,name,36,accent[3]);
     if(i===0){label(g,105,119,408,67,'Rm8!Q7z#Tb4W',tint[3],accent[3],34);text(g,360,215,'예',28,muted);}
-    if(i===1){rect(g,279,111,161,105,tint[3],accent[3],23);text(g,360,162,'2단계',43,accent[3]);}
+    if(i===1){
+      const fingerprint=group(g,143,99);
+      ['M0 48C0 12 44 12 44 48V56','M7 49C7 20 37 20 37 49V63',
+       'M14 53C14 29 30 29 30 51Q30 63 23 69','M21 49Q19 59 13 66'].forEach(d=>
+        el('path',{d,fill:'none',stroke:accent[3],'stroke-width':4,'stroke-linecap':'round'},fingerprint));
+      text(g,165,210,'지문',31,accent[3]);
+      const face=group(g,328,108);
+      rect(face,0,0,64,64,tint[3],accent[3],14);
+      dot(face,21,25,4,accent[3]);dot(face,43,25,4,accent[3]);
+      el('path',{d:'M21 43Q32 53 43 43',fill:'none',stroke:accent[3],'stroke-width':4,'stroke-linecap':'round'},face);
+      text(g,360,210,'얼굴',31,accent[3]);
+      label(g,474,127,192,69,'2단계 인증',tint[3],accent[3],32);
+    }
     if(i===2){
       rect(g,331,94,58,91,tint[3],accent[3],24);
       line(g,360,183,360,221,accent[3],6);line(g,318,119,400,214,red,8);
