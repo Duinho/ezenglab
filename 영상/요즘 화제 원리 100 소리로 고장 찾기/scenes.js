@@ -64,8 +64,17 @@ function scene(id,title,draw,badges=[]) {
         const start=when(phrase,fallback);
         actions.push(t=>apply(E.ease(E.prog(t,start,span)),t-start));
       };
-      const show=(node,phrase,fallback)=>move(phrase,fallback,u=>node.setAttribute('opacity',u));
-      const hide=(node,phrase,fallback)=>move(phrase,fallback,u=>node.setAttribute('opacity',1-u));
+      const opacity=new WeakMap();
+      const visibility=(node,key,phrase,fallback)=>{
+        if(!opacity.has(node))opacity.set(node,{enter:1,leave:1});
+        const state=opacity.get(node);
+        move(phrase,fallback,u=>{
+          state[key]=key==='enter'?u:1-u;
+          node.setAttribute('opacity',state.enter*state.leave);
+        });
+      };
+      const show=(node,phrase,fallback)=>visibility(node,'enter',phrase,fallback);
+      const hide=(node,phrase,fallback)=>visibility(node,'leave',phrase,fallback);
       draw({p,show,hide,move,when});
     },
     frame(ctx,t){ this.actions.forEach(action=>action(t)); },
@@ -135,7 +144,7 @@ function keyRow(p,x,y,value,color=accent[0],size=74) {
 function principle(p,x,y,n,wide=140) {
   return label(p,x,y,wide,54,'원리 '+n,tint[n-1],accent[n-1],31);
 }
-scene('L01','소리로 알아내기',({p,show,hide})=>{
+scene('L01','두 이야기에는 어떤 공통점이 있을까요?',({p,show,hide})=>{
   const a=card(p,66,145,460,547,'차의 고장 난 부품');
   car(a,77,175);wave(a,68,397,320,39,'knock');
   show(a,'부품을',.12);
@@ -411,7 +420,7 @@ scene('L15','소리 단서를 줄이는 네 가지 방법',({p,show,move})=>{
   methods.forEach((name,i)=>{
     const c=card(p,80+i%2*760,150+Math.floor(i/2)*306,720,276,name,accent[3]);
     const g=group(c);
-    if(i===0){label(g,104,113,512,74,'Rm8!Q7z#Tb4W',tint[3],accent[3],36);text(g,360,215,'예',28,muted);}
+    if(i===0){label(g,105,119,408,67,'Rm8!Q7z#Tb4W',tint[3],accent[3],34);text(g,360,215,'예',28,muted);}
     if(i===1){rect(g,279,111,161,105,tint[3],accent[3],23);text(g,360,162,'2단계',43,accent[3]);}
     if(i===2){
       rect(g,331,94,58,91,tint[3],accent[3],24);
