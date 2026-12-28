@@ -213,14 +213,18 @@ def to_html(folder, sha=None):
 VIDEO_REG = os.path.join(os.environ.get("EZ_HOME", "/home/claude"), "ezenglab-work", "업로드", "재생목록.json")   # 강좌 폴더 → 유튜브 롱폼(있을 때만)
 
 
-def links_html(folder, meta):
+def links_html(folder, meta, video_id=None):
     """글 끝 상자: 이 강좌 영상(있으면) + 유튜브·인스타 채널 링크. 세 곳이 서로 이어지게(팀장님 2026-11-06)"""
     L = json.load(open(os.path.join(ROOT, "tools", "채널링크.json"), encoding="utf-8"))
-    vid = None
-    if os.path.exists(VIDEO_REG):
+    from 강좌코드 import video_articles
+
+    articles = video_articles(folder)
+    owner = articles[0]["폴더"] if articles else folder
+    vid = video_id
+    if not vid and os.path.exists(VIDEO_REG):
         for subj in json.load(open(VIDEO_REG, encoding="utf-8")).values():
             for x in subj.get("강좌", []):
-                if x.get("폴더") == folder:
+                if x.get("폴더") == owner:
                     vid = x["videoId"]
     rows = []
     if vid:
@@ -300,6 +304,35 @@ def refresh_links(folder):
     draft(folder); return True
 
 
+def refresh_video_links(folder, video_id):
+    """Patch each already-live article's existing end box and read it back."""
+    from 강좌코드 import video_articles
+
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        raise ValueError("공개 영상 ID 형식 오류")
+    articles = video_articles(folder)
+    if not articles or articles[0]["폴더"] != folder:
+        raise ValueError("대표 영상 폴더가 아닙니다")
+    posts = load_posts()
+    pattern = re.compile(r'<div class="callout ezlinks">.*?</div>(?=</div>\s*$)', re.S)
+    for article in articles:
+        name = article["폴더"]
+        info = posts.get(name, {})
+        if info.get("status") != "LIVE" or info.get("url") != article["블로그"]:
+            return False
+        endpoint = f"/posts/{info['id']}"
+        live = api("GET", endpoint, params={"fields": "content"})["content"]
+        content, count = pattern.subn(lambda _: links_html(name, {"title": article["제목"]}, video_id), live)
+        if count != 1:
+            return False
+        if content != live:
+            api("PATCH", endpoint, {"content": content})
+        checked = api("GET", endpoint, params={"fields": "content"})["content"]
+        if checked != content:
+            return False
+    return True
+
+
 if __name__ == "__main__":
     cmd, folder = sys.argv[1], sys.argv[2].strip("/")
     if cmd == "html":
@@ -312,5 +345,7 @@ if __name__ == "__main__":
         draft(folder)
     elif cmd == "links":
         refresh_links(folder)
+    elif cmd == "video-links":
+        sys.exit(0 if refresh_video_links(folder, sys.argv[3]) else 1)
     elif cmd == "publish":
         publish(folder, sys.argv[3] if len(sys.argv) > 3 else None)

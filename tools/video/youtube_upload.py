@@ -97,6 +97,35 @@ def fill(text, res):
     return with_links(text)
 
 
+def add_shared_article_links(plan):
+    """Use the exact public article titles and addresses in the long video metadata."""
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    try:
+        from 강좌코드 import load, video_articles
+    finally:
+        sys.path.pop(0)
+    table = load()
+    blog = plan.get("블로그")
+    entry = next((row for row in table["강좌"] if blog and row.get("블로그") == blog), None)
+    if not entry:
+        return False
+    articles = video_articles(entry["코드"], table)
+    if len(articles) < 2:
+        return False
+    for row in plan["영상"]:
+        if row.get("키") != "long":
+            continue
+        for field in ("설명", "댓글"):
+            text = row.get(field, "")
+            missing = [f"{a['제목']} {a['블로그']}" for a in articles
+                       if a["제목"] not in text or a["블로그"] not in text]
+            if missing:
+                row[field] = "\n".join([text.rstrip(), *missing]).lstrip("\n")
+    return True
+
+
 def update_desc(vid, desc):
     """제목·범주는 그대로 두고 설명만 바꿈(videos.update는 snippet 전체를 다시 보내야 함)"""
     cur = api("GET", f"videos?part=snippet&id={vid}")["items"][0]["snippet"]
@@ -192,11 +221,13 @@ def arrange_sections():
     order = [subj_of(it) or it["snippet"]["type"] for it in now]
     print("채널 홈 섹션 순서:", " → ".join(order))
     return order
+    return order
 
 
 def _main():
     plan_path = sys.argv[1]
     plan = json.load(open(plan_path, encoding="utf-8"))
+    shared_articles = add_shared_article_links(plan)
     res = plan.setdefault("결과", {})
     for v in plan["영상"]:
         k = v["키"]
@@ -248,13 +279,45 @@ def _main():
             r["재생목록"] = pid; print(k, f"재생목록에 넣음(자리 {pos})")
             arrange_sections()                             # 새 재생목록·섹션이 생겨도 채널 홈 순서를 바로 맞춤
             json.dump(plan, open(plan_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-            import subprocess                              # 블로그 글 끝에 이 영상 링크 넣기(세 곳 연결)
-            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "blogger.py"), "links", v["재생목록"]])
+            if not shared_articles:
+                import subprocess
+                subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "blogger.py"), "links", v["재생목록"]])
         if v.get("댓글") and not r.get("댓글 id"):
             from comment_retry import enqueue
             enqueue(os.path.join(EZ, "ezenglab-work"), r["id"], "upload")
             print(k, "댓글은 예약 게시기에 접수(댓글 id 확인은 공개 후)")
         json.dump(plan, open(plan_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def publish_course_section(folder, video_id):
+    """Place the already-public owned video and verify the issue playlist section."""
+    import re
+
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        return False
+    owned = api("GET", "channels?part=id&mine=true").get("items", [])
+    rows = api("GET", f"videos?part=snippet,status&id={video_id}").get("items", [])
+    if (len(owned) != 1 or len(rows) != 1 or rows[0]["status"]["privacyStatus"] != "public"
+            or rows[0]["snippet"]["channelId"] != owned[0]["id"]):
+        return False
+    playlist, _ = playlist_place(folder, video_id)
+    membership = api("GET", f"playlistItems?part=id&playlistId={playlist}&videoId={video_id}").get("items", [])
+    if len(membership) != 1:
+        return False
+    rows = api("GET", f"playlists?part=status&id={playlist}").get("items", [])
+    if len(rows) != 1:
+        return False
+    if rows[0]["status"]["privacyStatus"] != "public":
+        api("PUT", "playlists?part=status", {"id": playlist, "status": {"privacyStatus": "public"}})
+    order = arrange_sections()
+    subject = None
+    for name, data in json.load(open(PL_REG, encoding="utf-8")).items():
+        if data["id"] == playlist:
+            subject = name
+            break
+    other_subjects = set(json.load(open(PL_REG, encoding="utf-8"))) - {subject}
+    return bool(subject and subject in order and
+                all(order.index(item) < order.index(subject) for item in other_subjects if item in order))
 
 
 def result_ids(plan_path):
@@ -264,6 +327,8 @@ def result_ids(plan_path):
 
 
 def main():
+    if len(sys.argv) == 4 and sys.argv[1] == "--공개강좌":
+        return 0 if publish_course_section(sys.argv[2], sys.argv[3]) else 1
     plan_path = sys.argv[1]
     before = result_ids(plan_path)
     try:

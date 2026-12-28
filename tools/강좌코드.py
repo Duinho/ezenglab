@@ -81,6 +81,18 @@ def work_dir():
     return None
 
 
+def video_articles(value, table=None):
+    """Return the primary video article followed by articles sharing that video."""
+    data = load() if table is None else table
+    found = find(value, data)
+    if not found:
+        return []
+    owner = find(found.get("대표 영상") or found["코드"], data)
+    if not owner or owner.get("대표 영상"):
+        raise ValueError("대표 영상 강좌가 올바르지 않습니다")
+    return [owner, *(row for row in data["강좌"] if row.get("대표 영상") == owner["코드"])]
+
+
 def related(e):
     """강좌와 관련된 파일 경로를 모읍니다(있는 것만)."""
     out = {}
