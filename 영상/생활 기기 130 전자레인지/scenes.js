@@ -63,14 +63,24 @@ function wave(p,x,y,xx,yy,{amp=12,color=teal,cycles=4}={}){
         'stroke-linecap':'round','stroke-linejoin':'round'},p);
 }
 const normalize=s=>s.replace(/[^가-힣A-Za-z0-9]/g,'').toLowerCase();
-function scene(title, draw, principle=0){
+function scene(title, draw, principle=0, portrait=null){
     return {init(c){
-        const p=el('svg',{class:'abs',width:1520,height:740,viewBox:'0 0 1520 740',
-            style:{left:'200px',top:'88px'}},c.stage);
-        rect(p,9,9,1502,722,'#fff','#c6d9d7',28);
-        rect(p,18,18,1484,76,'#e9f5ef','none',19);
-        text(p,760,69,title,45);
-        if(principle)badge(p,112,56,principle);
+        const short=!c.long;
+        const native=short&&portrait;
+        const width=short?820:1520, height=native?650:short?400:740;
+        const svg=el('svg',{class:'abs',width,height,viewBox:native?'0 0 820 650':'0 0 1520 740',
+            style:{left:short?'20px':'200px',top:native?'15px':short?'140px':'88px'}},c.stage);
+        const p=svg;
+        if(native){
+            rect(p,8,8,804,634,'#fff','#c6d9d7',28);
+            rect(p,18,18,784,64,'#e9f5ef','none',19);
+            text(p,410,61,title,38);
+        }else{
+            rect(p,9,9,1502,722,'#fff','#c6d9d7',28);
+            rect(p,18,18,1484,76,'#e9f5ef','none',19);
+            text(p,760,69,title,short?67:45);
+            if(principle&&!short)badge(p,112,56,principle);
+        }
         this.moves=[];
         const at=phrase=>{
             if(typeof phrase==='number')return phrase;
@@ -93,7 +103,13 @@ function scene(title, draw, principle=0){
         };
         const exit=(node,when,span=.28)=>motion(when,span,u=>node.setAttribute('opacity',1-u));
         const flash=(node,when)=>motion(when,.62,u=>node.setAttribute('opacity',Math.sin(Math.PI*u)));
-        draw({p,at,motion,fade,exit,flash});
+        (native?portrait:draw)({p,at,motion,fade,exit,flash});
+        if(short&&!native){
+            for(const node of p.querySelectorAll('text')){
+                const size=Number(node.getAttribute('font-size'));
+                if(size&&size<66) node.setAttribute('font-size',66);
+            }
+        }
     },frame(c,t){for(const move of this.moves)move(t);}};
 }
 function panel(p,x,y,w,h,label){
@@ -352,6 +368,39 @@ SCENES.L09=scene('물 분자는 전자파를 따라 돌아요',o=>{
     fade(pairs,'돌아서요');
     fade(tag(p,760,643,420,'유전 가열',purple,41),'유전 가열');
 },2);
+function shortRice({p,fade,motion}){
+    panel(p,26,104,768,258,'');
+    text(p,410,150,'두꺼운 음식을 잘라 보면',37);
+    rect(p,203,200,420,93,'#f3d9a4','#bf8b53',20);
+    rect(p,203,200,78,93,'#f3a463','none',17);
+    const outer=group(p);
+    for(const y of [219,246,273])wave(outer,85,y,261,y,{cycles:3});
+    text(outer,176,327,'약 1cm',35,orange);
+    fade(outer,'일 센티미터 남짓만');
+    const heat=group(p);
+    arrowTo(heat,312,246,584,246,red);
+    text(heat,522,327,'열이 전해져요',35,red);
+    fade(heat,'천천히 전해져서');
+    panel(p,26,380,768,174,'');
+    text(p,410,422,'얼린 밥이 데워질 때',37);
+    const dish=rice(p,222,474);
+    dish.setAttribute('transform','translate(222 474) scale(.56)');
+    dish.querySelector('text').remove();
+    text(p,222,541,'가운데 얼음',35,blue);
+    const rim=dish.querySelector('rect');
+    rim.setAttribute('fill',ice);
+    const frozen=group(p);
+    const molecule=art(frozen,'molecule',392,482,.82);
+    molecule.querySelectorAll('text').forEach(node=>node.setAttribute('font-size',43));
+    text(frozen,593,509,'얼음: 잘 못 돌아요',35,blue);
+    fade(frozen,'붙들려 있어서');
+    motion('먼저 조금 녹으면',1.2,u=>{
+        rim.setAttribute('fill',u>.15?'#f6b39e':ice);
+        rim.setAttribute('stroke',u>.15?red:'#8ab7d5');
+    });
+    fade(art(p,'heat',222,465,.65),'먼저 조금 녹으면');
+    fade(tag(p,410,595,694,'해동은 낮은 출력으로 쉬엄쉬엄',teal,36),'해동은');
+}
 SCENES.L10=scene('얼린 밥은 왜 가장자리만 뜨거울까요?',o=>{
     const {p,fade,motion}=o;
     const left=panel(p,60,143,688,480,'두꺼운 음식을 잘라 보면');
@@ -381,7 +430,7 @@ SCENES.L10=scene('얼린 밥은 왜 가장자리만 뜨거울까요?',o=>{
     });
     fade(art(right,'heat',1117,275,.9),'먼저 조금 녹으면');
     fade(tag(p,760,675,753,'해동은 낮은 출력으로 쉬엄쉬엄',teal,38),'해동은');
-});
+},0,shortRice);
 SCENES.L11=scene('출력을 절반으로 낮추면 시간은 두 배',o=>{
     const {p,fade,flash}=o;
     const eq=group(p);
@@ -408,6 +457,40 @@ SCENES.L11=scene('출력을 절반으로 낮추면 시간은 두 배',o=>{
     });
     fade(tag(p,760,645,700,'낮은 출력 = 열이 퍼질 시간',gray,37),'고루 퍼져요');
 });
+function shortDishes({p,fade,flash}){
+    const boxes=[
+        ['유리·도자기·종이','지나가요','유리와 도자기',green],
+        ['전자레인지용 플라스틱','표시가 있으면 돼요','플라스틱은',green],
+        ['금속 그릇·호일','튕겨요','튕겨 나가요',red],
+        ['금테 그릇·포크','불꽃이 튀어요','불꽃이 튀어요',red]
+    ];
+    boxes.forEach(([title,result,cue,color],i)=>{
+        const y=101+115*i;
+        panel(p,27,y,766,102,'');
+        const content=group(p);
+        text(content,50,y+40,title,34,ink,'start');
+        text(content,50,y+84,i===3?'따라 하지 마세요':result,34,color,'start');
+        art(content,i<2?'check':'cross',749,y+32,.63);
+        if(i===3){
+            art(content,'bowl',594,y+57,.55);
+            el('ellipse',{cx:594,cy:y+52,rx:44,ry:9,fill:'none',stroke:'#d5a022','stroke-width':4},content);
+            for (const offset of [-7,0,7])line(content,636,y+54+offset,657,y+54+offset,gray,4);
+            line(content,658,y+47,658,y+61,gray,4);
+            line(content,658,y+54,693,y+54,gray,6);
+            flash(art(content,'spark',639,y+49,.56),'불꽃이 튀어요');
+            text(content,565,y+87,result,33,red,'end');
+        }else if(i===2){
+            rect(content,630,y+24,19,58,'#9aa3ab');
+            wave(content,530,y+43,623,y+43,{amp:6,cycles:2});
+            wave(content,623,y+69,530,y+69,{amp:6,cycles:2,color:orange});
+        }else{
+            art(content,'bowl',625,y+57,.56);
+            wave(content,524,y+49,685,y+49,{amp:6,cycles:3});
+        }
+        fade(content,cue);
+    });
+    fade(tag(p,410,599,729,'금속이 들어간 그릇은 넣지 마세요',red,35),'넣지 마세요');
+}
 SCENES.L12=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
     const {p,fade,flash}=o;
     const boxes=[
@@ -441,7 +524,54 @@ SCENES.L12=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
         fade(a,cue);
     });
     fade(tag(p,760,675,1060,'금속이 들어간 그릇은 넣지 마세요',red,38),'넣지 마세요');
-},3);
+},3,shortDishes);
+SCENES.L12A=SCENES.L12;
+function shortWifi({p,at,fade,exit,motion}){
+    panel(p,26,103,768,514,'');
+    const opening=group(p);
+    text(opening,410,163,'안이 보이는 창',41);
+    art(opening,'oven',410,365,1.45).querySelector('text').remove();
+    rect(opening,215,236,390,269,'none',teal,15);
+    const mesh=group(p);
+    text(mesh,410,163,'문 창의 금속 그물',40);
+    rect(mesh,382,202,56,277,'#9aa3ab','#6f777e',9);
+    for(let i=0;i<2;i++)for(let j=0;j<11;j++)dot(mesh,400+i*20,222+j*22,4,'#fff');
+    const incident=group(mesh);
+    wave(incident,68,315,371,315,{amp:17,cycles:4});
+    text(incident,223,269,'전자파 12.2cm',36,teal);
+    fade(incident,'십이 점 이 센티미터예요');
+    const reflected=group(mesh);
+    wave(reflected,371,399,72,399,{amp:17,color:orange,cycles:4});
+    path(reflected,'M87 389L72 399L87 409',orange,5);
+    fade(reflected,'튕겨요');
+    const light=group(mesh);
+    arrowTo(light,260,449,677,449,'#e3ac2e',6);
+    text(light,410,545,'빛: 1mm의 천분의 1보다 짧아요',36,orange);
+    fade(light,'빛은');
+    const devices=group(p);
+    text(devices,410,163,'와이파이 신호에 끼어들 수 있어요',40);
+    art(devices,'oven',211,334,.74).querySelector('text').remove();
+    rect(devices,366,353,133,66,'#e2ebf4',blue,14);
+    for(const x of [385,481])line(devices,x,353,x,300,blue,6);
+    rect(devices,632,262,93,149,'#f5f8fa',gray,13);
+    rect(devices,645,275,68,104,'#d9eaf5',blue,8);
+    line(devices,671,396,685,396,gray,5);
+    const signal=line(devices,495,324,622,324,blue,6,'11 9');
+    fade(tag(devices,211,510,211,'2.45GHz',teal,36),'이 점 사 기가헤르츠');
+    fade(tag(devices,677,510,211,'2.4GHz',blue,36),'이 점 사 기가헤르츠');
+    const interference=group(devices);
+    wave(interference,270,281,556,269,{amp:7,cycles:9});
+    line(interference,495,324,539,324,red,6,'11 9');
+    line(interference,577,324,622,324,red,6,'11 9');
+    art(interference,'cross',558,324,.59);
+    fade(interference,'끼어들 수');
+    exit(signal,'끼어들 수');
+    const meshAt=at('창 안쪽에는'),devicesAt=at('와이파이도');
+    exit(opening,meshAt);
+    fade(mesh,meshAt);
+    exit(mesh,devicesAt);
+    fade(devices,devicesAt);
+}
 SCENES.L13=scene('전자레인지와 와이파이',o=>{
     const {p,at,fade,motion}=o;
     panel(p,80,155,1360,464);
@@ -493,7 +623,7 @@ SCENES.L13=scene('전자레인지와 와이파이',o=>{
             diagram.setAttribute('display',diagram===current?'inline':'none');
         }
     });
-});
+},0,shortWifi);
 SCENES.L14=scene('튕긴 전자파가 겹쳐 센 곳이 생겨요',o=>{
     const {p,fade,motion}=o;
     const standing=group(p);
