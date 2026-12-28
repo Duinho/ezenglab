@@ -337,7 +337,7 @@ SCENES.L07=scene('직선은 두 숫자',o=>{
 },1);
 function errorLayout(o, moveRowsAsGroups=false) {
  const {c,p}=o;
- const a=c.long?graph(p,134,198,670,369,{outsideTicks:true}):graph(p,132,108,611,292,{axisLabels:true,outsideTicks:true,outsideTickOffset:29,outsideTickSize:30,xTitleOffset:57,xTitleSize:28,xTitleEnd:743});
+ const a=c.long?graph(p,134,198,670,369,{outsideTicks:true}):graph(p,132,108,611,284,{axisLabels:true,outsideTicks:true,outsideTickOffset:29,outsideTickSize:30,xTitleOffset:63,xTitleSize:28,xTitleEnd:743});
  const rows=data.map(([x,y],i)=>[x,y,4*x-28,signed(residual[i]),(residual[i]<0?'(-5)':Math.abs(residual[i]))+'² = '+residual[i]**2]);
  const options={font:34,headerFont:32,accents:[C.k,C.k,C.g,C.r,C.r]};
  const fractions=[.14,.15,.15,.19,.37],heads=['기온','실제','예측','오차','오차²'];
@@ -349,7 +349,7 @@ function errorLayout(o, moveRowsAsGroups=false) {
  }
 
  a.root.dataset.portraitGraph='residual';
- const x=39,y=472,w=742,rowH=41,height=4*rowH;
+ const x=39,y=477,w=742,rowH=41,height=4*rowH;
  const defs=el('defs',{},p),id='error-table-window-'+(++serial);
  const outline=el('clipPath',{id},defs);
  rect(outline,x,y,w,height);
@@ -441,7 +441,7 @@ SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
  });
 });
 SCENES.L11=scene('평균점 찍기',o=>{
- const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268,{outsideTicks:true,outsideTickOffset:36,outsideTickSize:30,xTitleOffset:74,xTitleSize:30}):graph(p,132,270,608,286,{portrait:true,axisLabels:true,outsideTicks:true,outsideTickOffset:30,outsideTickSize:30,xTitleOffset:30,xTitleSize:28,xTitleEnd:778});
+ const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268,{outsideTicks:true,outsideTickOffset:36,outsideTickSize:30,xTitleOffset:74,xTitleSize:30}):graph(p,132,270,608,286,{portrait:true,axisLabels:true,outsideTicks:true,outsideTickOffset:30,outsideTickSize:30,xTitleOffset:30,xTitleSize:28,xTitleEnd:794});
  plottedDots(a);
  const xText=c.long?770:410;
  show(label(p,xText,c.long?142:110,'(20 + 22 + 25 + 28 + 30) ÷ 5',c.long?43:37,C.b),'기온 다섯 개를');
