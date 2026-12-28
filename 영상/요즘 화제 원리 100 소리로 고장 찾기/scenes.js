@@ -105,16 +105,16 @@ function car(p,x,y) {
   dot(g,241,103,38,'none',red);
   return g;
 }
-function keyboard(p,x,y) {
+function keyboard(p,x,y,showLetters=false) {
   const g=group(p,x,y);
   rect(g,14,0,260,125,'#d9e8f5',ink,14);
-  rect(g,0,116,288,66,'#e2edf4',ink,13);
-  for (let row=0;row<2;row++) for(let i=0;i<9;i++){
-    const marked=row===1&&(i===0||i===8);
-    const px=17+i*29;
-    rect(g,px,128+row*22,21,17,marked?accent[0]:'#fff','none',3);
-    if(marked) text(g,px+10,165,i===0?'A':'L',14,'#fff');
-  }
+  rect(g,0,116,288,showLetters?82:66,'#e2edf4',ink,13);
+  for(let i=0;i<9;i++)rect(g,17+i*29,128,21,17,'#fff','none',3);
+  for(let i=0;i<5;i++)rect(g,78+i*29,156,21,17,'#fff','none',3);
+  [16,224].forEach((px,i)=>{
+    rect(g,px,151,48,showLetters?35:22,accent[0],'none',5);
+    if(showLetters)text(g,px+24,168,i===0?'A':'L',29,'#fff');
+  });
   return g;
 }
 function phone(p,x,y) {
@@ -140,7 +140,7 @@ scene('L01','소리로 알아내기',({p,show,hide})=>{
   car(a,77,175);wave(a,68,397,320,39,'knock');
   show(a,'부품을',.12);
   const b=card(p,1114,145,460,547,'키보드로 친 글');
-  keyboard(b,86,137);wave(b,68,399,320,39);
+  keyboard(b,86,137,true);wave(b,68,399,320,39);
   show(b,'친 글까지',.36);
   const c=card(p,598,240,444,344,'같은 원리');
   spec(c,74,111,296,164);
@@ -411,7 +411,7 @@ scene('L15','소리 단서를 줄이는 네 가지 방법',({p,show,move})=>{
   methods.forEach((name,i)=>{
     const c=card(p,80+i%2*760,150+Math.floor(i/2)*306,720,276,name,accent[3]);
     const g=group(c);
-    if(i===0){keyRow(g,239,114,'K?8q',accent[3],53);text(g,360,215,'예',28,muted);}
+    if(i===0){label(g,104,113,512,74,'Rm8!Q7z#Tb4W',tint[3],accent[3],36);text(g,360,215,'예',28,muted);}
     if(i===1){rect(g,279,111,161,105,tint[3],accent[3],23);text(g,360,162,'2단계',43,accent[3]);}
     if(i===2){
       rect(g,331,94,58,91,tint[3],accent[3],24);
