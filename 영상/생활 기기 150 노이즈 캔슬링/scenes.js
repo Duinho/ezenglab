@@ -153,11 +153,11 @@ SCENES.L04=scene('이어폰으로 켰다 꺼 보기',(p,show,motion)=>{
 });
 SCENES.L05=scene('노이즈 캔슬링의 세 가지 원리',(p,show)=>{
   const cells=[
-    ['소리는 공기의 출렁임','출렁이는 빠르기가','높낮이(주파수)','높낮이'],
-    ['반대 모양을 더하면 0','같은 크기, 거꾸로 된 소리','1936년 뤼크 특허','1936년'],
-    ['듣고 계산해 내기','마이크 → 계산 → 스피커','1950년대 헬기·비행기','1950년대'],
+    ['소리는 공기의 출렁임','출렁이는 빠르기가','높낮이(주파수)','높낮이','원리 일'],
+    ['반대 모양을 더하면 0','같은 크기, 거꾸로 된 소리','1936년 뤼크 특허','1936년','원리 이'],
+    ['듣고 계산해 내기','마이크 → 계산 → 스피커','1950년대 헬기·비행기','1950년대','원리 삼'],
   ];
-  cells.forEach(([title,desc,date,when],i)=>{
+  cells.forEach(([title,desc,date,when,principleCue],i)=>{
     const x=54+475*i,c=x+227;
     rect(p,x,145,454,533,'#fff',rule,22);
     const g=group(p);
@@ -170,10 +170,10 @@ SCENES.L05=scene('노이즈 캔슬링의 세 가지 원리',(p,show)=>{
     } else if(i===1){
       sum(g,x+45,337,310,22);text(g,x+393,375,'+',38);text(g,x+393,454,'=',38);
     } else {
-      ear(g,c-12,350,1.3,true).setAttribute('data-owner','F106');
+      ear(g,c-12,365,1.3,true).setAttribute('data-owner','F106');
     }
-    text(g,c,584,desc,31);show(text(g,c,631,date,31,accent[i]),when,.18+i*.35);
-    show(g,'원리 '+(i+1),.13+i*.26);
+    text(g,c,i===2?592:584,desc,31);show(text(g,c,631,date,31,accent[i]),when,.18+i*.35);
+    show(g,principleCue,.13+i*.26);
   });
 });
 SCENES.L06=scene('세 원리로 소음이 지워지는 네 컷',(p,show)=>{
@@ -215,7 +215,7 @@ SCENES.L07=scene('높은 소리일수록 파장이 짧아요',(p,show)=>{
   const air=group(p);
   for(let i=0;i<54;i++)dot(air,438+i*12,224+9*Math.sin(i*.69),4+1.5*Math.sin(i*.25)**2,teal);
   show(air,'높아졌다 낮아졌다',.09);
-  [['100Hz · 파장 약 3.4m · 엔진·바퀴의 낮은 웅웅',1,820,'100Hz'],
+  [['100Hz · 파장 약 3.4m · 엔진·바퀴의 낮은 웅웅',1,820,'엔진 같은 낮은 백 헤르츠'],
    ['1,000Hz · 파장 약 34cm · 말소리 높이쯤',10,82,'1,000Hz는']].forEach(([label,cycles,len,when],i)=>{
     const y=253+207*i,g=group(p);
     rect(g,88,y,1336,191,'#fff');
@@ -362,9 +362,9 @@ SCENES.L13=scene('비행기에서 떠올린 헤드폰',(p,show,motion)=>{
 });
 SCENES.L14=scene('세 원리를 한 장으로 정리',(p,show)=>{
   const lines=[
-    ['파장 = 343m ÷ 주파수','파장은',teal],
-    ['소리 + 반대 소리 = 0','반대 소리',purple],
-    ['마이크 → 칩 → 스피커','마이크',orange],
+    ['파장 = 343m ÷ 주파수','원리 일',teal],
+    ['소리 + 반대 소리 = 0','원리 이',purple],
+    ['마이크 → 칩 → 스피커','원리 삼',orange],
   ];
   lines.forEach(([label,when,color],i)=>{
     const g=group(p),y=130+127*i;
