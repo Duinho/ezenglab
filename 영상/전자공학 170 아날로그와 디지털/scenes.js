@@ -273,9 +273,10 @@ SCENES.L06=scene('세 개념으로 소리를 숫자로 담는 네 컷',(p,show,m
     }
     if(i===2)quant(g,area,12);
     if(i===3) {
-      rect(g,x+52,y+96,483,80,'#1d1f22','none',9);
-      const values=['312,','1840,','2210,','1975,','1023,','…'];
-      progressively(values.map((value,j)=>label(g,x+100+j*75,y+136,value,30,'#7cfc9a')),motion,'숫자 열로',.68,1.2);
+      rect(g,x+12,y+96,538,80,'#1d1f22','none',9);
+      const values=[['312,',58],['1840,',151],['2210,',252],['1975,',353],['1023,',454],['…',526]];
+      const digits=values.map(([value,center])=>label(g,x+center,y+136,value,29,'#7cfc9a'));
+      progressively(digits,motion,'숫자 열로',.68,1.2);
       poly(g,[[x+572,y+119],[x+592,y+119],[x+618,y+101],[x+618,y+164],[x+592,y+147],[x+572,y+147],[x+572,y+119]],teal,6);
       for(const offset of [11,23])el('path',{d:'M'+(x+619+offset)+' '+(y+112-offset/2)+'q22 19 0 '+ (40+offset),stroke:teal,fill:'none','stroke-width':4},g);
     }
