@@ -337,7 +337,7 @@ SCENES.L07=scene('직선은 두 숫자',o=>{
 },1);
 function errorLayout(o, moveRowsAsGroups=false) {
  const {c,p}=o;
- const a=c.long?graph(p,134,198,670,369,{outsideTicks:true}):graph(p,132,108,611,284,{axisLabels:true,outsideTicks:true,outsideTickOffset:29,outsideTickSize:30,xTitleOffset:63,xTitleSize:28,xTitleEnd:743});
+ const a=c.long?graph(p,134,198,670,369,{outsideTicks:true}):graph(p,132,108,611,284,{axisLabels:true,outsideTicks:true,outsideTickOffset:29,outsideTickSize:30,xTitleOffset:52,xTitleSize:28,xTitleEnd:790});
  const rows=data.map(([x,y],i)=>[x,y,4*x-28,signed(residual[i]),(residual[i]<0?'(-5)':Math.abs(residual[i]))+'² = '+residual[i]**2]);
  const options={font:34,headerFont:32,accents:[C.k,C.k,C.g,C.r,C.r]};
  const fractions=[.14,.15,.15,.19,.37],heads=['기온','실제','예측','오차','오차²'];
@@ -441,7 +441,7 @@ SCENES.L10=scene('평균점에 꽂고 돌려 보기',o=>{
  });
 });
 SCENES.L11=scene('평균점 찍기',o=>{
- const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268,{outsideTicks:true,outsideTickOffset:36,outsideTickSize:30,xTitleOffset:74,xTitleSize:30}):graph(p,132,270,608,286,{portrait:true,axisLabels:true,outsideTicks:true,outsideTickOffset:30,outsideTickSize:30,xTitleOffset:30,xTitleSize:28,xTitleEnd:794});
+ const {p,c,show,at,animate}=o,a=c.long?graph(p,322,352,902,268,{outsideTicks:true,outsideTickOffset:36,outsideTickSize:30,xTitleOffset:74,xTitleSize:30}):graph(p,132,270,608,286,{portrait:true,axisLabels:true,outsideTicks:true,outsideTickOffset:30,outsideTickSize:30,xTitleOffset:30,xTitleSize:28,xTitleEnd:786});
  plottedDots(a);
  const xText=c.long?770:410;
  show(label(p,xText,c.long?142:110,'(20 + 22 + 25 + 28 + 30) ÷ 5',c.long?43:37,C.b),'기온 다섯 개를');
@@ -713,11 +713,11 @@ SCENES.S2E=scene('한 점은 이미 정해졌어요',o=>{
  o.show(message(o.p,178,551,470,75,'기울기 ?',C.t,light.t,48),'얼마나 기울여야');
 });
 SCENES.S3A=scene('표에 생긴 두 합',o=>{
- const a=graph(o.p,132,66,579,256,{portrait:true,axisLabels:true,outsideTicks:true,outsideTickOffset:28,outsideTickSize:30,xTitleOffset:28,xTitleSize:28,xTitleEnd:770});
+ const a=graph(o.p,132,66,579,286,{portrait:true,axisLabels:true,outsideTicks:true,outsideTickOffset:28,outsideTickSize:30,xTitleOffset:28,xTitleSize:28,xTitleEnd:755});
  const st=o.at('가로 차와 세로 차를'),fill=o.at('표를 채웠더니');
  [0,1,3,4].forEach((i,k)=>o.show(area(a,i),st+.17*k));
  means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),18);
- const t=grid(o.p,44,374,736,41,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
+ const t=grid(o.p,44,399,736,37,[.11,.19,.19,.30,.21],['날','가로 차','세로 차','가로×세로','가로 차²'],diffs.map(([dx,dy],i)=>[signs[i],signed(dx),signed(dy),dx*dy,dx*dx]).concat([['합','','',272,68]]),{font:32,headerFont:32,accents:[C.k,C.b,C.o,C.t,C.b]});
  centerTableCells(t);
  t.cells.forEach((row,i)=>row.forEach(n=>o.show(n,i===5?'이백칠십이와':fill+i*.13)));
  [3,4].forEach(j=>{
