@@ -121,8 +121,8 @@ function keyboard(p,x,y,showLetters=false) {
   for(let i=0;i<9;i++)rect(g,17+i*29,128,21,17,'#fff','none',3);
   for(let i=0;i<5;i++)rect(g,78+i*29,156,21,17,'#fff','none',3);
   [16,224].forEach((px,i)=>{
-    rect(g,px,151,48,showLetters?35:22,accent[0],'none',5);
-    if(showLetters)text(g,px+24,168,i===0?'A':'L',29,'#fff');
+    rect(g,px,showLetters?147:151,48,showLetters?43:22,accent[0],'none',5);
+    if(showLetters)text(g,px+24,168.5,i===0?'A':'L',38,'#fff');
   });
   return g;
 }
