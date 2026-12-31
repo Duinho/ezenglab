@@ -217,16 +217,16 @@ SCENES.L07=scene('높은 소리일수록 파장이 짧아요',(p,show)=>{
   show(air,'높아졌다 낮아졌다',.09);
   [['100Hz · 파장 약 3.4m · 엔진·바퀴의 낮은 웅웅',1,820,'엔진 같은 낮은 백 헤르츠'],
    ['1,000Hz · 파장 약 34cm · 말소리 높이쯤',10,82,'1,000Hz는']].forEach(([label,cycles,len,when],i)=>{
-    const y=253+207*i,g=group(p);
-    rect(g,88,y,1336,191,'#fff');
+    const y=253+227*i,g=group(p);
+    rect(g,88,y,1336,211,'#fff');
     text(g,756,y+35,label,34);
     wave(g,346,y+91,820,24,cycles,red);
     line(g,346,y+143,346+len,y+143,teal,5);
     for(const x of [346,346+len])line(g,x,y+134,x,y+152,teal,5);
-    text(g,i===0?756:603,y+174,'한 번 출렁이는 길이',30,teal);
+    text(g,i===0?756:603,y+183,'한 번 출렁이는 길이',30,teal);
     show(g,when,.42+i*.27);
   });
-  text(p,756,700,'길이 비율은 줄여 그렸어요',31,muted);
+  text(p,756,724,'길이 비율은 줄여 그렸어요',31,muted);
 },1);
 SCENES.L08=scene('소리 + 반대 소리 = 0',(p,show,motion)=>{
   rect(p,54,136,687,549,'#fff',purple,22);
@@ -267,7 +267,7 @@ SCENES.L09=scene('듣고, 계산하고, 내보내요',(p,show)=>{
   show(parts,'마이크가 들어 있어요',.11);
   const outer=group(p),inner=group(p);
   line(outer,437,312,397,249,teal,4);text(outer,368,223,'바깥 마이크',32,teal);
-  line(inner,612,301,669,235,teal,4);text(inner,696,205,'안쪽 마이크',32,teal);
+  line(inner,612,301,566,230,teal,4);text(inner,566,200,'안쪽 마이크',32,teal);
   show(outer,'바깥쪽 마이크로',.24);show(inner,'안쪽 마이크로',.39);
   const other=group(parts);
   line(other,509,348,411,514,ink,3);text(other,351,553,'칩: 반대 소리 계산',32);
@@ -290,9 +290,10 @@ SCENES.L10=scene('말소리는 왜 덜 지워질까요?',(p,show)=>{
   ];
   cases.forEach(([name,note,color,cycles,when],i)=>{
     const y=177+i*151;
-    rect(p,68,y,1376,131,'#fff');
+    const height=i===2?171:131;
+    rect(p,68,y,1376,height,'#fff');
     const g=group(p);
-    rect(g,68,y,1376,131,'#fff');
+    rect(g,68,y,1376,height,'#fff');
     text(g,111,y+65,name,38,color,'start');
     rect(g,454,y+28,385,77,'#f5d9bf','#d6a885',39);
     wave(g,409,y+67,480,34,cycles,color);
@@ -300,8 +301,8 @@ SCENES.L10=scene('말소리는 왜 덜 지워질까요?',(p,show)=>{
     show(g,when,.22+i*.16);
   });
   const cancel=group(p),grow=group(p);
-  wave(cancel,454,605,170,13,1,blue,Math.PI);line(cancel,454,629,624,629,green,6);
-  wave(grow,667,605,172,13,1,blue);wave(grow,667,633,172,20,1,red);
+  wave(cancel,454,582,170,11,1,blue,Math.PI);line(cancel,454,612,624,612,green,6);
+  wave(grow,667,582,172,11,1,blue);wave(grow,667,614,172,13,1,red);
   show(cancel,'한쪽에서 지워지면',.68);show(grow,'커질 수 있어요',.75);
   show(card(p,82,669,1348,57,'1,000Hz가 넘는 높은 소리는 자리마다 지워졌다 커졌다 해서 맞추기 어려워요',orange,'#fff4df',34),'막는 방식이',.88);
 });
