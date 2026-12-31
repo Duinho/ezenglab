@@ -706,8 +706,15 @@ SCENES.S2A=scene('어떤 직선이 가장 잘 맞을까요?',o=>{
  }));
  o.show(message(o.p,60,555,700,74,'아무 데나 지나지 않아요',C.t,light.t,42),'아무 데나');
 });
+function shortEndingGraph(o) {
+ if(o.c.long)return fitMain(o);
+ return graph(o.p,132,139,o.w-176,342,{
+  axisLabels:true,outsideTicks:true,outsideTickOffset:38,outsideTickSize:30,
+  xTitleOffset:38,xTitleSize:28,xTitleEnd:606,
+ });
+}
 SCENES.S2E=scene('한 점은 이미 정해졌어요',o=>{
- const a=fitMain(o);means(a);plottedDots(a);const n=fit(a,4);star(a.plot,a.X(25),a.Y(72),24);
+ const a=shortEndingGraph(o);means(a);plottedDots(a);const n=fit(a,4);star(a.plot,a.X(25),a.Y(72),24);
  const st=o.at('얼마나 기울여야');
  o.animate(t=>{const u=E.clamp((t-st)/1.55);refit(n,a,4+Math.sin(2*Math.PI*u)*Math.sin(Math.PI*u)*.72);});
  o.show(message(o.p,178,551,470,75,'기울기 ?',C.t,light.t,48),'얼마나 기울여야');
@@ -729,7 +736,7 @@ SCENES.S3A=scene('표에 생긴 두 합',o=>{
  });
 },0,'',{height:685,top:0,headingY:48,headingSize:30});
 SCENES.S3E=scene('기울기 다음은 어디일까요?',o=>{
- const a=fitMain(o);means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),22);
+ const a=shortEndingGraph(o);means(a);plottedDots(a);star(a.plot,a.X(25),a.Y(72),22);
  const n=fit(a),st=o.at('어디에 그어야');
  o.animate(t=>{const q=E.clamp((t-st)/1.9);refit(n,a,4,-28+8*Math.sin(q*Math.PI*2)*Math.sin(q*Math.PI));});
  o.show(message(o.p,84,553,652,76,'판매량 = 4 × 기온 + ?',C.g,light.g,45),'어디에 그어야');
