@@ -85,7 +85,7 @@ function scene(title,draw,concept) {
   };
 }
 const rows='abcdefghij';
-function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false,largeLabels=false}={}) {
+function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false,largeLabels=false,columnsAbove=false}={}) {
   const g=group(p), w=(cols+1)*pitch, h=(half?8.9:16.9)*pitch;
   const hx=col=>x+col*pitch;
   const hy=row=>{
@@ -142,7 +142,8 @@ function board(p,x,y,cols,pitch,{half=false,split=0,labels=false,back=false,larg
     }
     if(labels)for(let c=1;c<=cols;c++){
       if(pitch<20&&![1,5,8,10,cols].includes(c))continue;
-      const number=text(detail,hx(c),smallBoard ? y+h+12 : y+2.9*pitch,
+      const labelY=columnsAbove ? y-.58*pitch : smallBoard ? y+h+12 : y+2.9*pitch;
+      const number=text(detail,hx(c),labelY,
         String(c),labelSize||Math.max(13,pitch*.57),muted);
       if(stagger && !smallBoard && c>=10) {
         number.setAttribute('textLength',pitch-5);
@@ -256,7 +257,7 @@ function centeredBoards(p,x,y,pitch,step) {
   return {b,g};
 }
 SCENES.L01=scene('회로도대로 꽂았는데 왜 안 켜질까요?',(p,show,motion)=>{
-  const view=group(p),b=board(view,130,292,13,54,{half:true,labels:true,largeLabels:true});
+  const view=group(p),b=board(view,130,292,13,54,{half:true,labels:true,largeLabels:true,columnsAbove:true});
   // 보기 공간에 맞춰 위 절반 보드를 같은 비율로 줄입니다.
   b.g.setAttribute('transform','translate(0 75) scale(.76)');
   const parts=group(b.g);
@@ -270,7 +271,7 @@ SCENES.L01=scene('회로도대로 꽂았는데 왜 안 켜질까요?',(p,show,mo
   const [x,y]=b.pos(8,'c');
   const ring=dot(lens,x*.76,y*.76+75,58,'none');
   ring.setAttribute('stroke',teal);ring.setAttribute('stroke-width',5);
-  text(lens,338,250,'?',68,teal);
+  text(lens,338,205,'?',68,teal);
   show(lens,'구멍 속에',.58);
   motion('브레드보드를',.80,u=>view.setAttribute('transform','translate(456 400) scale('+(1-.12*u)+') translate(-456 -400)'));
   show(card(p,412,638,688,73,'브레드보드',teal,pale,42),'브레드보드를',.80);
@@ -298,7 +299,7 @@ SCENES.L04=scene('브레드보드의 수수께끼 둘',(p,show,motion)=>{
     const contents=group(p);
     card(contents,x+26,160,64,52,String(i+1),i?orange:teal,'#fff',30);
     text(contents,x+352,191,i?'절반만 전기가 와요':'LED가 안 켜져요',39);
-    const b=board(contents,x+105,269,13,35,{half:true,labels:true,split:i?7:0,largeLabels:true});
+    const b=board(contents,x+105,269,13,35,{half:true,labels:true,split:i?7:0,largeLabels:true,columnsAbove:i===0});
     const parts=group(b.g);
     if(i){
       feed(b,parts);
@@ -481,7 +482,7 @@ SCENES.L11=scene('전원 줄과 끊긴 판',(p,show,motion)=>{
   show(card(p,532,179,448,57,'짧은 전선으로 이어요',orange,'#fff1e4',31),'짧은 전선으로',.80);
 },3);
 SCENES.L12=scene('구멍 이름으로 직접 꽂아 보기',(p,show,motion)=>{
-  const b=board(p,111,249,13,55,{half:true,labels:true});
+  const b=board(p,111,249,13,55,{half:true,labels:true,columnsAbove:true});
   const left=group(p);
   left.append(b.g);
   const zoom=.90;
