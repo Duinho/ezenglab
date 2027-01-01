@@ -475,7 +475,9 @@ SCENES.L13=scene('많이, 잘게 잴수록 좋을까요?',(p,show)=>{
   show(card(p,366,617,780,72,'꼭 필요한 만큼만 재요',teal,soft,38),'꼭 필요한 만큼만',.87);
 });
 SCENES.L14=scene('끝으로 이야기 하나',(p,show)=>{
-  show(label(p,756,385,'44,100?',286,teal),'사만 사천백일까요',.42);
+  const question=label(p,756,385,'44,100?',286,teal);
+  question.setAttribute('letter-spacing','32');
+  show(question,'사만 사천백일까요',.42);
 });
 SCENES.L15=scene('44,100은 비디오테이프에서 왔어요',(p,show,motion)=>{
   show(tape(p,167,200),'비디오테이프에',.09);
