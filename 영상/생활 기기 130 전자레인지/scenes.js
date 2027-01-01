@@ -478,7 +478,7 @@ function shortDishes({p,fade,flash}){
             line(content,658,y+47,658,y+61,gray,4);
             line(content,658,y+54,693,y+54,gray,6);
             flash(art(content,'spark',639,y+49,.56),'불꽃이 튀어요');
-            text(content,565,y+87,result,33,red,'end');
+            text(content,525,y+87,result,33,red,'end');
         }else if(i===2){
             rect(content,630,y+24,19,58,'#9aa3ab');
             wave(content,530,y+43,623,y+43,{amp:6,cycles:2});
@@ -567,10 +567,14 @@ function shortWifi({p,at,fade,exit,motion}){
     fade(interference,'끼어들 수');
     exit(signal,'끼어들 수');
     const meshAt=at('창 안쪽에는'),devicesAt=at('와이파이도');
-    exit(opening,meshAt);
-    fade(mesh,meshAt);
-    exit(mesh,devicesAt);
-    fade(devices,devicesAt);
+    mesh.setAttribute('display','none');
+    devices.setAttribute('display','none');
+    motion(0,1,(_,time)=>{
+        const current=time<meshAt?opening:time<devicesAt?mesh:devices;
+        for(const diagram of [opening,mesh,devices]){
+            diagram.setAttribute('display',diagram===current?'inline':'none');
+        }
+    });
 }
 SCENES.L13=scene('전자레인지와 와이파이',o=>{
     const {p,at,fade,motion}=o;
