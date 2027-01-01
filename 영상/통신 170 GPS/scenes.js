@@ -58,13 +58,21 @@ function cue(ctx,phrase,fallback) {
   }
   return ctx.dur*fallback;
 }
-function scene(title,draw,concept) {
+function scene(title,draw,concept,portrait) {
   return {
     init(ctx){
-      const p=el('svg',{class:'abs',width:1512,height:750,viewBox:'0 0 1512 750',style:{left:'204px',top:'80px'}},ctx.stage);
-      rect(p,28,24,1456,76,pale,'none',18);
-      text(p,756,62,title,43);
-      if(concept)card(p,48,36,150,52,'개념 '+concept,accent[concept-1],'#fff',31);
+      const vertical=!ctx.long&&portrait;
+      const width=vertical?820:1512,height=vertical?650:750;
+      const p=el('svg',{class:'abs',width,height,viewBox:'0 0 '+width+' '+height,
+        style:{left:vertical?'20px':'204px',top:vertical?'15px':'80px'}},ctx.stage);
+      if(vertical){
+        rect(p,10,12,800,67,pale,'none',18);
+        text(p,410,46,title,40);
+      }else{
+        rect(p,28,24,1456,76,pale,'none',18);
+        text(p,756,62,title,43);
+        if(concept)card(p,48,36,150,52,'개념 '+concept,accent[concept-1],'#fff',31);
+      }
       this.actions=[];
       const motion=(phrase,at,apply,duration=.44)=>{
         const start=cue(ctx,phrase,at);
@@ -74,7 +82,7 @@ function scene(title,draw,concept) {
         node.setAttribute('opacity',0);
         motion(phrase,at,u=>node.setAttribute('opacity',u));
       };
-      draw(p,show,motion);
+      (vertical?portrait:draw)(p,show,motion);
     },
     frame(ctx,t){for(const action of this.actions)action(t);},
   };
@@ -251,7 +259,7 @@ SCENES.L08=scene('건물 안에서는 왜 안 잡힐까요?',(p,show,motion)=>{
   motion('엉뚱한 곳으로',.66,u=>location.setAttribute('cx',15*u));
   show(text(right,1231,518,'엉뚱한 곳',31,red),'엉뚱한 곳으로',.66);
   show(card(p,296,650,920,65,'하늘이 트인 곳에서 잘 돼요',teal,pale,38),'하늘이 트인',.83);
-});
+},null,shortBuildings);
 SCENES.L09=scene('거리 셋으로 위치를 좁혀요',(p,show,motion)=>{
   const captions=[['위성 하나','원 위 어딘가'],['위성 둘','두 점'],['위성 셋','한 점']];
   captions.forEach(([title,desc],i)=>{
@@ -298,7 +306,8 @@ SCENES.L10=scene('위성은 왜 넷이어야 할까요?',(p,show,motion)=>{
   circle(globe,611,689,29,blue,'#dbe9f5');
   for(let i=0;i<10;i++){const angle=i*.2*Math.PI;dot(globe,611+53*Math.cos(angle),689+33*Math.sin(angle),4,teal);}
   text(globe,853,689,'지구 둘레에 적어도 24개',35,teal);show(globe,'24개',.89);
-},3);
+},3,shortClock);
+SCENES.L10A=SCENES.L10;
 SCENES.L11=scene('GPS의 장단점',(p,show)=>{
   const rows=[
     ['장점',['수신기가 몇 대든','인터넷 없이도','거의 어디서나'],green,'장점은'],
@@ -427,7 +436,7 @@ SCENES.L15=scene('아인슈타인과 하루 10km',(p,show,motion)=>{
   const adjusted=group(p);rect(adjusted,1193,169,180,84,'none',green,14);
   text(adjusted,756,689,'그래서 위성 시계를 미리 맞춰 보정해요',34,muted);
   show(adjusted,'미리 맞춰',.9);
-},4);
+},4,shortRelativity);
 SCENES.L16=scene('GPS를 네 가지로 정리',(p,show)=>{
   const list=['거리 = 시간 × 빛의 빠르기','거리 원이 겹치는 곳','모르는 값 넷 → 위성 넷','하루 약 38µs 보정'];
   list.forEach((value,i)=>{
@@ -445,4 +454,116 @@ SCENES.L16=scene('GPS를 네 가지로 정리',(p,show)=>{
   card(extra,545,641,381,63,'셀프 퀴즈',purple,pale,36);
   text(extra,1180,673,'설명란 블로그 글',35,muted);show(extra,'아두이노 코드 전체',.82);
 });
+
+function shortRelativity(p,show,motion){
+  text(p,410,116,'위성 시계와 땅 위 시계를 하루 견주면',34);
+  show(sat(p,718,179,.88),'원자시계가',.06);
+  line(p,261,172,261,326,muted,4);
+  text(p,261,347,'0',33,muted);
+  const slow=rect(p,261,205,0,42,'#7f8893','none',5);
+  const fast=rect(p,261,276,0,42,'#30a277','none',5);
+  motion('빨리 달려서',.22,u=>{slow.setAttribute('x',261-73*u);slow.setAttribute('width',73*u);},.75);
+  motion('중력이 약해서',.36,u=>fast.setAttribute('width',466*u),.75);
+  show(text(p,163,227,'−7µs',37,muted,'end'),'빨리 달려서',.22);
+  show(text(p,120,275,'빨리 달려서',33,muted),'빨리 달려서',.22);
+  show(text(p,597,298,'+45µs',37,'#fff'),'중력이 약해서',.36);
+  show(text(p,551,352,'높은 곳이라 중력이 약해서',33,green),'중력이 약해서',.36);
+  show(card(p,27,386,766,62,'하루 약 38µs (= 38,000ns) 빨라요',green,pale,36),'삼십팔 마이크로초',.50);
+  show(text(p,410,475,'38,000ns × 약 30cm ≈ 11km',38),'십일 킬로미터예요',.67);
+  show(text(p,410,530,'고치지 않으면 하루 약 10km씩 틀려요',35,red),'십 킬로미터씩',.76);
+  const adjusted=group(p);
+  rect(adjusted,651,150,134,58,'none',green,13);
+  card(adjusted,96,567,628,61,'그래서 위성 시계를 미리 맞춰요',green,pale,35);
+  show(adjusted,'미리 맞춰',.9);
+}
+
+function shortClock(p,show,motion){
+  card(p,55,95,710,57,'수신기 시계가 조금 빠르면',orange,pale,36);
+  const shape=ranges(p,414,279,.49);
+  motion('조금 빠르면',.19,u=>{
+    shape.rings.forEach(({node,r})=>{node.setAttribute('r',r+10*u);node.setAttribute('stroke-dasharray',u>.4?'10 9':'');});
+    shape.point.setAttribute('opacity',1-u);
+  },1.35);
+  const warn=group(p);
+  lines(warn,410,372,['모든 거리가 같이 틀려','원이 한 점에서 안 만나요'],34,red,42);
+  show(warn,'같은 만큼 틀려서',.36);
+  text(p,410,460,'모르는 값 넷',38,purple);
+  [['동서 위치','동서'],['남북 위치','남북'],['높이','높이'],['수신기 시계 오차','시계 오차 하나를']].forEach(([label,when],i)=>{
+    show(card(p,[46,211,376,492][i],494,[151,151,102,282][i],57,label,i===3?orange:purple,i===3?'#fff4df':'#f4edf9',32),when,.39+i*.09);
+  });
+  show(text(p,410,580,'식이 넷 필요 → 위성 넷',37,purple),'위성이 넷',.74);
+  const globe=group(p);
+  circle(globe,242,627,18,blue,'#dbe9f5');
+  for(let i=0;i<10;i++){
+    const angle=i*.2*Math.PI;
+    dot(globe,242+35*Math.cos(angle),627+22*Math.sin(angle),3.5,teal);
+  }
+  text(globe,455,627,'지구 둘레에 적어도 24개',34,teal);
+  show(globe,'스물네 개',.89);
+}
+
+function shortBuildings(p,show,motion){
+  const left=frameCard(p,26,96,768,211,red),right=frameCard(p,26,331,768,236,teal);
+  text(left,150,139,'막혀요',38,red);
+  sat(left,417,133,.70);
+  building(left,322,208,190,72);
+  phone(left,416,249,.58);
+  const blocked=group(left);
+  dotted(blocked,417,157,417,207);
+  crossAt(blocked,417,201);
+  show(blocked,'벽과 지붕에',.18);
+  text(right,150,373,'튕겨요',38,teal);
+  sat(right,258,399,.69);
+  building(right,124,463,111,82);
+  building(right,642,401,108,144);
+  dotted(right,247,424,208,462,muted);
+  const bounced=group(right);
+  poly(bounced,[[295,399],[642,451],[447,517]],teal,5,'10 10');
+  show(bounced,'튕긴 신호가',.46);
+  show(text(right,492,372,'더 먼 길 → 더 오래',35,teal),'더 오래 걸려요',.54);
+  const point=phone(right,447,522,.72);
+  motion('엉뚱한 곳으로',.66,u=>point.setAttribute('cx',15*u));
+  show(text(right,553,538,'엉뚱한 곳',34,red),'엉뚱한 곳으로',.66);
+  show(card(p,78,586,664,60,'하늘이 트인 곳에서 잘 돼요',teal,pale,37),'하늘이 트인',.83);
+}
+
+const portraitOnly=(title,draw)=>scene(title,draw,null,draw);
+SCENES.S1A=portraitOnly('지도와 아인슈타인',(p,show)=>{
+  phone(p,308,323,2.75);
+  show(card(p,464,240,305,92,'하루 10km?',orange,'#fff4df',45),'십 킬로미터씩',.45);
+  show(text(p,553,415,'?',107,teal),'왜 그럴까요',.81);
+});
+SCENES.S2A=portraitOnly('넷째 위성은 뭘 할까요?',(p,show)=>{
+  sourceRow(p,410,251,1.05,4,183);
+  phone(p,410,455,2.18);
+  show(text(p,685,380,'?',103,orange),'넷째 위성은',.81);
+});
+SCENES.S3A=portraitOnly('실내에서는 왜 위치가 튈까요?',(p,show,motion)=>{
+  sat(p,251,219,1.08);
+  building(p,340,283,221,240);
+  const point=phone(p,451,440,1.65);
+  dotted(p,298,233,391,283);
+  show(crossAt(p,383,280),'건물 안에',.32);
+  motion('엉뚱한 곳으로',.51,u=>point.setAttribute('cx',14*u));
+  show(text(p,634,416,'?',103,orange),'왜 그럴까요',.79);
+});
+
+SCENES.S1E=portraitOnly('시계로 어떻게 거리를 잴까요?',(p)=>{
+  sat(p,238,316,1.45);
+  dotted(p,338,316,554,316);
+  phone(p,610,323,1.87);
+  text(p,446,246,'?',86,teal);
+});
+SCENES.S2E=portraitOnly('건물 안에서는 왜 위치가 튈까요?',(p)=>{
+  building(p,235,205,245,318);
+  phone(p,583,424,2.0);
+  text(p,605,261,'?',96,orange);
+});
+SCENES.S3E=portraitOnly('위성 시계는 왜 빨라질까요?',(p)=>{
+  sat(p,386,219,1.67);
+  rect(p,275,365,290,49,'#30a277','none',11);
+  text(p,624,385,'?',96,green);
+});
+const empty={init(){},frame(){}};
+for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D'])SCENES[id]=empty;
 })();
