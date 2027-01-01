@@ -385,24 +385,32 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     reveal(label(p,782,612,558,'전압 2배 → 양 2배, 에너지 4배',orange,amber,34),'네 배가',.92);
   },2);
 
-  SCENES.L11=scene('정전기는 왜 수천 볼트인데 따끔하기만 할까요?',({p,reveal,move})=>{
-    panel(p,132,120,595,337,violet);panel(p,750,120,638,337,mint);
+  SCENES.L11=scene('정전기는 왜 수천 볼트인데 따끔하기만 할까요?',({p,at,reveal,move})=>{
     const short=isShort(p);
+    const panelHeight=short?320:337;
+    panel(p,132,120,595,panelHeight,violet);
+    panel(p,750,120,638,panelHeight,mint);
     const bodyX=short?272:330;
-    icon(p,'person',bodyX,410,1.22);
+    const person=icon(p,'person',bodyX,410,1.22);
     const body=group(p);
     el('ellipse',{cx:bodyX,cy:302,rx:107,ry:113,fill:'none',stroke:purple,'stroke-width':5,'stroke-dasharray':'12 12'},body);
     text(body,short?554:570,326,'몸 = 100pF',38,purple);
-    reveal(body,'100pF',.18);
+    if(short){
+      const bodyCue=Math.max(0,at('백 피코패럿',.06)-.18);
+      reveal(person,bodyCue);
+      reveal(body,bodyCue);
+    } else {
+      reveal(body,'100pF',.18);
+    }
     const bar=rect(p,840,392,76,0,purple);
     move('수천 볼트까지',.32,1.05,u=>{bar.setAttribute('y',392-207*u);bar.setAttribute('height',207*u);});
     reveal(text(p,1106,228,'약 4000V',52,purple),'남자는',.41);
     reveal(text(p,1106,307,'약 2500V',46,purple),'여자는',.49);
     const energy=group(p);
-    rect(energy,short?98:132,472,short?755:655,short?132:116,violet,purple,17);
+    rect(energy,short?98:132,short?455:472,short?755:655,short?174:116,violet,purple,17);
     if(short){
-      text(energy,476,522,'에너지 = ½ × 0.0000000001',52,purple);
-      text(energy,476,581,'× 4000 × 4000 = 0.0008J',52,purple);
+      text(energy,476,537,'에너지 = ½ × 0.0000000001',52,purple);
+      text(energy,476,594,'× 4000 × 4000 = 0.0008J',52,purple);
     } else {
       text(energy,460,515,'에너지 = ½ × 0.0000000001 × 4000 × 4000',28,purple);
       text(energy,460,563,'= 0.0008J',38,purple);
@@ -415,7 +423,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     rect(compare,974+offset,476,98,76,purple,'none',8);
     text(compare,1242+offset,525,'약 26만 J',41,purple);
     reveal(compare,'26만 J이니',.68);
-    reveal(label(p,132,short?625:609,1074,'1500옴 × 100pF = 1천만분의 1.5초',orange,amber,39),'1천만분의 1.5초예요',.83);
+    reveal(label(p,132,short?650:609,1074,'1500옴 × 100pF = 1천만분의 1.5초',orange,amber,39),'1천만분의 1.5초예요',.83);
     reveal(icon(p,'spark',1304,641,1.14),'따끔하기만',.91);
   });
 
