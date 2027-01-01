@@ -223,7 +223,7 @@ SCENES.L07=scene('높은 소리일수록 파장이 짧아요',(p,show)=>{
     wave(g,346,y+91,820,24,cycles,red);
     line(g,346,y+143,346+len,y+143,teal,5);
     for(const x of [346,346+len])line(g,x,y+134,x,y+152,teal,5);
-    text(g,i===0?756:603,y+183,'한 번 출렁이는 길이',30,teal);
+    text(g,i===0?756:603,y+177,'한 번 출렁이는 길이',30,teal);
     show(g,when,.42+i*.27);
   });
   text(p,756,724,'길이 비율은 줄여 그렸어요',31,muted);
