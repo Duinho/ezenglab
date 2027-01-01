@@ -74,7 +74,8 @@ function scene(title, draw, principle=0, portrait=null){
         if(native){
             rect(p,8,8,804,634,'#fff','#c6d9d7',28);
             rect(p,18,18,784,64,'#e9f5ef','none',19);
-            text(p,410,61,title,38);
+            if(principle)badge(p,107,50,principle);
+            text(p,principle?485:410,61,title,38);
         }else{
             rect(p,9,9,1502,722,'#fff','#c6d9d7',28);
             rect(p,18,18,1484,76,'#e9f5ef','none',19);
@@ -374,31 +375,38 @@ function shortRice({p,fade,motion}){
     rect(p,203,200,420,93,'#f3d9a4','#bf8b53',20);
     rect(p,203,200,78,93,'#f3a463','none',17);
     const outer=group(p);
-    for(const y of [219,246,273])wave(outer,85,y,261,y,{cycles:3});
-    text(outer,176,327,'약 1cm',35,orange);
-    fade(outer,'일 센티미터 남짓만');
+    for(const y of [219,246,273])wave(outer,85,y,279,y,{cycles:3});
+    const depth=group(outer);
+    line(depth,203,322,281,322,orange,3);
+    for(let tick=0;tick<=10;tick++){
+        const x=203+7.8*tick;
+        const height=tick%5===0?15:7;
+        line(depth,x,322-height,x,322,orange,2);
+    }
+    text(depth,365,332,'약 1cm',35,orange);
+    fade(outer,'일 센티미터');
     const heat=group(p);
     arrowTo(heat,312,246,584,246,red);
-    text(heat,522,327,'열이 전해져요',35,red);
+    text(heat,555,327,'열이 전해져요',35,red);
     fade(heat,'천천히 전해져서');
     panel(p,26,380,768,174,'');
     text(p,410,422,'얼린 밥이 데워질 때',37);
     const dish=rice(p,222,474);
     dish.setAttribute('transform','translate(222 474) scale(.56)');
     dish.querySelector('text').remove();
-    text(p,222,541,'가운데 얼음',35,blue);
+    text(p,407,486,'가운데 얼음',35,blue);
     const rim=dish.querySelector('rect');
     rim.setAttribute('fill',ice);
     const frozen=group(p);
-    const molecule=art(frozen,'molecule',392,482,.82);
+    const molecule=art(frozen,'molecule',557,472,.82);
     molecule.querySelectorAll('text').forEach(node=>node.setAttribute('font-size',43));
-    text(frozen,593,509,'얼음: 잘 못 돌아요',35,blue);
+    text(frozen,615,529,'얼음: 잘 못 돌아요',35,blue);
     fade(frozen,'붙들려 있어서');
     motion('먼저 조금 녹으면',1.2,u=>{
         rim.setAttribute('fill',u>.15?'#f6b39e':ice);
         rim.setAttribute('stroke',u>.15?red:'#8ab7d5');
     });
-    fade(art(p,'heat',222,465,.65),'먼저 조금 녹으면');
+    fade(art(p,'heat',222,483,.65),'먼저 조금 녹으면');
     fade(tag(p,410,595,694,'해동은 낮은 출력으로 쉬엄쉬엄',teal,36),'해동은');
 }
 SCENES.L10=scene('얼린 밥은 왜 가장자리만 뜨거울까요?',o=>{
@@ -472,13 +480,14 @@ function shortDishes({p,fade,flash}){
         text(content,50,y+84,i===3?'따라 하지 마세요':result,34,color,'start');
         art(content,i<2?'check':'cross',749,y+32,.63);
         if(i===3){
-            art(content,'bowl',594,y+57,.55);
-            el('ellipse',{cx:594,cy:y+52,rx:44,ry:9,fill:'none',stroke:'#d5a022','stroke-width':4},content);
-            for (const offset of [-7,0,7])line(content,636,y+54+offset,657,y+54+offset,gray,4);
-            line(content,658,y+47,658,y+61,gray,4);
-            line(content,658,y+54,693,y+54,gray,6);
-            flash(art(content,'spark',639,y+49,.56),'불꽃이 튀어요');
-            text(content,525,y+87,result,33,red,'end');
+            art(content,'bowl',568,y+57,.55);
+            el('ellipse',{cx:568,cy:y+52,rx:44,ry:9,fill:'none',stroke:'#d5a022','stroke-width':4},content);
+            const tipX=654, forkY=y+59;
+            for(const offset of [-7,0,7])line(content,tipX,forkY+offset,676,forkY+offset,gray,4);
+            line(content,676,forkY-7,676,forkY+7,gray,4);
+            line(content,676,forkY,719,forkY,gray,6);
+            flash(art(content,'spark',tipX,forkY,.5),'불꽃이 튀어요');
+            text(content,505,y+87,result,33,red,'end');
         }else if(i===2){
             rect(content,630,y+24,19,58,'#9aa3ab');
             wave(content,530,y+43,623,y+43,{amp:6,cycles:2});
@@ -550,20 +559,20 @@ function shortWifi({p,at,fade,exit,motion}){
     fade(light,'빛은');
     const devices=group(p);
     text(devices,410,163,'와이파이 신호에 끼어들 수 있어요',40);
-    art(devices,'oven',211,334,.74).querySelector('text').remove();
-    rect(devices,366,353,133,66,'#e2ebf4',blue,14);
-    for(const x of [385,481])line(devices,x,353,x,300,blue,6);
+    art(devices,'oven',211,334,.68).querySelector('text').remove();
+    rect(devices,390,353,133,66,'#e2ebf4',blue,14);
+    for(const x of [407,493])line(devices,x,353,x,300,blue,6);
     rect(devices,632,262,93,149,'#f5f8fa',gray,13);
     rect(devices,645,275,68,104,'#d9eaf5',blue,8);
     line(devices,671,396,685,396,gray,5);
-    const signal=line(devices,495,324,622,324,blue,6,'11 9');
+    const signal=line(devices,512,324,615,324,blue,6,'11 9');
     fade(tag(devices,211,510,211,'2.45GHz',teal,36),'이 점 사 기가헤르츠');
     fade(tag(devices,677,510,211,'2.4GHz',blue,36),'이 점 사 기가헤르츠');
     const interference=group(devices);
     wave(interference,270,281,556,269,{amp:7,cycles:9});
-    line(interference,495,324,539,324,red,6,'11 9');
-    line(interference,577,324,622,324,red,6,'11 9');
-    art(interference,'cross',558,324,.59);
+    line(interference,512,324,546,324,red,6,'11 9');
+    line(interference,580,324,615,324,red,6,'11 9');
+    art(interference,'cross',563,324,.59);
     fade(interference,'끼어들 수');
     exit(signal,'끼어들 수');
     const meshAt=at('창 안쪽에는'),devicesAt=at('와이파이도');
