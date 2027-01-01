@@ -244,17 +244,17 @@ scene('L07','같은 소리, 두 가지 그림',({p,show,move,hide})=>{
   text(split,115,399,'높은 소리',30,muted);wave(split,224,399,420,62,'high',accent[1]);
   line(split,434,102,434,446,'#9474bd',3,'8 9');
   show(split,'높이별로',.37);
-  const {g,strips}=spec(right,136,108,516,320);
+  const {g,strips}=spec(right,136,108,516,300);
   move('이어 붙인',.51,u=>strips.forEach((s,i)=>s.setAttribute('opacity',Math.max(0,Math.min(1,24*u-i)))),1);
   const axes=group(right);
-  line(axes,128,107,128,437,muted,3);line(axes,128,437,652,437,muted,3);
-  text(axes,395,475,'시간',33,accent[1]);
-  const y=text(axes,60,272,'소리 높이',32,accent[1]);
-  y.setAttribute('transform','rotate(-90 60 272)');
+  line(axes,128,107,128,417,muted,3);line(axes,128,417,652,417,muted,3);
+  text(axes,395,451,'시간',33,accent[1]);
+  const y=text(axes,60,262,'소리 높이',32,accent[1]);
+  y.setAttribute('transform','rotate(-90 60 262)');
   show(axes,'가로는',.66);
-  const bright=label(right,207,497,406,44,'밝을수록 센 소리',tint[1],accent[1],28);
+  const bright=label(right,207,486,406,44,'밝을수록 센 소리',tint[1],accent[1],28);
   show(bright,'밝을수록',.74);
-  const knock=spec(right,136,108,516,320,'knock').g;
+  const knock=spec(right,136,108,516,300,'knock').g;
   show(knock,'세로 줄로',.92);hide(g,'세로 줄로',.92);
   hide(mixed,'세로 줄로',.92);hide(split,'세로 줄로',.92);
   const impulse=group(left);
@@ -354,13 +354,13 @@ scene('L12','노래·새소리·기침도 소리 그림으로',({p,show,move})=>
       show(stars,'별자리처럼',.32);
     }
     if(i===1){
-      el('path',{d:'M135 157Q178 111 230 135Q255 82 294 111L322 130L348 136L318 145Q290 203 236 202Q175 211 135 157Z',fill:blue,stroke:ink,'stroke-width':4},g);
+      el('path',{d:'M135 157Q178 111 230 135Q255 82 294 111L322 130L348 136L318 145Q290 203 236 202Q175 211 135 157Z',transform:'translate(53 25) scale(.78)',fill:blue,stroke:ink,'stroke-width':4},g);
       spec(g,76,211,328,144);
       label(g,113,386,254,67,'6,000종 넘게',tint[0],accent[0],38);
     }
     if(i===2){
-      dot(g,214,149,64,'#f0cdac',ink);
-      dot(g,234,139,5,ink);line(g,249,167,264,168,ink,5);
+      dot(g,214,143,58,'#f0cdac',ink);
+      dot(g,232,134,5,ink);line(g,246,159,260,160,ink,5);
       wave(g,76,282,328,55,'knock');
       const caution=label(g,76,386,328,67,'진단은 병원에서',tint[2],accent[2],36);
       show(caution,'진단은',.89);
@@ -412,13 +412,24 @@ scene('L14','소리 말고 책상의 떨림으로도',({p,show,move})=>{
   label(q,203,376,308,73,'최대 72%',tint[1],accent[1],48);
   show(q,'프린터 소리로',.22);
   const g=group(b);
-  keyboard(g,82,130);
-  const handset=phone(g,418,152);
-  const ripple=wave(g,374,326,210,23,'mixed',accent[0]);
-  label(g,203,376,308,73,'최대 80%',tint[1],accent[1],48);
+  keyboard(g,60,130);
+  const handset=phone(g,442,152);
+  line(g,60,371,648,371,lineColor,4);
+  const ripple=wave(g,358,346,210,14,'mixed',accent[0]);
+  label(g,203,394,308,73,'최대 80%',tint[1],accent[1],48);
   show(g,'책상 떨림으로',.6);
-  show(label(b,366,81,221,48,'약 7.6cm',tint[0],accent[0],29),'칠 점 육',.82);
-  move('칠 점 육',.82,u=>{handset.setAttribute('transform','translate('+(418+100*u)+' 152)');ripple.setAttribute('opacity',1-.8*u);},1.4);
+  const distance=group(g);
+  const guide=group(distance);
+  line(guide,368,212,422,212,accent[0],4);
+  for (const x of [368,422]) line(guide,x,202,x,222,accent[0],4);
+  label(distance,319,82,152,40,'약 7.6cm',tint[0],accent[0],29);
+  show(distance,'칠 점 육',.82);
+  move('칠 점 육',.82,(_u,elapsed)=>{
+    const departure=E.ease(Math.max(0,Math.min(1,(elapsed-.70)/.85)));
+    handset.setAttribute('transform','translate('+(442+100*departure)+' 152)');
+    ripple.setAttribute('opacity',1-.8*departure);
+    distance.setAttribute('visibility',departure>0?'hidden':'visible');
+  });
 });
 scene('L15','소리 단서를 줄이는 네 가지 방법',({p,show,move})=>{
   const methods=['뜻 없는 긴 비밀번호','두 단계 인증','통화 중 마이크 끄기','휴대폰은 자판에서 멀리'];
