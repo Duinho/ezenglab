@@ -398,9 +398,9 @@ function shortRice({p,fade,motion}){
     const rim=dish.querySelector('rect');
     rim.setAttribute('fill',ice);
     const frozen=group(p);
-    const molecule=art(frozen,'molecule',557,472,.82);
+    const molecule=art(frozen,'molecule',615,460,.82);
     molecule.querySelectorAll('text').forEach(node=>node.setAttribute('font-size',43));
-    text(frozen,615,529,'얼음: 잘 못 돌아요',35,blue);
+    text(frozen,615,534,'얼음: 잘 못 돌아요',35,blue);
     fade(frozen,'붙들려 있어서');
     motion('먼저 조금 녹으면',1.2,u=>{
         rim.setAttribute('fill',u>.15?'#f6b39e':ice);
