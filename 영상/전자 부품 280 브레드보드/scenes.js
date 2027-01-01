@@ -551,7 +551,10 @@ SCENES.L13=scene('브레드보드에 안 맞는 것',(p,show)=>{
   show(card(p,844,648,543,63,'10MHz 넘으면 잘 안 맞아요',purple,'#f3edfa',30),'십 메가헤르츠가',.79);
 });
 SCENES.L14=scene('끝으로 이야기 하나',(p,show)=>{
-  show(text(p,756,384,'브레드 + 보드 = 빵 도마?',80,orange),'이름',.30);
+  const question=text(p,756,277,'',138,orange);
+  el('tspan',{x:756,y:277},question).textContent='브레드 + 보드 ';
+  el('tspan',{x:756,y:488,'font-size':148},question).textContent='= 빵 도마?';
+  show(question,'이름',.30);
 });
 SCENES.L15=scene('진짜 빵 도마였어요',(p,show,motion)=>{
   const wood=group(p);
