@@ -420,13 +420,14 @@ scene('L14','소리 말고 책상의 떨림으로도',({p,show,move})=>{
   show(g,'책상 떨림으로',.6);
   const distance=group(g);
   const guide=group(distance);
-  line(guide,368,212,422,212,accent[0],4);
-  for (const x of [368,422]) line(guide,x,202,x,222,accent[0],4);
-  label(distance,319,82,152,40,'약 7.6cm',tint[0],accent[0],29);
-  show(distance,'칠 점 육',.82);
-  move('칠 점 육',.82,(_u,elapsed)=>{
-    const departure=E.ease(Math.max(0,Math.min(1,(elapsed-.70)/.85)));
-    handset.setAttribute('transform','translate('+(442+100*departure)+' 152)');
+  const laptopEdge=334, phoneEdge=442;
+  line(guide,laptopEdge,212,phoneEdge,212,accent[0],4);
+  for (const x of [laptopEdge,phoneEdge]) line(guide,x,202,x,222,accent[0],4);
+  label(distance,312,81,152,32,'약 7.6cm',tint[0],accent[0],29);
+  move('다만 약',.822,u=>distance.setAttribute('opacity',u),.12);
+  move('안에서만',.91,(_u,elapsed)=>{
+    const departure=E.ease(Math.max(0,Math.min(1,(elapsed-1.27)/.34)));
+    handset.setAttribute('transform','translate('+(phoneEdge+44*departure)+' 152)');
     ripple.setAttribute('opacity',1-.8*departure);
     distance.setAttribute('visibility',departure>0?'hidden':'visible');
   });
