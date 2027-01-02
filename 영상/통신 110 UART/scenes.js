@@ -73,15 +73,17 @@ const SCENES = (() => {
       init(c){
         c.id=this.id;
         const nativeShort=!c.long && shortDraw;
-        const width=nativeShort?850:1600, height=nativeShort?695:c.long?802:822;
-        if(nativeShort) c.stage.style.height="705px";
+        const routerShort=nativeShort && (c.id==='L17' || c.id==='L18');
+        const shortHeight=routerShort?677:695;
+        const width=nativeShort?850:1600, height=nativeShort?shortHeight:c.long?802:822;
+        if(nativeShort) c.stage.style.height=(shortHeight+10)+'px';
         else if(!c.long) c.stage.style.removeProperty("height");
-        const s=el('svg',{class:'abs',width:c.long?1600:850,height:c.long?802:nativeShort?695:660,
+        const s=el('svg',{class:'abs',width:c.long?1600:850,height:c.long?802:nativeShort?shortHeight:660,
           viewBox:`0 0 ${width} ${height}`,style:{left:c.long?'160px':'5px',top:c.long?'61px':'10px'}},c.stage);
         const defs=el('defs',{},s); defs.innerHTML=UART_ART.defs;
         const color=colors[concept-1]||teal;
         if(nativeShort){
-          rect(s,8,8,834,679,white,border,22);
+          rect(s,8,8,834,shortHeight-16,white,border,22);
           rect(s,22,22,806,62,tints[color],'none',16);
           text(s,425,65,title,39);
         } else {
@@ -641,7 +643,7 @@ const SCENES = (() => {
   }
   function shortRouterNotice(p,bandY=528){
     const band=tag(p,174,bandY,502,57,'115200bps · 8N1 · 3.3V',orange,36,true);
-    text(p,425,663,'뜯으면 감전·보증 위험, 따라 하지 마세요',35,gray);
+    text(p,425,645,'뜯으면 감전·보증 위험, 따라 하지 마세요',35,gray);
     return band;
   }
   function shortRouterStory({p,show,action,growing}){
@@ -676,7 +678,7 @@ const SCENES = (() => {
       const x=pins[i], color=i===2?blue:teal;
       const cell=group(volt);
       line(cell,x,355,x,391,color,4);
-      rect(cell,x-50,391,100,142,tints[color],color,11);
+      rect(cell,x-50,391,100,124,tints[color],color,11);
       text(cell,x,330,String(i+1),35,'#fff');
       const reading=text(cell,x,444,voltage,35,green);
       if(i>0){
@@ -684,12 +686,12 @@ const SCENES = (() => {
         reading.setAttribute('lengthAdjust','spacingAndGlyphs');
       }
       if(i===0){
-        const gnd=text(cell,x,503,'GND',35,teal);
+        const gnd=text(cell,x,491,'GND',35,teal);
         gnd.setAttribute('textLength',60);
         gnd.setAttribute('lengthAdjust','spacingAndGlyphs');
         show(gnd,'지엔디끼리');
       }
-      if(i===2) show(text(cell,x,503,'TX',35,blue),'티엑스예요');
+      if(i===2) show(text(cell,x,491,'TX',35,blue),'티엑스예요');
       return reading;
     });
     show(volt,'삼 점 삼 볼트로',.24);
@@ -697,14 +699,14 @@ const SCENES = (() => {
       readings[2].textContent=dt>=0&&dt<1.5&&Math.sin(dt*20)>.3?'2.6V':'3.3V';
     },1.5);
     const extra=group(p);
-    const spec=shortRouterNotice(p,551);
+    const spec=shortRouterNotice(p,533);
     extra.appendChild(spec);
     show(spec,'십일만 오천이백');
     action('떠들고 있었던',u=>{
       waves.setAttribute('opacity',1-u);
       extra.setAttribute('opacity',1-u);
     },.2);
-    show(tag(p,97,551,656,57,'집 안 전자제품도 UART로 말해요',teal,36),'떠들고 있었던',.2);
+    show(tag(p,97,533,656,57,'집 안 전자제품도 UART로 말해요',teal,36),'떠들고 있었던',.2);
   }
 
   scenes.L17=scene('공유기 속 이름 없는 구멍 네 개',0,o=>{
