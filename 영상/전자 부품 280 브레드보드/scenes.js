@@ -290,7 +290,13 @@ SCENES.L03=scene('납땜 없이 꽂아서 회로를 만들어요',(p,show,motion
   const parts=group(built.g);
   resistor(parts,built.pos(4,'+t'),built.pos(8,'a'),.65);
   lamp(parts,built.pos(8,'c'),built.pos(10,'c'),{size:.7,rise:34});
-  show(mapped,'회로도를 그대로',.73);
+  motion('회로도를 그대로',.73,(_u,t)=>{
+    if(t<0){mapped.setAttribute('opacity',0);return;}
+    const retract=E.ease(E.prog(t,0,.18));
+    strips.g.setAttribute('opacity',1-retract);
+    front.g.setAttribute('opacity',.22*(1-retract));
+    mapped.setAttribute('opacity',E.ease(E.prog(t,.18,.25)));
+  },.43);
 });
 SCENES.L04=scene('브레드보드의 수수께끼 둘',(p,show,motion)=>{
   for(let i=0;i<2;i++){
@@ -401,7 +407,7 @@ SCENES.L08=scene('뒷면을 뜯어 보면',(p,show,motion)=>{
   show(join,'같은 전선에',.76);
 });
 SCENES.L09=scene('LED가 안 켜진 이유',(p,show,motion)=>{
-  const b=board(p,423,237,13,47,{half:true,labels:true});
+  const b=board(p,423,237,13,47,{half:true,labels:true,columnsAbove:true});
   show(b.band(6),'같은 묶음에',.17);
   show(b.band(8),'다른 번호 묶음으로',.55);
   const parts=group(b.g), layers=group(parts);
@@ -412,7 +418,7 @@ SCENES.L09=scene('LED가 안 켜진 이유',(p,show,motion)=>{
   show(strip,'금속 띠로 바로',.33);
   const bypass=group(p);
   arrow(bypass,b.hx(6)+46,b.hy('a')+2,b.hx(6)+46,b.hy('d')+11,orange);
-  card(bypass,790,151,380,61,'LED를 건너뛰어요',orange,'#fff1e4',30);
+  card(bypass,790,115,380,61,'LED를 건너뛰어요',orange,'#fff1e4',30);
   show(bypass,'금속 띠로 바로',.33);
   motion('다른 번호 묶음으로',.55,u=>{
     layers.querySelector('[data-moving]')?.remove();
@@ -421,11 +427,11 @@ SCENES.L09=scene('LED가 안 켜진 이유',(p,show,motion)=>{
     if(u===0)return;
     strip.setAttribute('opacity',1-u);
     bypass.setAttribute('opacity',1-u);
-    const moving=lamp(layers,a,[k0[0]+(k[0]-k0[0])*u,k0[1]],{size:1.20,rise:81});
+    const moving=lamp(layers,a,[k0[0]+(k[0]-k0[0])*u,k0[1]],{size:.90,rise:71});
     moving.dataset.moving='true';
   },.68);
   show(returnLead(b,parts,8),'마이너스 줄과 이으면',.65);
-  show(lamp(parts,a,k,{size:1.20,rise:81,lit:true}),'켜져요',.77);
+  show(lamp(parts,a,k,{size:.90,rise:71,lit:true}),'켜져요',.77);
   show(check(p,1123,422,27),'켜져요',.77);
   show(card(p,329,668,854,62,'다리 둘은 서로 다른 묶음에',teal,pale,32),'서로 다른 묶음에',.88);
 });
@@ -580,12 +586,11 @@ SCENES.L15=scene('진짜 빵 도마였어요',(p,show,motion)=>{
   show(card(p,147,566,568,78,'오빌 톰프슨 · 1960년',purple,'#f3edfa',32),'천구백육십 년',.52);
   show(card(p,797,566,568,78,'로널드 포르투갈 · 1971년',teal,pale,32),'천구백칠십일 년',.66);
   const modern=group(p);
-  const b=board(modern,452,217,13,43,{half:true,labels:true});
-  const x=b.hx(7),x2=b.hx(8), y=b.y+b.h+53;
-  line(modern,x,y,x2,y,purple,4);
-  line(modern,x,y-13,x,y+13,purple,4);
-  line(modern,x2,y-13,x2,y+13,purple,4);
-  text(modern,(x+x2)/2,y+36,'2.54mm',34,purple);
+  const b=board(modern,511,199,13,35,{half:true,labels:true});
+  const [x,y]=b.pos(7,'e'), [x2]=b.pos(8,'e');
+  for(const edge of [x,x2])line(modern,edge,y+6,edge,y+22,purple,3);
+  line(modern,x,y+17,x2,y+17,purple,3);
+  text(modern,(x+x2)/2,y+54,'2.54mm',30,purple);
   motion('이 점 오사 밀리미터예요',.83,u=>{if(u)wood.setAttribute('opacity',1-u);});
   show(modern,'이 점 오사 밀리미터예요',.83);
 });
