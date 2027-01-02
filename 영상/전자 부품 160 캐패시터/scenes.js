@@ -67,11 +67,15 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     return g;
   };
   const clean = value => value.normalize('NFC').replace(/[^가-힣a-zA-Z0-9]/g,'');
-  function scene(heading,draw,concept=0,portrait=null) {
+  function shortCard(heading,draw) {
+    return scene(heading,draw,0,null,true);
+  }
+  function scene(heading,draw,concept=0,portrait=null,bookend=false) {
     return {
       init(context) {
         const short=context.long===false;
         const native=short&&portrait;
+        const tallHeading=short&&bookend;
         const p=el('svg',{class:'abs',width:native?820:short?840:1520,height:native?650:short?415:750,
           viewBox:native?'0 0 820 650':'0 0 1520 750',
           style:{left:native?'20px':short?'10px':'200px',top:native?'15px':short?'110px':'86px'}},context.stage);
@@ -87,8 +91,8 @@ const SCENES = { L02: INTRO, L17: OUTRO };
           }
         } else {
           panel(p,7,7,1506,736,'#fcfefd');
-          rect(p,17,17,1486,79,mint);
-          text(p,760,72,heading,46);
+          rect(p,17,17,1486,tallHeading?146:79,mint);
+          text(p,760,tallHeading?117:72,heading,tallHeading?66:46);
           if (concept) {
             rect(p,32,29,145,52,concepts[concept-1]);
             text(p,104,66,`개념 ${concept}`,34,'#fff');
@@ -441,13 +445,13 @@ const SCENES = { L02: INTRO, L17: OUTRO };
   },2);
 
   function portraitStatic({p,at,reveal,move}) {
-    panel(p,26,121,358,181,violet);
+    panel(p,26,121,366,181,violet);
     panel(p,410,121,384,181,mint);
     const person=icon(p,'person',115,274,1.14);
     const body=group(p);
-    el('ellipse',{cx:115,cy:218,rx:49,ry:65,fill:'none',stroke:purple,
+    el('ellipse',{cx:115,cy:212,rx:43,ry:76,fill:'none',stroke:purple,
       'stroke-width':4,'stroke-dasharray':'9 9'},body);
-    text(body,270,234,'몸 = 100pF',36,purple);
+    text(body,276,234,'몸 = 100pF',36,purple);
     const bodyCue=Math.max(0,at('백 피코패럿',.06)-.18);
     reveal(person,bodyCue);
     reveal(body,bodyCue);
@@ -709,7 +713,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     label(blog,961,581,386,'셀프 퀴즈');
     reveal(blog,'라이덴 병 이야기',.83);
   });
-  SCENES.S1A=scene('장갑을 끼면 왜 터치가 안 될까요?',({p,reveal,at,animate})=>{
+  SCENES.S1A=shortCard('장갑을 끼면 왜 터치가 안 될까요?',({p,reveal,at,animate})=>{
     icon(p,'phoneOff',677,381,1.4);
     const lit=icon(p,'phoneOn',677,381,1.4);
     const glove=icon(p,'glove',677,412,1.32);
@@ -725,7 +729,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     });
     reveal(text(p,1035,550,'?',99,teal),'뭘 알아채는',.78);
   });
-  SCENES.S2A=scene('뽑았는데도 불빛이 남아요',({p,reveal,move})=>{
+  SCENES.S2A=shortCard('뽑았는데도 불빛이 남아요',({p,reveal,move})=>{
     rect(p,424,291,138,211,'#cfd5da',ink,20);
     line(p,473,361,473,404);line(p,521,361,521,404);
     const plug=group(p);
@@ -734,7 +738,7 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     move('벽에서 뽑았는데',.12,.6,u=>plug.setAttribute('transform',`translate(${88*u} 0)`));
     reveal(text(p,1076,504,'?',103,teal),'어디서 전기를',.79);
   });
-  SCENES.S3A=scene('문고리 정전기는 수천 볼트?',({p,reveal,move})=>{
+  SCENES.S3A=shortCard('문고리 정전기는 수천 볼트?',({p,reveal,move})=>{
     icon(p,'knob',913,381,.9);
     const hand=group(p,'translate(798 391) rotate(-90)');
     icon(hand,'finger',0,0,1.13);
@@ -743,36 +747,47 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     reveal(text(p,455,455,'수천 V',91,purple),'수천 볼트',.41);
     reveal(text(p,760,677,'?',92,teal),'왜 따끔하기만',.71);
   });
-  SCENES.S1E=scene('전기는 얼마나 담길까요?',({p,reveal})=>{
+  SCENES.S1E=shortCard('전기는 얼마나 담길까요?',({p,reveal})=>{
     tank(p,399,227,365,318,.57);
     reveal(label(p,814,365,368,'Q = C × V',purple,violet,48),'얼마나 담길까요',.26);
     reveal(text(p,990,545,'?',86,teal),'얼마나 담길까요',.26);
   });
-  SCENES.S2E=scene('아두이노로 직접 만들어 볼까요?',({p,reveal})=>{
+  SCENES.S2E=shortCard('아두이노로 직접 만들어 볼까요?',({p,reveal})=>{
     const board=icon(p,'board',328,215,1.06);
     if(isShort(p)){
-      for(const name of board.querySelectorAll('text')) name.setAttribute('font-size','50');
+      const [power,ground,name]=board.querySelectorAll('text');
+      for(const pin of [power,ground]){
+        pin.setAttribute('font-size','46');
+        pin.setAttribute('y','133');
+      }
+      const plate=name.previousElementSibling;
+      Object.entries({x:18,y:152,width:344,height:120}).forEach(([key,value])=>plate.setAttribute(key,value));
+      name.setAttribute('font-size','50');
+      name.setAttribute('y','228');
     }
     icon(p,'ecap',856,258,1.34);
     dot(p,1051,382,46,'#e6bf33');
     line(p,1037,423,1037,473);line(p,1066,423,1066,490);
     reveal(text(p,760,666,'?',92,teal),'직접 만들어',.46);
   });
-  SCENES.S3E=scene('화면은 손가락을 어떻게 알아챌까요?',({p,reveal})=>{
+  SCENES.S3E=shortCard('화면은 손가락을 어떻게 알아챌까요?',({p,reveal})=>{
     icon(p,'phoneOn',690,405,1.48);
     icon(p,'finger',704,413,1.42);
     reveal(text(p,1025,469,'?',100,teal),'어떻게 알아챌까요',.51);
   });
-  SCENES.S1C=SCENES.S1D={init(){
-    const card=document.getElementById('ctanext');
-    const title=card?.lastChild;
-    const firstLine='충전기를 뽑아도';
-    if(title?.nodeType!==Node.TEXT_NODE||!title.data.startsWith(firstLine+' '))return;
-    const secondLine=title.splitText(firstLine.length+1);
-    title.data=firstLine;
-    card.insertBefore(document.createElement('br'),secondLine);
-  },frame(){}};
-  for(const id of ['S2C','S2D','S3C','S3D']){
+  function splitNextCard(firstLine){
+    return {init(){
+      const card=document.getElementById('ctanext');
+      const title=card?.lastChild;
+      if(title?.nodeType!==Node.TEXT_NODE||!title.data.startsWith(firstLine+' '))return;
+      const secondLine=title.splitText(firstLine.length+1);
+      title.data=firstLine;
+      card.insertBefore(document.createElement('br'),secondLine);
+    },frame(){}};
+  }
+  SCENES.S1C=SCENES.S1D=splitNextCard('충전기를 뽑아도');
+  SCENES.S2C=SCENES.S2D=splitNextCard('문고리 정전기는 수천 볼트,');
+  for(const id of ['S3C','S3D']){
     SCENES[id]={init(){},frame(){}};
   }
 })();
