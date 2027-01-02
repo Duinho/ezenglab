@@ -775,18 +775,23 @@ const SCENES = { L02: INTRO, L17: OUTRO };
     icon(p,'finger',704,413,1.42);
     reveal(text(p,1025,469,'?',100,teal),'어떻게 알아챌까요',.51);
   });
-  function splitNextCard(firstLine){
+  function splitNextCard(firstLine,rewrittenTitle=null){
     return {init(){
       const card=document.getElementById('ctanext');
       const title=card?.lastChild;
-      if(title?.nodeType!==Node.TEXT_NODE||!title.data.startsWith(firstLine+' '))return;
+      if(title?.nodeType!==Node.TEXT_NODE)return;
+      if(rewrittenTitle && title.data===rewrittenTitle.from) title.data=rewrittenTitle.to;
+      if(!title.data.startsWith(firstLine+' '))return;
       const secondLine=title.splitText(firstLine.length+1);
       title.data=firstLine;
       card.insertBefore(document.createElement('br'),secondLine);
     },frame(){}};
   }
   SCENES.S1C=SCENES.S1D=splitNextCard('충전기를 뽑아도');
-  SCENES.S2C=SCENES.S2D=splitNextCard('문고리 정전기는 수천 볼트,');
+  SCENES.S2C=SCENES.S2D=splitNextCard('문고리 정전기는 수천 볼트,',{
+    from:'문고리 정전기는 수천 볼트인데 왜 안 다칠까?',
+    to:'문고리 정전기는 수천 볼트, 왜 안 다칠까?'
+  });
   for(const id of ['S3C','S3D']){
     SCENES[id]={init(){},frame(){}};
   }
