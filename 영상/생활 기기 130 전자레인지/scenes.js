@@ -78,8 +78,8 @@ function scene(title, draw, principle=0, portrait=null){
             text(p,principle?485:410,61,title,38);
         }else{
             rect(p,9,9,1502,722,'#fff','#c6d9d7',28);
-            rect(p,18,18,1484,76,'#e9f5ef','none',19);
-            text(p,760,69,title,short?67:45);
+            rect(p,18,18,1484,short?146:76,'#e9f5ef','none',19);
+            text(p,760,short?117:69,title,short?61:45);
             if(principle&&!short)badge(p,112,56,principle);
         }
         this.moves=[];
@@ -383,11 +383,11 @@ function shortRice({p,fade,motion}){
         const height=tick%5===0?15:7;
         line(depth,x,322-height,x,322,orange,2);
     }
-    text(depth,365,332,'약 1cm',35,orange);
+    text(depth,365,348,'약 1cm',35,orange);
     fade(outer,'일 센티미터');
     const heat=group(p);
     arrowTo(heat,312,246,584,246,red);
-    text(heat,555,327,'열이 전해져요',35,red);
+    text(heat,555,348,'열이 전해져요',35,red);
     fade(heat,'천천히 전해져서');
     panel(p,26,380,768,174,'');
     text(p,410,422,'얼린 밥이 데워질 때',37);
@@ -540,7 +540,7 @@ function shortWifi({p,at,fade,exit,motion}){
     const opening=group(p);
     text(opening,410,163,'안이 보이는 창',41);
     art(opening,'oven',410,365,1.45).querySelector('text').remove();
-    rect(opening,215,236,390,269,'none',teal,15);
+    rect(opening,126,204,423,322,'none',teal,15);
     const mesh=group(p);
     text(mesh,410,163,'문 창의 금속 그물',40);
     rect(mesh,382,202,56,277,'#9aa3ab','#6f777e',9);
@@ -781,30 +781,36 @@ SCENES.S1A=scene('포크를 넣으면 왜 불꽃이 튈까요?',o=>{
     line(utensil,688,350,688,383,gray,7);
     line(utensil,689,366,868,366,gray,11);
     flash(art(p,'spark',615,350,1.3),'불꽃이 튀어요');
-    fade(tag(p,760,550,494,'따라 하지 마세요',red,39),'따라 하지는 마세요');
-    fade(text(p,760,694,'?',72,red),'왜 그럴까요');
+    const warning=group(p);
+    rect(warning,513,476,494,132,'#fff',red,22);
+    text(warning,760,567,'따라 하지 마세요',39,red);
+    fade(warning,'따라 하지는 마세요');
+    fade(text(p,760,705,'?',60,red),'왜 그럴까요');
 });
 SCENES.S2A=scene('왜 와이파이가 느려질까요?',o=>{
     const {p,fade}=o;
     const devices=network(p,665,346);
     devices.setAttribute('transform','translate(665 346) scale(2.4)');
-    const signal=devices.querySelector('line[stroke-dasharray]');
+    const signal=devices.querySelector('line[stroke-dasharray="9 8"]');
     const fault=group(devices);
-    line(fault,74,-9,111,-9,red,5,'7 6');
-    art(fault,'cross',115,-35,.64);
+    line(fault,72,-9,97,-9,red,5,'7 6');
+    line(fault,120,-9,145,-9,red,5,'7 6');
+    art(fault,'cross',108.5,-9,.32);
     const stop=o.at('영상이 자꾸 멈춰요'), resume=o.at('다 데워지면');
-    o.motion(stop,.2,(u,t)=>{
-        const interrupted=t>=stop&&t<resume;
-        fault.setAttribute('opacity',interrupted?u:0);
-        signal.setAttribute('opacity',interrupted?1-u:1);
+    o.motion(stop,0,(_,time)=>{
+        const interrupted=time>=stop&&time<resume;
+        fault.setAttribute('visibility',interrupted?'visible':'hidden');
+        signal.setAttribute('visibility',interrupted?'hidden':'visible');
     });
     rect(devices,154,-25,29,66,'#d9eaf5',blue,4);
     fade(text(p,760,661,'?',71,red),'무슨 상관일까요');
 });
 SCENES.S3A=scene('왜 가장자리만 뜨거울까요?',o=>{
     const {p,fade}=o;
-    const dish=rice(p,760,369);
-    dish.setAttribute('transform','translate(760 360) scale(2.3)');
+    const dish=rice(p,645,360);
+    dish.setAttribute('transform','translate(645 360) scale(2)');
+    dish.querySelector('text').remove();
+    text(p,1000,377,'가운데 얼음',54,blue,'start');
     fade(text(p,760,641,'?',71,red),'고루 들어가지');
 });
 SCENES.S1E=scene('창은 어떻게 전자파를 막을까요?',o=>{
@@ -829,7 +835,17 @@ SCENES.S3E=scene('전자파는 어디서 만들어질까요?',o=>{
     wave(p,880,353,1162,353,{cycles:4});
     fade(text(p,760,665,'?',72,teal),'어디서 만들어질까요');
 });
-for(const id of ['S1C','S1D','S2C','S2D','S3C','S3D']){
-    SCENES[id]={init(){},frame(){}};
+function nextCard(firstLine){
+    return {init(){
+        const card=document.getElementById('ctanext');
+        const title=card?.lastChild;
+        if(title?.nodeType!==Node.TEXT_NODE||!title.data.startsWith(firstLine+' '))return;
+        const secondLine=title.splitText(firstLine.length+1);
+        title.data=firstLine;
+        card.insertBefore(document.createElement('br'),secondLine);
+    },frame(){}};
 }
+SCENES.S1C=SCENES.S1D=nextCard('전자레인지 돌리면');
+SCENES.S2C=SCENES.S2D=nextCard('얼린 밥은 왜');
+SCENES.S3C=SCENES.S3D={init(){},frame(){}};
 })();
