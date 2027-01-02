@@ -405,6 +405,7 @@ scene('L13','소리의 도착 차이로 누수 찾기',({p,show,move,when})=>{
 scene('L14','소리 말고 책상의 떨림으로도',({p,show,move})=>{
   const a=card(p,83,170,714,528,'점 찍는 프린터');
   const b=card(p,843,170,714,528,'책상에 전해진 떨림');
+  b.querySelector('text').setAttribute('y',45);
   const q=group(a);
   rect(q,183,177,348,145,'#c6d9eb',ink,23);
   rect(q,252,114,210,126,'#fff',lineColor,4);
@@ -412,8 +413,9 @@ scene('L14','소리 말고 책상의 떨림으로도',({p,show,move})=>{
   label(q,203,376,308,73,'최대 72%',tint[1],accent[1],48);
   show(q,'프린터 소리로',.22);
   const g=group(b);
-  keyboard(g,60,130);
-  const handset=phone(g,442,152);
+  keyboard(g,60,138);
+  const stationaryPhoneY=160;
+  const handset=phone(g,442,stationaryPhoneY);
   line(g,60,371,648,371,lineColor,4);
   const ripple=wave(g,358,346,210,14,'mixed',accent[0]);
   label(g,203,394,308,73,'최대 80%',tint[1],accent[1],48);
@@ -421,13 +423,14 @@ scene('L14','소리 말고 책상의 떨림으로도',({p,show,move})=>{
   const distance=group(g);
   const guide=group(distance);
   const laptopEdge=334, phoneEdge=442;
-  line(guide,laptopEdge,212,phoneEdge,212,accent[0],4);
-  for (const x of [laptopEdge,phoneEdge]) line(guide,x,202,x,222,accent[0],4);
+  const rulerY=220;
+  line(guide,laptopEdge,rulerY,phoneEdge,rulerY,accent[0],4);
+  for (const x of [laptopEdge,phoneEdge]) line(guide,x,rulerY-10,x,rulerY+10,accent[0],4);
   label(distance,312,81,152,32,'약 7.6cm',tint[0],accent[0],29);
   move('다만 약',.822,u=>distance.setAttribute('opacity',u),.12);
   move('안에서만',.91,(_u,elapsed)=>{
     const departure=E.ease(Math.max(0,Math.min(1,(elapsed-1.27)/.34)));
-    handset.setAttribute('transform','translate('+(phoneEdge+44*departure)+' 152)');
+    handset.setAttribute('transform','translate('+(phoneEdge+44*departure)+' '+stationaryPhoneY+')');
     ripple.setAttribute('opacity',1-.8*departure);
     distance.setAttribute('visibility',departure>0?'hidden':'visible');
   });
